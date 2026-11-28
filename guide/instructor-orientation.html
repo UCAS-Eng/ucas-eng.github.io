@@ -61,16 +61,26 @@
     .chip{display:inline-flex;align-items:center;gap:.45em;padding:.34em 1em;border:1px solid #ffffff5c;border-radius:999px;background:#ffffff14;color:#fff;font-size:var(--fs-note);font-weight:600;line-height:1.6}
     .chip i{color:var(--accent-light)}
 
-    /* ---------- محاور اللقاء ---------- */
-    .topic-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
-    .topic-card{display:grid;grid-column:span 3;grid-template-columns:auto 1fr auto;align-items:center;gap:.6em;padding:clamp(10px,1.1cqw,16px);border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;box-shadow:0 5px 18px rgba(0,64,128,.06);color:inherit;text-align:start;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
-    .topic-body strong{font-size:.97em}
-    .topic-card:hover,.topic-card:focus-visible{transform:translateY(-3px);border-color:rgba(98,187,70,.6);box-shadow:var(--shadow-hover)}
-    .topic-ico{display:grid;width:2.5em;height:2.5em;place-items:center;border-radius:.75em;background:rgba(0,91,170,.08);color:var(--primary);font-size:1.2em}
-    .topic-body{display:flex;min-width:0;flex-direction:column;gap:.15em}
-    .topic-body strong{color:var(--primary-dark);font-size:1.04em;font-weight:800;line-height:1.4}
-    .topic-body span{color:var(--text-muted);font-size:.88em;line-height:1.55}
-    .topic-go{color:var(--accent-dark);font-size:.95em}
+    /* ---------- محاور اللقاء: شجرة محورين ---------- */
+    .agenda{display:grid;gap:var(--gap)}
+    .branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
+    .branch{padding:.6em .72em .68em;border:1px solid var(--border);border-radius:var(--radius);background:linear-gradient(150deg,#fff,#f4f9fd);box-shadow:0 5px 18px rgba(0,64,128,.06)}
+    .branch-head{display:inline-flex;align-items:center;gap:.5em;padding:.42em .95em;border:0;border-radius:999px;background:var(--primary);color:#fff;font-size:1em;font-weight:800;line-height:1.4;cursor:pointer;box-shadow:0 4px 12px rgba(0,64,128,.18);transition:background .2s,transform .2s}
+    .branch-head i{color:var(--accent-light);font-size:.95em}
+    .branch-head:hover,.branch-head:focus-visible{background:var(--primary-dark)}
+    .branch-kids{position:relative;display:grid;gap:.4em;margin-inline-start:1em;padding-top:.55em;padding-inline-start:.9em;border-inline-start:2px solid rgba(0,91,170,.2)}
+    .kid,.leaf{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.55em;border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;color:inherit;text-align:start;cursor:pointer;box-shadow:0 3px 12px rgba(0,64,128,.05);transition:transform .18s,border-color .18s,box-shadow .18s}
+    .kid{padding:.44em .66em}
+    .kid:before{content:"";position:absolute;inset-inline-start:-.98em;top:50%;width:.86em;height:2px;transform:translateY(-50%);background:rgba(0,91,170,.2)}
+    .kid:hover,.kid:focus-visible,.leaf:hover,.leaf:focus-visible{transform:translateY(-1px);border-color:rgba(98,187,70,.55);box-shadow:0 8px 20px rgba(0,64,128,.1)}
+    .kid-ico{display:grid;width:1.9em;height:1.9em;place-items:center;border-radius:.55em;background:rgba(0,91,170,.08);color:var(--primary);font-size:.95em}
+    .kid-txt{display:flex;min-width:0;flex-direction:column;gap:.04em}
+    .kid-txt strong{color:var(--primary-dark);font-size:.97em;font-weight:800;line-height:1.4}
+    .kid-txt span{color:var(--text-muted);font-size:.84em;line-height:1.5}
+    .kid-go{color:var(--accent-dark);font-size:.9em}
+    .leaves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+    .leaf{padding:.5em .75em;grid-template-columns:auto 1fr}
+    .leaf .kid-ico{background:rgba(98,187,70,.14);color:var(--accent-dark)}
 
     /* ---------- بطاقات بنود التقييم ---------- */
     .score-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-content:center}
@@ -191,8 +201,7 @@
       .cover-inner{grid-template-columns:1fr;justify-items:start}
       .cover-logo{order:-1;width:96px;margin-bottom:10px}
       .cover-slide h1{font-size:2.05rem}
-      .topic-grid,.score-grid,.score-grid.four,.crit-grid,.split,.check-grid{grid-template-columns:1fr}
-      .topic-card{grid-column:auto}
+      .score-grid,.score-grid.four,.crit-grid,.split,.check-grid,.branches,.leaves{grid-template-columns:1fr}
       .score-card.wide{grid-column:1/-1;grid-template-columns:auto 1fr;row-gap:.3em}
       .score-card.wide .score-pts{grid-column:2;justify-self:start}
       .deck-arrow,.progress{display:none}
@@ -229,8 +238,6 @@
       .cover-slide,.cover-slide.active{height:209mm;min-height:0;justify-content:center}
       .cover-inner{grid-template-columns:1fr auto}
       .cover-logo{order:0;width:52mm;margin:0}
-      .topic-grid{grid-template-columns:repeat(12,minmax(0,1fr))!important}
-      .topic-card{grid-column:span 3!important}
       .crit-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
       .score-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
       .score-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))!important}
@@ -293,58 +300,73 @@
               <h2>ماذا سنتناول؟</h2>
               <p class="head-note"><i class="fas fa-hand-pointer" aria-hidden="true"></i> اختر محوراً للانتقال إليه مباشرة</p>
             </div>
-            <div class="topic-grid">
-              <button class="topic-card" type="button" data-goto="2">
-                <span class="topic-ico"><i class="fas fa-diagram-project" aria-hidden="true"></i></span>
-                <span class="topic-body"><strong>تقييمان متكاملان</strong><span>تقييم الصفوف وتقييم الأداء التدريسي.</span></span>
-                <i class="fas fa-arrow-left topic-go" aria-hidden="true"></i>
-              </button>
-              <button class="topic-card" type="button" data-goto="3">
-                <span class="topic-ico"><i class="fas fa-clipboard-check" aria-hidden="true"></i></span>
-                <span class="topic-body"><strong>تقييم الصفوف الدراسية</strong><span>أحد عشر بنداً بمجموع 25 نقطة.</span></span>
-                <i class="fas fa-arrow-left topic-go" aria-hidden="true"></i>
-              </button>
-              <button class="topic-card" type="button" data-goto="6">
-                <span class="topic-ico"><i class="fas fa-user-graduate" aria-hidden="true"></i></span>
-                <span class="topic-body"><strong>تقييم الأداء التدريسي</strong><span>ثمانية معايير لتجربة الطالب.</span></span>
-                <i class="fas fa-arrow-left topic-go" aria-hidden="true"></i>
-              </button>
-              <button class="topic-card" type="button" data-goto="7">
-                <span class="topic-ico"><i class="fas fa-video" aria-hidden="true"></i></span>
-                <span class="topic-body"><strong>اللقاءات الأونلاين</strong><span>انعقاد اللقاءات وتفاعل الطلبة.</span></span>
-                <i class="fas fa-arrow-left topic-go" aria-hidden="true"></i>
-              </button>
-              <button class="topic-card" type="button" data-goto="8">
-                <span class="topic-ico"><i class="fas fa-layer-group" aria-hidden="true"></i></span>
-                <span class="topic-body"><strong>توحيد المادة العلمية</strong><span>محتوى متقارب بين الشعب.</span></span>
-                <i class="fas fa-arrow-left topic-go" aria-hidden="true"></i>
-              </button>
-              <button class="topic-card" type="button" data-goto="9">
-                <span class="topic-ico"><i class="fas fa-handshake-angle" aria-hidden="true"></i></span>
-                <span class="topic-body"><strong>المساق المنسّق والالتزام</strong><span>تعليمات المنسق ومعايير الجودة.</span></span>
-                <i class="fas fa-arrow-left topic-go" aria-hidden="true"></i>
-              </button>
-              <button class="topic-card" type="button" data-goto="11">
-                <span class="topic-ico"><i class="fas fa-book-open-reader" aria-hidden="true"></i></span>
-                <span class="topic-body"><strong>المساقات المكتبية</strong><span>واستفسارات الطلبة وتواصل واضح.</span></span>
-                <i class="fas fa-arrow-left topic-go" aria-hidden="true"></i>
-              </button>
-              <button class="topic-card" type="button" data-goto="12">
-                <span class="topic-ico"><i class="fas fa-file-pen" aria-hidden="true"></i></span>
-                <span class="topic-body"><strong>الاختبارات النصفية</strong><span>من 2 إلى 10 من شهر ديسمبر (12).</span></span>
-                <i class="fas fa-arrow-left topic-go" aria-hidden="true"></i>
-              </button>
+            <div class="agenda">
+              <div class="branches">
+                <section class="branch">
+                  <button class="branch-head" type="button" data-goto="2">
+                    <i class="fas fa-diagram-project" aria-hidden="true"></i> التقييم الأكاديمي
+                  </button>
+                  <div class="branch-kids">
+                    <button class="kid" type="button" data-goto="3">
+                      <span class="kid-ico"><i class="fas fa-clipboard-check" aria-hidden="true"></i></span>
+                      <span class="kid-txt"><strong>تقييم الصفوف الدراسية</strong><span>أحد عشر بنداً بمجموع 25 نقطة.</span></span>
+                      <i class="fas fa-arrow-left kid-go" aria-hidden="true"></i>
+                    </button>
+                    <button class="kid" type="button" data-goto="6">
+                      <span class="kid-ico"><i class="fas fa-user-graduate" aria-hidden="true"></i></span>
+                      <span class="kid-txt"><strong>تقييم الأداء التدريسي</strong><span>ثمانية معايير لتجربة الطالب.</span></span>
+                      <i class="fas fa-arrow-left kid-go" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </section>
+                <section class="branch">
+                  <button class="branch-head" type="button" data-goto="8">
+                    <i class="fas fa-sitemap" aria-hidden="true"></i> تنسيق المساقات المشتركة
+                  </button>
+                  <div class="branch-kids">
+                    <button class="kid" type="button" data-goto="8">
+                      <span class="kid-ico"><i class="fas fa-ruler-combined" aria-hidden="true"></i></span>
+                      <span class="kid-txt"><strong>النطاق: ما يوحَّد وما يبقى للمدرس</strong></span>
+                      <i class="fas fa-arrow-left kid-go" aria-hidden="true"></i>
+                    </button>
+                    <button class="kid" type="button" data-goto="9">
+                      <span class="kid-ico"><i class="fas fa-handshake-angle" aria-hidden="true"></i></span>
+                      <span class="kid-txt"><strong>المبدأ: التزام المدرس بتعليمات المنسق</strong></span>
+                      <i class="fas fa-arrow-left kid-go" aria-hidden="true"></i>
+                    </button>
+                    <button class="kid" type="button" data-goto="10">
+                      <span class="kid-ico"><i class="fas fa-list-check" aria-hidden="true"></i></span>
+                      <span class="kid-txt"><strong>المعيار: مواصفات المساق المنسّق المثالي</strong></span>
+                      <i class="fas fa-arrow-left kid-go" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </section>
+              </div>
+              <div class="leaves">
+                <button class="leaf" type="button" data-goto="7">
+                  <span class="kid-ico"><i class="fas fa-video" aria-hidden="true"></i></span>
+                  <span class="kid-txt"><strong>اللقاءات الأونلاين</strong></span>
+                </button>
+                <button class="leaf" type="button" data-goto="11">
+                  <span class="kid-ico"><i class="fas fa-book-open-reader" aria-hidden="true"></i></span>
+                  <span class="kid-txt"><strong>المساقات المكتبية والاستفسارات</strong></span>
+                </button>
+                <button class="leaf" type="button" data-goto="12">
+                  <span class="kid-ico"><i class="fas fa-file-pen" aria-hidden="true"></i></span>
+                  <span class="kid-txt"><strong>الاختبارات النصفية</strong></span>
+                </button>
+              </div>
             </div>
           </div>
         </section>
 
-        <!-- 3 · تقييمان متكاملان -->
+        <!-- 3 · التقييم الأكاديمي -->
         <section class="stage-slide" aria-roledescription="شريحة" aria-label="3 من 14">
           <div class="stage-slide-inner">
             <div class="slide-head">
-              <span class="eyebrow">01 · تقييمان متكاملان لجودة العملية التعليمية</span>
-              <h2>تقييمان متكاملان لجودة العملية التعليمية</h2>
-              <p class="lead">تقييمان متكاملان: الأول لجاهزية الصف الإلكتروني، والثاني لتجربة الطالب مع المدرس.</p>
+              <span class="eyebrow">01 · التقييم الأكاديمي</span>
+              <h2>التقييم الأكاديمي لجودة العملية التعليمية</h2>
+              <p class="lead">الأول لجاهزية الصف الإلكتروني، والثاني لتجربة الطالب مع المدرس.</p>
             </div>
             <div class="split">
               <article class="panel">
