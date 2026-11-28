@@ -79,7 +79,7 @@
     .kid-txt strong{color:var(--primary-dark);font-size:.97em;font-weight:800;line-height:1.4}
     .kid-txt span{color:var(--text-muted);font-size:.84em;line-height:1.5}
     .kid-go{color:var(--accent-dark);font-size:.9em}
-    .leaves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+    .leaves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
     .leaf{padding:.5em .75em;grid-template-columns:auto 1fr}
     .leaf .kid-ico{background:rgba(98,187,70,.14);color:var(--accent-dark)}
 
@@ -123,6 +123,11 @@
     .track .ico{display:grid;width:2em;height:2em;place-items:center;border-radius:.55em;background:#fff;color:var(--primary);box-shadow:0 2px 8px rgba(0,64,128,.1)}
     .track strong{display:block;color:var(--primary-dark);font-size:1em;font-weight:800;line-height:1.4}
     .track span{display:block;color:var(--text-light);font-size:.9em;line-height:1.55}
+
+    /* ---------- غايات الخطة التشغيلية ---------- */
+    .goal-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+    .goal{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.6em;padding:.72cqw .8cqw;border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;box-shadow:0 5px 18px rgba(0,64,128,.06)}
+    .goal strong{color:var(--primary-dark);font-size:.96em;font-weight:800;line-height:1.4}
 
     /* ---------- لوحات جانبية ---------- */
     .split{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:stretch}
@@ -202,7 +207,7 @@
       .cover-inner{grid-template-columns:1fr;justify-items:start}
       .cover-logo{order:-1;width:96px;margin-bottom:10px}
       .cover-slide h1{font-size:2.05rem}
-      .score-grid,.score-grid.four,.crit-grid,.split,.check-grid,.branches,.leaves{grid-template-columns:1fr}
+      .score-grid,.score-grid.four,.crit-grid,.goal-grid,.split,.check-grid,.branches,.leaves{grid-template-columns:1fr}
       .score-card.wide{grid-column:1/-1;grid-template-columns:auto 1fr;row-gap:.3em}
       .score-card.wide .score-pts{grid-column:2;justify-self:start}
       .deck-arrow,.progress{display:none}
@@ -239,7 +244,7 @@
       .cover-slide,.cover-slide.active{height:209mm;min-height:0;justify-content:center}
       .cover-inner{grid-template-columns:1fr auto}
       .cover-logo{order:0;width:52mm;margin:0}
-      .crit-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+      .crit-grid,.goal-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
       .score-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
       .score-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))!important}
       .score-card.wide{grid-column:span 2!important}
@@ -278,7 +283,7 @@
       <main class="deck" id="deck" aria-roledescription="عرض تقديمي" aria-label="عرض توجيهي لأعضاء الهيئة التدريسية">
 
         <!-- 1 · الغلاف -->
-        <section class="stage-slide cover-slide active" aria-roledescription="شريحة" aria-label="1 من 14">
+        <section class="stage-slide cover-slide active" aria-roledescription="شريحة" aria-label="1 من 15">
           <div class="stage-slide-inner cover-inner">
             <div class="cover-copy">
               <span class="eyebrow"><i class="fas fa-chalkboard-user" aria-hidden="true"></i> لقاء توجيهي لأعضاء الهيئة التدريسية</span>
@@ -294,7 +299,7 @@
         </section>
 
         <!-- 2 · محاور اللقاء -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="2 من 14">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="2 من 15">
           <div class="stage-slide-inner">
             <div class="slide-head">
               <span class="eyebrow">محاور اللقاء</span>
@@ -350,11 +355,15 @@
                 </button>
                 <button class="leaf" type="button" data-goto="11">
                   <span class="kid-ico"><i class="fas fa-book-open-reader" aria-hidden="true"></i></span>
-                  <span class="kid-txt"><strong>المساقات المكتبية والاستفسارات</strong></span>
+                  <span class="kid-txt"><strong>المساقات المكتبية</strong></span>
                 </button>
                 <button class="leaf" type="button" data-goto="12">
                   <span class="kid-ico"><i class="fas fa-file-pen" aria-hidden="true"></i></span>
                   <span class="kid-txt"><strong>الاختبارات النصفية</strong></span>
+                </button>
+                <button class="leaf" type="button" data-goto="13">
+                  <span class="kid-ico"><i class="fas fa-clipboard-list" aria-hidden="true"></i></span>
+                  <span class="kid-txt"><strong>الخطة التشغيلية</strong></span>
                 </button>
               </div>
             </div>
@@ -362,7 +371,7 @@
         </section>
 
         <!-- 3 · التقييم الأكاديمي -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="3 من 14">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="3 من 15">
           <div class="stage-slide-inner">
             <div class="slide-head">
               <span class="eyebrow">01 · التقييم الأكاديمي</span>
@@ -400,7 +409,7 @@
         </section>
 
         <!-- 4 · بنود التقييم 1 -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="4 من 14">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="4 من 15">
           <div class="stage-slide-inner">
             <div class="slide-head">
               <span class="eyebrow">02 · تقييم الصفوف الدراسية · 1 من 2</span>
@@ -443,7 +452,7 @@
         </section>
 
         <!-- 4 · بنود التقييم 2 -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="5 من 14">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="5 من 15">
           <div class="stage-slide-inner">
             <div class="slide-head">
               <span class="eyebrow">03 · تقييم الصفوف الدراسية · 2 من 2</span>
@@ -484,7 +493,7 @@
         </section>
 
         <!-- 5 · كيف تُحتسب الدرجة -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="6 من 14">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="6 من 15">
           <div class="stage-slide-inner">
             <div class="slide-head">
               <span class="eyebrow">04 · بنود مركز التطوير الأكاديمي</span>
@@ -552,7 +561,7 @@
         </section>
 
         <!-- 7 · معايير تقييم الأداء التدريسي -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="7 من 14">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="7 من 15">
           <div class="stage-slide-inner">
             <div class="slide-head">
               <span class="eyebrow">05 · معايير تقييم الأداء التدريسي من قبل الطلبة</span>
@@ -573,7 +582,7 @@
         </section>
 
         <!-- 8 · اللقاءات الأونلاين -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="8 من 14">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="8 من 15">
           <div class="stage-slide-inner">
             <div class="slide-head">
               <span class="eyebrow">06 · اللقاءات الأونلاين</span>
@@ -598,7 +607,7 @@
         </section>
 
         <!-- 7 · توحيد المادة العلمية -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="9 من 14">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="9 من 15">
           <div class="stage-slide-inner">
             <div class="slide-head">
               <span class="eyebrow">07 · توحيد المادة العلمية</span>
@@ -617,13 +626,12 @@
                 <p>يمكن أن تختلف طريقة شرح المدرس أو تسجيل الفيديو، مع المحافظة على المنهج والمادة العلمية المتفق عليهما.</p>
               </article>
             </div>
-            <p class="callout"><strong>Best Students:</strong> متابعة رفع المنهج الموحد والمواد والفيديوهات للمساقات المعنية.</p>
           </div>
         </section>
 
 
         <!-- 8 · الالتزام بتعليمات منسق المساق -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="10 من 14">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="10 من 15">
           <div class="stage-slide-inner">
             <div class="slide-head">
               <span class="eyebrow">08 · الالتزام بتعليمات منسق المساق</span>
@@ -657,7 +665,7 @@
         </section>
 
         <!-- 9 · معايير المساق المنسق المثالي -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="11 من 14">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="11 من 15">
           <div class="stage-slide-inner">
             <div class="slide-head">
               <span class="eyebrow">09 · المساق المنسّق المثالي</span>
@@ -694,7 +702,7 @@
         </section>
 
         <!-- 8 · المساقات المكتبية والاستفسارات -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="12 من 14">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="12 من 15">
           <div class="stage-slide-inner">
             <div class="slide-head">
               <span class="eyebrow">10 · المساقات المكتبية</span>
@@ -717,7 +725,7 @@
         </section>
 
         <!-- 9 · الاختبارات النصفية -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="13 من 14">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="13 من 15">
           <div class="stage-slide-inner">
             <div class="slide-head">
               <span class="eyebrow">11 · الاختبارات النصفية</span>
@@ -751,8 +759,36 @@
           </div>
         </section>
 
-        <!-- 10 · الخلاصة -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="14 من 14">
+        <!-- 13 · الخطة التشغيلية للقسم -->
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="14 من 15">
+          <div class="stage-slide-inner">
+            <div class="slide-head">
+              <span class="eyebrow">12 · الخطة التشغيلية للقسم</span>
+              <h2>الخطة التشغيلية للقسم: ثماني غايات ودور الهيئة الأكاديمية</h2>
+              <p class="lead">خطة القسم التشغيلية تُترجم الخطة الاستراتيجية إلى أهداف وأنشطة ومسؤوليات ومؤشرات أداء وشواهد متابعة.</p>
+            </div>
+            <div class="goal-grid">
+              <article class="goal"><span class="crit-num">1</span><strong>الارتقاء بالمنظومة التعليمية</strong></article>
+              <article class="goal"><span class="crit-num">2</span><strong>التميز في البحث العلمي التطبيقي</strong></article>
+              <article class="goal"><span class="crit-num">3</span><strong>تميز الطلبة والخريجين</strong></article>
+              <article class="goal"><span class="crit-num">4</span><strong>الحوكمة والمرونة المؤسساتية</strong></article>
+              <article class="goal"><span class="crit-num">5</span><strong>الشراكات المجتمعية والدولية</strong></article>
+              <article class="goal"><span class="crit-num">6</span><strong>تميز الكادر الأكاديمي</strong></article>
+              <article class="goal"><span class="crit-num">7</span><strong>تطوير البيئة الأكاديمية</strong></article>
+              <article class="goal"><span class="crit-num">8</span><strong>التميز في التعليم الإلكتروني</strong></article>
+            </div>
+            <div class="invig">
+              <span class="ico"><i class="fas fa-people-group" aria-hidden="true"></i></span>
+              <div>
+                <strong>دعوة للمشاركة</strong>
+                <p>من يستطيع من أعضاء الهيئة الأكاديمية المشاركة في لجان الخطة أو تنفيذ أنشطتها أو رفع شواهدها، فليُبدِ استعداده لرئيس القسم.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 14 · الخلاصة -->
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="15 من 15">
           <div class="stage-slide-inner closing">
             <div class="closing-mark" aria-hidden="true"><i class="fas fa-check"></i></div>
             <span class="eyebrow">محاور المتابعة</span>
@@ -779,7 +815,7 @@
       <span class="hint">استخدم ← و→ للتنقل، أو مسافة، أو اسحب على الشاشة · Esc للخروج من ملء الشاشة</span>
       <div class="controls">
         <button class="nav-btn" id="next" type="button" aria-label="الشريحة التالية">←</button>
-        <span class="counter" id="counter" aria-live="polite">1 / 14</span>
+        <span class="counter" id="counter" aria-live="polite">1 / 15</span>
         <button class="nav-btn" id="prev" type="button" aria-label="الشريحة السابقة">→</button>
       </div>
     </footer>
