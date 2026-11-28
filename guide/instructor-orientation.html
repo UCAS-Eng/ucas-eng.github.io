@@ -176,6 +176,9 @@
     .nav-btn{display:grid;width:42px;height:42px;place-items:center;border:1px solid var(--border);border-radius:50%;background:#fff;color:var(--primary);font-size:1rem;cursor:pointer;box-shadow:0 3px 12px rgba(0,60,107,.07);transition:background .2s,color .2s,opacity .2s;direction:ltr}
     .nav-btn:hover:not(:disabled){background:var(--primary);color:#fff}
     .nav-btn:disabled{opacity:.35;cursor:not-allowed}
+    .deck-pos{display:inline-flex;align-items:center;gap:.4em;padding:5px 13px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--primary-dark);font-size:.82rem;font-weight:700;line-height:1.5}
+    .deck-pos b{color:var(--primary);font-weight:900}
+    .deck-pos[hidden]{display:none}
     .counter{min-width:62px;color:var(--primary-dark);font-weight:700;text-align:center;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
 
     /* ---------- الشاشات الصغيرة: العرض يتمدد مثل صفحات الموقع ---------- */
@@ -203,6 +206,7 @@
       .table-wrap{overflow-x:auto}
       .rubric .name{white-space:normal}
       .presentation-footer{position:sticky;bottom:0;width:100%;margin:0;padding:8px 14px;border-top:1px solid var(--border);background:rgba(255,255,255,.96);backdrop-filter:blur(12px);font-size:.78rem}
+      .deck-pos{display:none}
       .hint{display:none}
     }
     @media (max-width:420px){
@@ -784,6 +788,7 @@
 
     <footer class="presentation-footer">
       <span class="hint">استخدم ← و→ للتنقل، أو مسافة، أو اسحب على الشاشة · Esc للخروج من ملء الشاشة</span>
+      <span class="deck-pos" id="deckPos" aria-live="polite"></span>
       <div class="controls">
         <button class="nav-btn" id="next" type="button" aria-label="الشريحة التالية">←</button>
         <span class="counter" id="counter" aria-live="polite">1 / 17</span>
@@ -803,6 +808,15 @@
       const next = document.getElementById('next');
       const deckPrev = document.getElementById('deckPrev');
       const deckNext = document.getElementById('deckNext');
+      const deckPos = document.getElementById('deckPos');
+      const ITEMS = [
+        { n: 1, name: 'الترحيب والتعارف', from: 2, to: 2 },
+        { n: 2, name: 'خطة القسم', from: 3, to: 3 },
+        { n: 3, name: 'جودة المساقات', from: 4, to: 12 },
+        { n: 4, name: 'تقييم المدرسين', from: 13, to: 13 },
+        { n: 5, name: 'الاختبارات النصفية', from: 14, to: 14 },
+        { n: 6, name: 'مناقشة المستجدات', from: 15, to: 15 }
+      ];
       let current = 0;
 
       const isCompact = () => window.matchMedia('(max-width: 820px)').matches;
@@ -822,6 +836,17 @@
           slide.setAttribute('aria-hidden', i === current ? 'false' : 'true');
         });
         counter.textContent = `${current + 1} / ${slides.length}`;
+        const item = ITEMS.find(it => current >= it.from && current <= it.to);
+        if (item) {
+          const len = item.to - item.from + 1;
+          deckPos.innerHTML = len > 1
+            ? `البند ${item.n} من 6 · <b>${item.name}</b> · ${current - item.from + 1} من ${len}`
+            : `البند ${item.n} من 6 · <b>${item.name}</b>`;
+          deckPos.hidden = false;
+        } else {
+          deckPos.innerHTML = current === 1 ? 'الأجندة · 6 بنود' : (current === 16 ? 'الخلاصة' : '');
+          deckPos.hidden = !deckPos.innerHTML;
+        }
         progress.style.width = `${((current + 1) / slides.length) * 100}%`;
         prev.disabled = current === 0;
         next.disabled = current === slides.length - 1;
