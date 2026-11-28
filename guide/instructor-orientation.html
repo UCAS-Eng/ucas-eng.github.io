@@ -3,81 +3,229 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="عرض توجيهي لأعضاء الهيئة التدريسية حول متابعة المساقات، مودل، والاختبارات النصفية في قسم الهندسة والأنظمة الإلكترونية.">
+  <meta name="description" content="عرض توجيهي لأعضاء الهيئة التدريسية حول متابعة جودة المساقات وفق بنود مركز التطوير الأكاديمي، واللقاءات الأونلاين، والتزام المدرسين بتعليمات منسقي المساقات، والاختبارات النصفية.">
   <meta name="theme-color" content="#005baa">
   <title>عرض توجيهي للمدرسين | قسم الهندسة والأنظمة الإلكترونية</title>
+  <link rel="icon" type="image/png" href="../assets/images/department-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="../css/style.css">
   <style>
-    body{min-height:100vh;background:var(--bg);display:flex;flex-direction:column}
-    .presentation-header{position:relative;z-index:2}
-    .presentation-nav{background:rgba(255,255,255,.97)}
-    .presentation-nav .container{min-height:76px}
-    .presentation-brand{gap:12px}
-    .presentation-brand img{width:46px;height:46px;object-fit:contain}
-    .presentation-brand span{max-width:290px;line-height:1.45}
-    .presentation-actions{display:flex;align-items:center;gap:10px}
-    .presentation-actions .btn{min-height:42px;padding:8px 17px;font-size:.88rem}
-    .presentation-actions .btn-outline{margin:0;border-color:var(--border);background:#fff;color:var(--primary)}
-    .presentation-actions .btn-outline:hover{background:#f0f7ff}
-    .presentation-main{width:min(1180px,calc(100% - 40px));margin:24px auto 20px;flex:1;display:flex;flex-direction:column;justify-content:center}
-    .deck{width:100%;aspect-ratio:16/9;max-height:calc(100vh - 190px);min-height:480px;margin:auto;position:relative;overflow:hidden;background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
-    .deck:after{position:absolute;inset:0 0 auto;height:5px;content:"";background:linear-gradient(90deg,var(--primary),var(--primary-light),var(--accent))}
-    .stage-slide{position:absolute;inset:0;padding:clamp(30px,5vw,68px);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#fff 0%,#fff 73%,#f3f8fd 100%);opacity:0;visibility:hidden;transform:translateX(18px);transition:opacity .28s ease,transform .28s ease;overflow:auto}
+    html,body{height:100%;overflow:hidden}
+    body{background:var(--bg);display:flex;flex-direction:column}
+    .shell{display:flex;height:100dvh;min-height:0;flex-direction:column;overflow:hidden}
+
+    /* ---------- شريط رأس الموقع ---------- */
+    .presentation-header{position:relative;z-index:5}
+    .presentation-nav .container{min-height:74px}
+    .presentation-brand span{max-width:290px;line-height:1.4}
+    .presentation-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+    .presentation-actions .btn{min-height:44px;padding:9px 18px;font-size:.9rem}
+    .btn-soft{margin:0;border-color:var(--border);background:#fff;color:var(--primary)}
+    .btn-soft:hover{background:#eff6fd;border-color:#c3ddf3}
+
+    /* ---------- مسرح العرض ---------- */
+    .presentation-main{display:flex;width:min(1180px,calc(100% - 40px));flex:1;align-items:center;justify-content:center;margin:12px auto;min-height:0}
+    .deck{position:relative;width:min(100%,1180px);max-height:100%;aspect-ratio:16/9;flex:none;overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);container-type:inline-size}
+    .deck:after{position:absolute;inset:0 0 auto;height:5px;z-index:4;content:"";background:linear-gradient(90deg,var(--primary),var(--primary-light),var(--accent))}
+
+    .stage-slide{--fs-eyebrow:1.35cqw;--fs-h1:5.2cqw;--fs-h2:3.45cqw;--fs-body:1.7cqw;--fs-lead:2cqw;--fs-note:1.3cqw;--pad:4cqw;--gap:1.1cqw;position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:var(--pad);overflow:hidden;background:linear-gradient(135deg,#fff 0%,#fff 68%,#f2f8fd 100%);color:var(--text);font-size:var(--fs-body);opacity:0;visibility:hidden;transform:translateX(16px);transition:opacity .3s ease,transform .3s ease;overscroll-behavior:contain}
     .stage-slide.active{opacity:1;visibility:visible;transform:none}
-    .stage-slide-inner{position:relative;z-index:1;max-width:1000px;margin:auto;width:100%}
-    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--primary);font-size:.9rem;font-weight:800}
-    .eyebrow:before{content:"";width:25px;height:3px;background:var(--accent);border-radius:3px}
-    .stage-slide h1,.stage-slide h2,.stage-slide h3,.stage-slide p{margin-top:0}
-    .stage-slide h1{font-size:clamp(2.45rem,5.5vw,4.6rem);line-height:1.2;max-width:850px;margin:20px 0;color:#fff}
-    .stage-slide h2{font-size:clamp(1.75rem,3.4vw,2.8rem);line-height:1.3;margin:14px 0 26px;color:var(--primary-dark)}
-    .stage-slide h3{font-size:1.12rem;margin-bottom:8px;color:var(--primary-dark)}
-    .lead{font-size:clamp(1.02rem,1.8vw,1.3rem);line-height:1.85;color:var(--text-light);max-width:790px}
-    .cover-slide{background:linear-gradient(145deg,var(--primary) 0%,var(--primary-dark) 72%,var(--primary-light) 100%);color:#fff}
+    .stage-slide-inner{width:100%;margin:auto}
+
+    .eyebrow{display:inline-flex;align-items:center;gap:.55em;color:var(--primary);font-size:var(--fs-eyebrow);font-weight:800;line-height:1.5}
+    .eyebrow:before{content:"";width:1.8em;height:.16em;flex:none;border-radius:2px;background:var(--accent)}
+    .slide-head{margin-bottom:1.5cqw}
+    .slide-head h2{margin:.28em 0 0;color:var(--primary-dark);font-size:var(--fs-h2);font-weight:800;line-height:1.28}
+    .slide-head h2:after{display:block;width:3.4em;height:.09em;margin-top:.36em;border-radius:2px;background:var(--accent);content:""}
+    .slide-head .lead{margin:.55em 0 0;max-width:56em;color:var(--text-light);font-size:var(--fs-body);line-height:1.7}
+    .head-note{display:inline-flex;align-items:center;gap:.45em;margin-top:.55em;padding:.28em .95em;border-radius:999px;background:rgba(0,91,170,.08);color:var(--primary-dark);font-size:var(--fs-note);font-weight:700}
+
+    /* ---------- الغلاف ---------- */
+    .cover-slide{justify-content:center;background:linear-gradient(145deg,var(--primary) 0%,var(--primary-dark) 70%,var(--primary-light) 100%);color:#fff}
     .cover-slide:before,.cover-slide:after{position:absolute;border-radius:50%;content:"";pointer-events:none}
-    .cover-slide:before{top:-220px;right:-80px;width:480px;height:480px;border:1px solid #ffffff2e;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff06}
-    .cover-slide:after{bottom:-240px;left:-110px;width:390px;height:390px;background:#62bb461a}
-    .cover-slide .eyebrow{color:#eaf4ff}.cover-slide .eyebrow:before{background:var(--accent-light)}
-    .cover-slide .lead{color:#e1edfa}
-    .cover-mark{position:absolute;left:9%;top:22%;width:clamp(130px,18vw,220px);aspect-ratio:1;display:grid;place-items:center;border:1px solid #ffffff40;border-radius:44% 56% 55% 45% / 46% 43% 57% 54%;background:#ffffff12;z-index:1}
-    .cover-mark img{width:66%;height:66%;object-fit:contain;filter:brightness(0) invert(1)}
-    .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.chip{border:1px solid #ffffff5c;background:#ffffff14;color:#fff;border-radius:999px;padding:7px 15px;font-size:.87rem}
-    .content-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-    .content-card{padding:19px 21px;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);min-height:132px;box-shadow:var(--shadow)}
-    .content-card p,.content-card li{color:var(--text-light);line-height:1.8;margin-bottom:0}
-    .content-card .tag,.feature-panel .tag{color:var(--primary);font-size:.82rem;font-weight:800;margin-bottom:8px;display:block}
-    .content-card h3{color:var(--primary-dark)}
-    .number{width:36px;height:36px;border-radius:50%;background:rgba(0,91,170,.1);color:var(--primary);display:grid;place-items:center;font-weight:900;margin-bottom:10px}
-    .guidance-list{display:grid;gap:12px}.guidance-row{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:15px 18px;border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;box-shadow:0 4px 18px rgba(0,64,128,.045)}
-    .guidance-row .bullet{width:10px;height:10px;margin-top:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(98,187,70,.12)}
-    .guidance-row p{margin:0;color:var(--text-light);line-height:1.8}.guidance-row strong{color:var(--primary-dark)}
-    .split-layout{display:grid;grid-template-columns:1.08fr .92fr;gap:18px;align-items:stretch}
-    .feature-panel{border:1px solid var(--border);border-radius:var(--radius);padding:22px;background:#fff;box-shadow:var(--shadow)}
-    .feature-panel.emphasis{border-top:4px solid var(--accent);background:linear-gradient(150deg,#fff,#f5fbf2)}
-    .feature-panel .date-big{font-size:clamp(2rem,4vw,3.5rem);font-weight:900;color:var(--primary);line-height:1.1}
-    .feature-panel p{color:var(--text-light);line-height:1.8}.feature-panel ul{margin:12px 0 0;padding-right:20px;color:var(--text-light);line-height:1.95}
-    .note-callout{border-right:4px solid var(--accent);padding:12px 16px;background:linear-gradient(135deg,rgba(0,91,170,.07),rgba(98,187,70,.06));color:var(--text-light);line-height:1.8;border-radius:var(--radius-sm);margin-top:15px}
-    .checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.check-item{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);box-shadow:0 4px 16px rgba(0,64,128,.05);color:var(--text-light);line-height:1.7}.check-item i{font-style:normal;color:var(--accent-dark);font-weight:900}
-    .closing{text-align:center}.closing h2{font-size:clamp(2rem,4vw,3.4rem)}.closing .lead{margin-inline:auto}
-    .closing-mark{width:62px;height:62px;border-radius:50%;background:linear-gradient(145deg,var(--accent),var(--accent-dark));color:#fff;display:grid;place-items:center;font-size:1.8rem;font-weight:900;margin:0 auto 20px;box-shadow:0 5px 16px #62bb4640}
-    .slide-kicker{color:var(--text-muted);font-size:.86rem;margin-top:16px}
-    .progress{position:absolute;bottom:0;right:0;height:5px;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .3s}
-    .deck-arrow{direction:ltr;unicode-bidi:isolate;position:absolute;z-index:5;top:50%;transform:translateY(-50%);width:44px;height:44px;border:1px solid #ffffffaa;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--primary);font-size:1.2rem;box-shadow:0 5px 18px #003c6b28;cursor:pointer;transition:.2s}
-    .deck-arrow:hover:not(:disabled){background:var(--accent);color:#fff;transform:translateY(-50%) scale(1.06)}.deck-arrow:disabled{opacity:.35;cursor:not-allowed}.deck-next{left:18px}.deck-prev{right:18px}
-    footer.presentation-footer{width:min(1180px,calc(100% - 40px));margin:0 auto 18px;padding:0;background:transparent;color:var(--text-muted);text-align:right;display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--text-muted);font-size:.84rem}
-    .controls{display:flex;align-items:center;gap:10px}.nav-btn{direction:ltr;unicode-bidi:isolate;width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;background:#fff;color:var(--primary);cursor:pointer;box-shadow:0 3px 12px #003c6b12;transition:.2s}.nav-btn:hover:not(:disabled){background:var(--primary);color:#fff}.nav-btn:disabled{opacity:.38;cursor:not-allowed}
-    .counter{min-width:58px;text-align:center;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;color:var(--primary-dark);font-weight:700}
-    @media(max-width:760px){.presentation-nav .container{min-height:66px}.presentation-brand img{width:38px;height:38px}.presentation-brand span{font-size:.82rem}.presentation-actions{gap:6px}.presentation-actions .btn{min-height:38px;padding:7px 12px;font-size:.78rem}.presentation-main{width:calc(100% - 24px);margin:12px auto}.deck{aspect-ratio:auto;height:min(72vh,760px);min-height:510px;border-radius:var(--radius)}.stage-slide{padding:25px 22px 42px}.content-grid,.split-layout,.checklist{grid-template-columns:1fr}.content-card{min-height:0;padding:15px}.stage-slide h2{margin-bottom:18px}.feature-panel{padding:17px}.presentation-footer{width:calc(100% - 24px);font-size:.76rem}.hint{display:none}.deck-arrow{width:38px;height:38px}.deck-next{left:9px}.deck-prev{right:9px}}
-    @media(max-width:440px){.presentation-brand span{max-width:150px;font-size:.73rem}.presentation-actions .btn{padding-inline:9px}.deck{min-height:560px}.stage-slide h1{font-size:2.4rem}.stage-slide{padding-inline:20px}.deck-arrow{top:auto;bottom:10px;transform:none}.deck-arrow:hover:not(:disabled){transform:scale(1.05)}.deck-next{left:12px}.deck-prev{right:12px}}
-    #deck:fullscreen{width:100vw;height:100vh;max-height:none;min-height:0;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;background:#fff}
-    #deck:fullscreen .stage-slide{padding:clamp(38px,7vw,100px)}
-    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
-    @media print{@page{size:landscape;margin:0}html,body{background:#fff!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}.presentation-header,.presentation-footer{display:none}.presentation-main{display:block;width:100%;margin:0}.deck{width:100vw;height:100vh;max-height:none;min-height:0;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;overflow:visible;page-break-after:always}.deck:after,.deck-arrow,.progress{display:none}.stage-slide,.stage-slide.active{position:relative;inset:auto;display:flex;opacity:1;visibility:visible;transform:none;width:100vw;height:100vh;padding:8vh 9vw;overflow:hidden;page-break-after:always}.stage-slide:not(.active){display:flex}}
+    .cover-slide:before{top:-30%;right:-8%;width:60cqw;height:60cqw;border:1px solid #ffffff2e;box-shadow:0 0 0 34px #ffffff08,0 0 0 68px #ffffff06}
+    .cover-slide:after{bottom:-45%;left:-12%;width:46cqw;height:46cqw;background:#62bb461f}
+    .cover-inner{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(18px,3cqw,52px)}
+    .cover-copy{min-width:0}
+    .cover-slide .eyebrow{color:#eaf4ff}
+    .cover-slide .eyebrow:before{background:var(--accent-light)}
+    .cover-slide h1{margin:.35em 0 .4em;color:#fff;font-size:var(--fs-h1);font-weight:900;line-height:1.22}
+    .cover-slide h1 span{color:var(--accent-light)}
+    .cover-slide .lead{max-width:36em;color:#dceaf8;font-size:var(--fs-lead);line-height:1.75}
+    .cover-logo{display:grid;width:clamp(120px,18cqw,226px);aspect-ratio:1;place-items:center;border-radius:26%;background:#fff;box-shadow:0 16px 44px #00203f47}
+    .cover-logo img{width:78%;height:78%;object-fit:contain}
+    .chips{display:flex;flex-wrap:wrap;gap:.5em;margin-top:clamp(14px,1.8cqw,26px)}
+    .chip{display:inline-flex;align-items:center;gap:.45em;padding:.34em 1em;border:1px solid #ffffff5c;border-radius:999px;background:#ffffff14;color:#fff;font-size:var(--fs-note);font-weight:600;line-height:1.6}
+    .chip i{color:var(--accent-light)}
+
+    /* ---------- محاور اللقاء ---------- */
+    .topic-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap)}
+    .topic-card{display:grid;grid-column:span 2;grid-template-columns:auto 1fr auto;align-items:center;gap:.8em;padding:clamp(12px,1.4cqw,20px);border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;box-shadow:0 5px 18px rgba(0,64,128,.06);color:inherit;text-align:start;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s}
+    .topic-card:hover,.topic-card:focus-visible{transform:translateY(-3px);border-color:rgba(98,187,70,.6);box-shadow:var(--shadow-hover)}
+    .topic-ico{display:grid;width:2.5em;height:2.5em;place-items:center;border-radius:.75em;background:rgba(0,91,170,.08);color:var(--primary);font-size:1.2em}
+    .topic-body{display:flex;min-width:0;flex-direction:column;gap:.15em}
+    .topic-body strong{color:var(--primary-dark);font-size:1.04em;font-weight:800;line-height:1.4}
+    .topic-body span{color:var(--text-muted);font-size:.88em;line-height:1.55}
+    .topic-go{color:var(--accent-dark);font-size:.95em}
+
+    /* ---------- بطاقات بنود التقييم ---------- */
+    .score-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-content:center}
+    .score-card{display:flex;flex-direction:column;gap:.3em;padding:1.15cqw;border:1px solid var(--border);border-inline-start:4px solid rgba(98,187,70,.45);border-radius:var(--radius-sm);background:#fff;box-shadow:0 5px 18px rgba(0,64,128,.06)}
+    .score-top{display:flex;align-items:center;justify-content:space-between;gap:.5em}
+    .score-ico{display:grid;width:2.15em;height:2.15em;flex:none;place-items:center;border-radius:.6em;background:rgba(0,91,170,.08);color:var(--primary);font-size:1em}
+    .score-pts{padding:.2em .75em;border-radius:999px;background:rgba(98,187,70,.16);color:#3d7f2b;font-size:.78em;font-weight:800;white-space:nowrap}
+    .score-card h3{margin:0;color:var(--primary-dark);font-size:1.08em;font-weight:800;line-height:1.4}
+    .score-card p{margin:0;color:var(--text-light);font-size:.94em;line-height:1.6}
+    .score-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .score-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .score-card.reason{border-inline-start-color:rgba(0,91,170,.35)}
+    .score-card.compact .score-ico{width:1.85em;height:1.85em;font-size:.92em}
+    .score-card.compact .score-top{gap:.55em}
+    .score-card.compact h3{flex:1;font-size:1.02em;line-height:1.35}
+    .score-card.compact .phase{font-size:.72em}
+    .phase{padding:.2em .75em;border-radius:999px;background:rgba(0,91,170,.09);color:var(--primary);font-size:.76em;font-weight:800;white-space:nowrap}
+    .score-card.wide{grid-column:span 2;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.9em;border-inline-start-color:var(--primary)}
+    .score-card.wide h3{margin-bottom:.15em}
+    .score-card.wide .score-ico{width:2.6em;height:2.6em;font-size:1.25em}
+    .formula{color:var(--text-light);font-size:.94em;line-height:1.7}
+    .formula b{color:var(--primary-dark);font-weight:800}
+
+    /* ---------- إرشادات ---------- */
+    .guide-list{display:grid;gap:var(--gap)}
+    .guide-row{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:clamp(10px,1.3cqw,18px);padding:clamp(11px,1.35cqw,20px) clamp(13px,1.5cqw,22px);border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;box-shadow:0 4px 16px rgba(0,64,128,.05)}
+    .guide-row .ico{display:grid;width:2.2em;height:2.2em;flex:none;place-items:center;border-radius:.6em;background:rgba(0,91,170,.08);color:var(--primary)}
+    .guide-row h3{margin:0 0 .1em;color:var(--primary-dark);font-size:1.04em;font-weight:800;line-height:1.45}
+    .guide-row p{margin:0;color:var(--text-light);font-size:.94em;line-height:1.7}
+
+    /* ---------- لوحات جانبية ---------- */
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:stretch}
+    .panel{display:flex;flex-direction:column;gap:.45em;padding:clamp(14px,1.7cqw,26px);border:1px solid var(--border);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow)}
+    .panel.accent{border-top:4px solid var(--accent);background:linear-gradient(150deg,#fff,#f5fbf2)}
+    .panel .tag{display:inline-flex;align-items:center;gap:.45em;color:var(--primary);font-size:var(--fs-note);font-weight:800}
+    .panel .tag i{color:var(--accent-dark)}
+    .panel h3{margin:0;color:var(--primary-dark);font-size:1.16em;font-weight:800;line-height:1.4}
+    .panel p,.panel li{margin:0;color:var(--text-light);font-size:.96em;line-height:1.7}
+    .panel ul{display:grid;gap:.3em;margin:0;padding-inline-start:1.15em;list-style:disc}
+    .panel li::marker{color:var(--accent-dark)}
+    .date-big{margin:.05em 0;color:var(--primary);font-size:6cqw;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;text-align:right}
+    .date-month{margin:0;color:var(--primary-dark);font-size:1.35em;font-weight:800;line-height:1.4}
+    .callout{margin-top:var(--gap);padding:.7em 1em;border-inline-start:4px solid var(--accent);border-radius:var(--radius-sm);background:linear-gradient(135deg,rgba(0,91,170,.07),rgba(98,187,70,.08));color:var(--text-light);font-size:.94em;line-height:1.7}
+    .callout strong{color:var(--primary-dark)}
+
+    /* ---------- جدول الاحتساب ---------- */
+    .table-wrap{overflow:hidden;border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 5px 18px rgba(0,64,128,.06)}
+    .rubric{width:100%;border-collapse:collapse;font-size:.92em;line-height:1.6}
+    .rubric th{padding:.55em .8em;background:var(--primary);color:#fff;font-size:.95em;font-weight:700;text-align:start}
+    .rubric td{padding:.5em .8em;border-bottom:1px solid var(--border);vertical-align:middle;text-align:start}
+    .rubric tbody tr:last-child td{border-bottom:0}
+    .rubric tbody tr:nth-child(even) td{background:#f6f9fc}
+    .rubric .name{color:var(--primary-dark);font-weight:700;white-space:nowrap}
+    .rubric .pts{color:var(--primary);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .bands{display:flex;flex-wrap:wrap;gap:.3em}
+    .band{display:inline-flex;align-items:baseline;gap:.3em;padding:.1em .6em;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--text-light);font-size:.95em;white-space:nowrap}
+    .band b{color:#3d7f2b;font-weight:800;font-variant-numeric:tabular-nums}
+
+    /* ---------- الخلاصة ---------- */
+    .closing{text-align:center}
+    .closing-mark{display:grid;width:3.2em;height:3.2em;place-items:center;margin:0 auto .5em;border-radius:50%;background:linear-gradient(145deg,var(--accent),var(--accent-dark));color:#fff;font-size:1.3em;box-shadow:0 6px 20px #62bb4640}
+    .closing h2{margin:.2em 0 .1em;color:var(--primary-dark);font-size:var(--fs-h2);line-height:1.3}
+    .closing .lead{max-width:34em;margin:0 auto;color:var(--text-light);font-size:var(--fs-lead);line-height:1.75}
+    .check-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:clamp(14px,1.8cqw,24px)}
+    .check{display:flex;align-items:flex-start;gap:.6em;padding:clamp(9px,1.15cqw,16px) clamp(11px,1.3cqw,18px);border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;box-shadow:0 4px 14px rgba(0,64,128,.05);color:var(--text-light);font-size:.94em;line-height:1.6;text-align:start}
+    .check i{margin-top:.2em;color:var(--accent-dark)}
+    .check-grid .check:last-child:nth-child(odd){grid-column:1/-1}
+
+    /* ---------- التنقل ---------- */
+    .progress{position:absolute;inset:auto 0 0;height:5px;z-index:4;background:rgba(0,91,170,.08)}
+    .progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .3s ease}
+    .deck-arrow{position:absolute;top:50%;z-index:6;width:clamp(38px,3.4cqw,50px);aspect-ratio:1;transform:translateY(-50%);border:1px solid var(--border);border-radius:50%;background:#fff;color:var(--primary);font-size:clamp(.95rem,1.1cqw,1.2rem);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,60,107,.16);transition:background .2s,color .2s,opacity .2s;direction:ltr}
+    .deck-arrow:hover:not(:disabled){background:var(--primary);color:#fff}
+    .deck-arrow:disabled{opacity:0;pointer-events:none}
+    .deck-prev{right:clamp(6px,.8cqw,14px)}
+    .deck-next{left:clamp(6px,.8cqw,14px)}
+    .presentation-footer{display:flex;width:min(1180px,calc(100% - 40px));flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin:10px auto 16px;padding:0;background:transparent;color:var(--text-muted);font-size:.85rem;text-align:start}
+    .hint{line-height:1.6}
+    .controls{display:flex;align-items:center;gap:10px}
+    .nav-btn{display:grid;width:42px;height:42px;place-items:center;border:1px solid var(--border);border-radius:50%;background:#fff;color:var(--primary);font-size:1rem;cursor:pointer;box-shadow:0 3px 12px rgba(0,60,107,.07);transition:background .2s,color .2s,opacity .2s;direction:ltr}
+    .nav-btn:hover:not(:disabled){background:var(--primary);color:#fff}
+    .nav-btn:disabled{opacity:.35;cursor:not-allowed}
+    .counter{min-width:62px;color:var(--primary-dark);font-weight:700;text-align:center;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+
+    /* ---------- الشاشات الصغيرة: العرض يتمدد مثل صفحات الموقع ---------- */
+    @media (max-width:820px){
+      html,body{height:auto;overflow:auto}
+      .shell{height:auto;min-height:100dvh;overflow:visible}
+      .presentation-nav .container{min-height:64px;gap:12px}
+      .presentation-brand span{max-width:150px;font-size:.78rem}
+      .presentation-actions{gap:6px}
+      .presentation-actions .btn{min-height:38px;padding:6px 12px;font-size:.75rem}
+      .presentation-actions .btn-soft{display:none}
+      .presentation-main{display:block;width:calc(100% - 20px);margin:10px auto}
+      .deck{width:100%;height:auto;max-height:none;aspect-ratio:auto;container-type:normal}
+      .stage-slide{position:relative;inset:auto;display:none;padding:24px 18px 28px;overflow:visible;--fs-eyebrow:.82rem;--fs-h1:2.1rem;--fs-h2:1.62rem;--fs-body:1rem;--fs-lead:1.08rem;--fs-note:.8rem;--gap:10px}
+      .stage-slide.active{display:block}
+      .stage-slide-inner{max-width:none;margin:0}
+      .cover-slide.active{display:flex;flex-direction:column;justify-content:center;min-height:auto}
+      .cover-inner{grid-template-columns:1fr;justify-items:start}
+      .cover-logo{order:-1;width:96px;margin-bottom:10px}
+      .cover-slide h1{font-size:2.05rem}
+      .topic-grid,.score-grid,.score-grid.four,.split,.check-grid{grid-template-columns:1fr}
+      .topic-card{grid-column:auto}
+      .score-card.wide{grid-column:1/-1;grid-template-columns:auto 1fr;row-gap:.3em}
+      .score-card.wide .score-pts{grid-column:2;justify-self:start}
+      .deck-arrow,.progress{display:none}
+      .table-wrap{overflow-x:auto}
+      .rubric .name{white-space:normal}
+      .presentation-footer{position:sticky;bottom:0;width:100%;margin:0;padding:8px 14px;border-top:1px solid var(--border);background:rgba(255,255,255,.96);backdrop-filter:blur(12px);font-size:.78rem}
+      .hint{display:none}
+    }
+    @media (max-width:420px){
+      .presentation-brand span{max-width:112px;font-size:.72rem}
+      .stage-slide{padding:20px 14px 24px}
+      .closing h2{font-size:1.4rem}
+    }
+
+    /* ---------- ملء الشاشة ---------- */
+    #deck:fullscreen{width:min(100vw,calc(100vh*16/9));height:min(100vh,calc(100vw*9/16));max-height:none;margin:auto;border:0;border-radius:0;box-shadow:none}
+    #deck:fullscreen::backdrop{background:#0a1826}
+    #deck:fullscreen .stage-slide{padding:clamp(32px,4cqw,74px)}
+
+    @media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+    /* ---------- الطباعة ---------- */
+    @media print{
+      @page{size:A4 landscape;margin:0}
+      html,body{height:auto;overflow:visible;background:#fff!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+      .shell{display:block;height:auto;overflow:visible}
+      .presentation-header,.presentation-footer,.deck-arrow,.progress,.skip-link{display:none!important}
+      .presentation-main{display:block;width:100%;margin:0}
+      .deck{width:100%;height:auto;max-height:none;aspect-ratio:auto;overflow:visible;border:0;border-radius:0;box-shadow:none;container-type:normal}
+      .deck:after{display:none}
+      .stage-slide{position:relative;inset:auto;display:flex!important;width:100%;height:209mm;padding:12mm 14mm;overflow:hidden;break-after:page;page-break-after:always;opacity:1!important;visibility:visible!important;transform:none!important;--fs-body:13pt;--fs-h1:34pt;--fs-h2:27pt;--fs-lead:15pt;--fs-eyebrow:10pt;--fs-note:10pt;--gap:5mm}
+      .stage-slide:last-of-type{break-after:auto;page-break-after:auto}
+      .stage-slide-inner{max-width:100%}
+      .cover-slide,.cover-slide.active{height:209mm;min-height:0;justify-content:center}
+      .cover-inner{grid-template-columns:1fr auto}
+      .cover-logo{order:0;width:52mm;margin:0}
+      .topic-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+      .topic-card{grid-column:span 2!important}
+      .score-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+      .score-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+      .score-card.wide{grid-column:span 2!important}
+      .split,.check-grid{grid-template-columns:1fr 1fr!important}
+      .check-grid .check:last-child:nth-child(odd){grid-column:1/-1!important}
+      .rubric{font-size:10.5pt}
+      .date-big{font-size:30pt}
+      .closing h2{font-size:25pt}
+      .closing .lead{font-size:13pt}
+    }
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#deck">انتقل إلى العرض</a>
   <div class="shell">
     <header class="presentation-header site-header">
       <nav class="navbar presentation-nav" aria-label="رأس العرض">
@@ -87,129 +235,513 @@
             <span>قسم الهندسة والأنظمة الإلكترونية</span>
           </a>
           <div class="presentation-actions">
-            <button class="btn btn-outline" id="fullscreenBtn" type="button" aria-label="عرض ملء الشاشة">⛶ ملء الشاشة</button>
-            <button class="btn btn-primary" type="button" onclick="window.print()">طباعة / حفظ PDF</button>
+            <a class="btn btn-soft" href="../index.html#guides"><i class="fas fa-arrow-right" aria-hidden="true"></i> الأدلة الأكاديمية</a>
+            <button class="btn btn-soft" id="fullscreenBtn" type="button" aria-label="عرض ملء الشاشة"><i class="fas fa-expand" aria-hidden="true"></i> ملء الشاشة</button>
+            <button class="btn btn-primary" id="printBtn" type="button"><i class="fas fa-print" aria-hidden="true"></i> طباعة / حفظ PDF</button>
           </div>
         </div>
       </nav>
     </header>
 
     <div class="presentation-main">
-    <main class="deck" id="deck" aria-label="عرض توجيهي لأعضاء الهيئة التدريسية">
-      <section class="stage-slide cover-slide active" aria-roledescription="شريحة" aria-label="1 من 8">
-        <div class="cover-mark" aria-hidden="true"><img src="../assets/images/department-logo.png" alt=""></div>
-        <div class="stage-slide-inner">
-          <span class="eyebrow">دليل عملي لأعضاء الهيئة التدريسية</span>
-          <h1>تجربة تعليمية<br><span style="color:var(--accent-light)">أوضح وأقوى</span></h1>
-          <p class="lead">متابعة المساقات، تنظيم المحتوى، دعم الطلبة، والاستعداد للاختبارات النصفية.</p>
-          <div class="chips"><span class="chip">الفصل الدراسي 2026/2027</span><span class="chip">عرض توجيهي للمدرسين</span></div>
-        </div>
-      </section>
+      <main class="deck" id="deck" aria-roledescription="عرض تقديمي" aria-label="عرض توجيهي لأعضاء الهيئة التدريسية">
 
-      <section class="stage-slide" aria-roledescription="شريحة" aria-label="2 من 8">
-        <div class="stage-slide-inner">
-          <span class="eyebrow">01 · المتابعة وجودة التعليم</span><h2>متابعة مستمرة تصنع فرقاً</h2>
-          <div class="content-grid">
-            <article class="content-card"><span class="number">١</span><h3>راجع مساقك بانتظام</h3><p>تحقق من اكتمال المحتوى، وضوح الخطة الأسبوعية، ووجود المواد والأنشطة المطلوبة.</p></article>
-            <article class="content-card"><span class="number">٢</span><h3>عالج الملاحظات مبكراً</h3><p>تابع النقص أو التعثر عند ظهوره، وحدد الإجراء المناسب، وارفع ما يحتاج دعماً إدارياً.</p></article>
-            <article class="content-card"><span class="number">٣</span><h3>نسّق مع منسق التخصص</h3><p>أبقِ المنسق على اطلاع بما يؤثر في سير المساق أو الطلبة، واطلب التنسيق عند الحاجة.</p></article>
-            <article class="content-card"><span class="number">٤</span><h3>وثّق المتابعة</h3><p>استخدم المسار المعتمد لمتابعة الصفوف والمساقات حتى تبقى الملاحظات والإجراءات واضحة للفريق.</p></article>
+        <!-- 1 · الغلاف -->
+        <section class="stage-slide cover-slide active" aria-roledescription="شريحة" aria-label="1 من 12">
+          <div class="stage-slide-inner cover-inner">
+            <div class="cover-copy">
+              <span class="eyebrow"><i class="fas fa-chalkboard-user" aria-hidden="true"></i> لقاء توجيهي لأعضاء الهيئة التدريسية</span>
+              <h1>متابعة جودة<br><span>العملية التعليمية</span></h1>
+              <p class="lead">محاور موجزة حول تقييم الصفوف الدراسية، اللقاءات الأونلاين، توحيد المادة العلمية، والتقييم والاختبارات النصفية.</p>
+              <div class="chips">
+                <span class="chip"><i class="fas fa-user-tie" aria-hidden="true"></i> إعداد وعرض: م. محمود وليد الشيخ خليل</span>
+                <span class="chip"><i class="fas fa-calendar-day" aria-hidden="true"></i> مجلس القسم · 26 نوفمبر 2026</span>
+              </div>
+            </div>
+            <div class="cover-logo" aria-hidden="true"><img src="../assets/images/department-logo.png" alt=""></div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="stage-slide" aria-roledescription="شريحة" aria-label="3 من 8">
-        <div class="stage-slide-inner">
-          <span class="eyebrow">02 · تنظيم المساق</span><h2>محتوى منظم وتجربة متسقة</h2>
-          <div class="guidance-list">
-            <div class="guidance-row"><span class="bullet"></span><p><strong>ابدأ بخطة واضحة:</strong> عرّف الطلبة بمخرجات المساق، موضوعاته، ومواعيد الأنشطة والتقييم.</p></div>
-            <div class="guidance-row"><span class="bullet"></span><p><strong>ارفع المواد في وقتها:</strong> المحاضرات والعروض والمواد العملية ينبغي أن تكون متاحة عبر المنصة التعليمية.</p></div>
-            <div class="guidance-row"><span class="bullet"></span><p><strong>وحّد الأساس في الشعب المشتركة:</strong> حافظ على الموضوعات والمحتوى التعليمي الأساسي، مع مرونة في أسلوب الشرح والتسجيل.</p></div>
+        <!-- 2 · محاور اللقاء -->
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="2 من 12">
+          <div class="stage-slide-inner">
+            <div class="slide-head">
+              <span class="eyebrow">محاور اللقاء</span>
+              <h2>ماذا سنتناول؟</h2>
+              <p class="head-note"><i class="fas fa-hand-pointer" aria-hidden="true"></i> اختر محوراً للانتقال إليه مباشرة</p>
+            </div>
+            <div class="topic-grid">
+              <button class="topic-card" type="button" data-goto="2">
+                <span class="topic-ico"><i class="fas fa-clipboard-check" aria-hidden="true"></i></span>
+                <span class="topic-body"><strong>تقييم الصفوف الدراسية</strong><span>أحد عشر بنداً بمجموع 25 نقطة.</span></span>
+                <i class="fas fa-arrow-left topic-go" aria-hidden="true"></i>
+              </button>
+              <button class="topic-card" type="button" data-goto="5">
+                <span class="topic-ico"><i class="fas fa-video" aria-hidden="true"></i></span>
+                <span class="topic-body"><strong>اللقاءات الأونلاين</strong><span>انعقاد اللقاءات وتفاعل الطلبة.</span></span>
+                <i class="fas fa-arrow-left topic-go" aria-hidden="true"></i>
+              </button>
+              <button class="topic-card" type="button" data-goto="6">
+                <span class="topic-ico"><i class="fas fa-layer-group" aria-hidden="true"></i></span>
+                <span class="topic-body"><strong>توحيد المادة العلمية</strong><span>محتوى متقارب بين الشعب.</span></span>
+                <i class="fas fa-arrow-left topic-go" aria-hidden="true"></i>
+              </button>
+              <button class="topic-card" type="button" data-goto="7">
+                <span class="topic-ico"><i class="fas fa-handshake-angle" aria-hidden="true"></i></span>
+                <span class="topic-body"><strong>المساق المنسّق والالتزام</strong><span>تعليمات المنسق ومعايير الجودة.</span></span>
+                <i class="fas fa-arrow-left topic-go" aria-hidden="true"></i>
+              </button>
+              <button class="topic-card" type="button" data-goto="9">
+                <span class="topic-ico"><i class="fas fa-book-open-reader" aria-hidden="true"></i></span>
+                <span class="topic-body"><strong>المساقات المكتبية والاستفسارات</strong><span>تقييم مرحلي وتواصل واضح مع الطلبة.</span></span>
+                <i class="fas fa-arrow-left topic-go" aria-hidden="true"></i>
+              </button>
+              <button class="topic-card" type="button" data-goto="10">
+                <span class="topic-ico"><i class="fas fa-file-pen" aria-hidden="true"></i></span>
+                <span class="topic-body"><strong>الاختبارات النصفية</strong><span>2–10 ديسمبر 2026.</span></span>
+                <i class="fas fa-arrow-left topic-go" aria-hidden="true"></i>
+              </button>
+            </div>
           </div>
-          <div class="note-callout"><strong>مساقات Best Students:</strong> توحيد المنهج والموضوعات الأساسية والمواد التعليمية بين الشعب، مع إمكانية اختلاف أسلوب عرض الفيديو أو التسجيل.</div>
-        </div>
-      </section>
+        </section>
 
-      <section class="stage-slide" aria-roledescription="شريحة" aria-label="4 من 8">
-        <div class="stage-slide-inner">
-          <span class="eyebrow">03 · مودل والتواصل</span><h2>اجعل التعلم مستمراً طوال الفصل</h2>
-          <div class="split-layout">
-            <article class="feature-panel emphasis"><span class="tag">في المساقات المكتبية</span><h3>نشاط وتقييم مرحلي</h3><p>أدرج أعمالاً فصلية فعلية عبر مودل، مثل واجب أو اختبار قصير أو مشروع، ولا تؤجل متابعة تعلم الطلبة إلى نهاية الفصل.</p></article>
-            <article class="feature-panel"><span class="tag">قناة تواصل واضحة</span><h3>استجابة تدعم الطالب</h3><p>أعلن قناة التواصل المعتمدة، وتابع الاستفسارات بانتظام، ووضح المطلوب ومواعيد التسليم ومعايير التقييم.</p></article>
+        <!-- 3 · بنود التقييم 1 -->
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="3 من 12">
+          <div class="stage-slide-inner">
+            <div class="slide-head">
+              <span class="eyebrow">01 · تقييم الصفوف الدراسية · 1 من 2</span>
+              <h2>المساق والمحتوى والمحاضرات</h2>
+              <p class="head-note"><i class="fas fa-star" aria-hidden="true"></i> 13 من 25 نقطة</p>
+            </div>
+            <div class="score-grid">
+              <article class="score-card">
+                <div class="score-top"><span class="score-ico"><i class="fas fa-file-lines" aria-hidden="true"></i></span><span class="score-pts">1 نقطة</span></div>
+                <h3>خطة المساق والمعلومات الأساسية</h3>
+                <p>نشر الوصف والمخرجات وتوزيع العلامات وطرق التواصل.</p>
+              </article>
+              <article class="score-card">
+                <div class="score-top"><span class="score-ico"><i class="fas fa-folder-tree" aria-hidden="true"></i></span><span class="score-pts">2 نقطة</span></div>
+                <h3>تنظيم محتوى الصف الإلكتروني</h3>
+                <p>تقسيم المحتوى إلى وحدات أو أسابيع بعناوين واضحة وتسلسل منطقي.</p>
+              </article>
+              <article class="score-card">
+                <div class="score-top"><span class="score-ico"><i class="fas fa-video" aria-hidden="true"></i></span><span class="score-pts">5 نقاط</span></div>
+                <h3>نشر المحاضرات</h3>
+                <p>نسبة المنشور إلى المطلوب تراكمياً حتى المرحلة الحالية.</p>
+              </article>
+              <article class="score-card">
+                <div class="score-top"><span class="score-ico"><i class="fas fa-calendar-check" aria-hidden="true"></i></span><span class="score-pts">2 نقطة</span></div>
+                <h3>انتظام نشر المحاضرات</h3>
+                <p>النشر المنتظم والمتوافق مع الجدول الزمني للمساق.</p>
+              </article>
+              <article class="score-card">
+                <div class="score-top"><span class="score-ico"><i class="fas fa-photo-film" aria-hidden="true"></i></span><span class="score-pts">2 نقطة</span></div>
+                <h3>أسلوب الشرح</h3>
+                <p>الدمج بين الفيديو والمادة المكتوبة (PDF/PPT).</p>
+              </article>
+              <article class="score-card">
+                <div class="score-top"><span class="score-ico"><i class="fas fa-circle-play" aria-hidden="true"></i></span><span class="score-pts">1 نقطة</span></div>
+                <h3>مصدر الفيديوهات والشروحات</h3>
+                <p>إعداد المدرس أو مواد خارجية منتقاة مع توضيح منه.</p>
+              </article>
+            </div>
           </div>
-          <p class="slide-kicker">في المساقات قليلة العدد، نوقش مبدئياً استخدام مقابلة قصيرة ضمن التقييم، مع مراعاة طبيعة المساق وأعداد الطلبة.</p>
-        </div>
-      </section>
+        </section>
 
-      <section class="stage-slide" aria-roledescription="شريحة" aria-label="5 من 8">
-        <div class="stage-slide-inner">
-          <span class="eyebrow">04 · الاختبارات النصفية</span><h2>اختبار يقيس الفهم ويُدار بوضوح</h2>
-          <div class="split-layout">
-            <article class="feature-panel emphasis"><span class="tag">الفترة المحددة</span><div class="date-big">2–10</div><h3>ديسمبر 2026</h3><p>الفترة المقررة للاختبارات النصفية للفصل الدراسي 2026/2027.</p></article>
-            <article class="feature-panel"><span class="tag">استعداد المدرس</span><ul><li>الأصل أن يُنفّذ الاختبار إلكترونياً عبر مودل.</li><li>يُراعى تضمين سؤال مقالي واحد على الأقل لقياس الفهم.</li><li>استثناء المساق من النمط الإلكتروني يحتاج تنسيقاً مسبقاً.</li><li>راجع وضوح الأسئلة وتوازنها قبل موعد الاختبار.</li></ul></article>
+        <!-- 4 · بنود التقييم 2 -->
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="4 من 12">
+          <div class="stage-slide-inner">
+            <div class="slide-head">
+              <span class="eyebrow">02 · تقييم الصفوف الدراسية · 2 من 2</span>
+              <h2>الواجبات والتقييم والتفاعل</h2>
+              <p class="head-note"><i class="fas fa-star" aria-hidden="true"></i> 12 من 25 نقطة</p>
+            </div>
+            <div class="score-grid">
+              <article class="score-card">
+                <div class="score-top"><span class="score-ico"><i class="fas fa-list-check" aria-hidden="true"></i></span><span class="score-pts">3 نقاط</span></div>
+                <h3>نشر الواجبات والتكليفات</h3>
+                <p>نسبة المنشور إلى المطلوب تراكمياً حتى المرحلة الحالية.</p>
+              </article>
+              <article class="score-card">
+                <div class="score-top"><span class="score-ico"><i class="fas fa-pen-to-square" aria-hidden="true"></i></span><span class="score-pts">2 نقطة</span></div>
+                <h3>متابعة تقييم الواجبات</h3>
+                <p>تصحيح أعمال الطلبة ورصد التقييمات ومتابعتها.</p>
+              </article>
+              <article class="score-card">
+                <div class="score-top"><span class="score-ico"><i class="fas fa-shapes" aria-hidden="true"></i></span><span class="score-pts">2 نقطة</span></div>
+                <h3>تنوع أساليب التقييم</h3>
+                <p>اختبارات، مشاريع، ملفات إنجاز، وتقييمات مرحلية.</p>
+              </article>
+              <article class="score-card">
+                <div class="score-top"><span class="score-ico"><i class="fas fa-comments" aria-hidden="true"></i></span><span class="score-pts">1 نقطة</span></div>
+                <h3>استفسارات الطلبة</h3>
+                <p>الاستجابة عبر المنتديات والرسائل والتعليقات.</p>
+              </article>
+              <article class="score-card wide">
+                <span class="score-ico"><i class="fas fa-users-rectangle" aria-hidden="true"></i></span>
+                <div>
+                  <h3>التفاعل المباشر مع الطلبة</h3>
+                  <p class="formula"><b>الوجاهي + اللقاءات المباشرة المنفَّذة</b> ÷ المطلوب تراكمياً</p>
+                </div>
+                <span class="score-pts">4 نقاط</span>
+              </article>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="stage-slide" aria-roledescription="شريحة" aria-label="6 من 8">
-        <div class="stage-slide-inner">
-          <span class="eyebrow">05 · تنظيم فترة الاختبارات</span><h2>خفّف التعارض ونسّق الاختبارات العملية</h2>
-          <div class="guidance-list">
-            <div class="guidance-row"><span class="bullet"></span><p><strong>خلال فترة الاختبارات:</strong> تتوقف اللقاءات الوجاهية، وتُخفف الكويزات والتسليمات في الأسابيع المزدحمة.</p></div>
-            <div class="guidance-row"><span class="bullet"></span><p><strong>للاختبار العملي الوجاهي:</strong> يُجرى قدر الإمكان في يوم المحاضرة ومن مدرس المساق نفسه، بالتنسيق مع منسق التخصص.</p></div>
-            <div class="guidance-row"><span class="bullet"></span><p><strong>عند تعذر الموعد أو الوجاهي:</strong> نسّق مع المنسق والمدرس لتحديد الترتيب المناسب قبل إبلاغ الطلبة.</p></div>
+        <!-- 5 · كيف تُحتسب الدرجة -->
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="5 من 12">
+          <div class="stage-slide-inner">
+            <div class="slide-head">
+              <span class="eyebrow">03 · بنود مركز التطوير الأكاديمي</span>
+              <h2>كيف تُحتسب الدرجة؟</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="rubric">
+                <thead>
+                  <tr><th scope="col">البند</th><th scope="col">الدرجة القصوى</th><th scope="col">توزيع الدرجة بحسب نسبة الإنجاز التراكمية</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="name">نشر المحاضرات</td>
+                    <td class="pts">5</td>
+                    <td><div class="bands">
+                      <span class="band">100% فأكثر: <b>5</b></span>
+                      <span class="band">85%: <b>4</b></span>
+                      <span class="band">70%: <b>3</b></span>
+                      <span class="band">50%: <b>2</b></span>
+                      <span class="band">25%: <b>1</b></span>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <td class="name">نشر الواجبات والتكليفات</td>
+                    <td class="pts">3</td>
+                    <td><div class="bands">
+                      <span class="band">100% فأكثر: <b>3</b></span>
+                      <span class="band">75%: <b>2</b></span>
+                      <span class="band">50%: <b>1</b></span>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <td class="name">متابعة تقييم الواجبات</td>
+                    <td class="pts">2</td>
+                    <td><div class="bands">
+                      <span class="band">90% فأكثر: <b>2</b></span>
+                      <span class="band">50%: <b>1</b></span>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <td class="name">استفسارات الطلبة</td>
+                    <td class="pts">1</td>
+                    <td><div class="bands">
+                      <span class="band">يستجيب: <b>1</b></span>
+                      <span class="band">استجابة جزئية: <b>0.5</b></span>
+                      <span class="band">لا توجد استفسارات: <b>1</b></span>
+                    </div></td>
+                  </tr>
+                  <tr>
+                    <td class="name">التفاعل المباشر مع الطلبة</td>
+                    <td class="pts">4</td>
+                    <td><div class="bands">
+                      <span class="band">100% فأكثر: <b>4</b></span>
+                      <span class="band">80%: <b>3.2</b></span>
+                      <span class="band">60%: <b>2.4</b></span>
+                      <span class="band">40%: <b>1.6</b></span>
+                      <span class="band">أكثر من صفر: <b>0.8</b></span>
+                    </div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="callout">كل شريحة تمثل <strong>الحد الأدنى</strong> لنسبة الإنجاز؛ فمن بلغ 85% في نشر المحاضرات حصل على 4 نقاط. أما البنود غير النسبية فتُقيَّم بحسب حالة العنصر: مكتمل، ناقص، أو غير منفَّذ.</p>
           </div>
-          <p class="slide-kicker">أُثيرت حلول للتعارضات مثل بنك الأسئلة أو نافذة بديلة؛ يُرجى اتباع الترتيب الذي تعتمده الجهات الأكاديمية.</p>
-        </div>
-      </section>
+        </section>
 
-      <section class="stage-slide" aria-roledescription="شريحة" aria-label="7 من 8">
-        <div class="stage-slide-inner">
-          <span class="eyebrow">06 · دعم الطلبة</span><h2>وضوح التوقعات يقلل التعثر</h2>
-          <div class="content-grid">
-            <article class="content-card"><span class="tag">قبل التقييم</span><h3>أعلن المطلوب مبكراً</h3><p>وضح نطاق الاختبار أو المشروع، المواعيد، وآلية احتساب الدرجات.</p></article>
-            <article class="content-card"><span class="tag">أثناء الفصل</span><h3>راقب التقدم</h3><p>تابع الغياب والتأخر في التسليم أو ضعف التفاعل، وتواصل مع الطلبة المعنيين.</p></article>
-            <article class="content-card"><span class="tag">عند ظهور مشكلة</span><h3>بادر إلى المعالجة</h3><p>ابدأ بحوار واضح مع الطالب، ثم نسّق مع منسق التخصص إذا احتاج الأمر متابعة إضافية.</p></article>
-            <article class="content-card"><span class="tag">بعد النشاط</span><h3>قدّم تغذية راجعة</h3><p>أعدّ الملاحظات والدرجات في وقت مناسب ليستفيد الطالب منها قبل التقييم التالي.</p></article>
+        <!-- 6 · اللقاءات الأونلاين -->
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="6 من 12">
+          <div class="stage-slide-inner">
+            <div class="slide-head">
+              <span class="eyebrow">04 · اللقاءات الأونلاين</span>
+              <h2>اللقاء الإلكتروني جزء من متابعة المساق</h2>
+            </div>
+            <div class="guide-list">
+              <div class="guide-row">
+                <span class="ico"><i class="fas fa-calendar-days" aria-hidden="true"></i></span>
+                <div><h3>عقد اللقاءات المقررة</h3><p>متابعة انعقاد اللقاءات الأونلاين، بما فيها لقاءات المدرسين الموجودين خارج القطاع.</p></div>
+              </div>
+              <div class="guide-row">
+                <span class="ico"><i class="fas fa-comments" aria-hidden="true"></i></span>
+                <div><h3>الحضور والتفاعل</h3><p>إتاحة فرصة للطلبة للسؤال ومناقشة محتوى المساق أثناء اللقاء.</p></div>
+              </div>
+              <div class="guide-row">
+                <span class="ico"><i class="fas fa-chart-line" aria-hidden="true"></i></span>
+                <div><h3>المتابعة والتقييم</h3><p>إدراج اللقاءات الأونلاين ومتابعة تواصل المدرس مع الطلبة ضمن مراجعة سير المساق.</p></div>
+              </div>
+            </div>
+            <p class="callout">تُراعى طبيعة المساق وظروف المدرس والطلبة عند التنسيق للقاءات.</p>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section class="stage-slide" aria-roledescription="شريحة" aria-label="8 من 8">
-        <div class="stage-slide-inner closing">
-          <div class="closing-mark" aria-hidden="true">✓</div><span class="eyebrow">قائمة تحقق سريعة</span><h2>قبل أن تبدأ الأسبوع</h2>
-          <div class="checklist" style="text-align:right;margin-top:25px">
-            <div class="check-item"><i>✓</i><span>المحتوى والمواد التعليمية محدثة على مودل.</span></div>
-            <div class="check-item"><i>✓</i><span>التكليفات والتقييمات موزعة بوضوح على الفصل.</span></div>
-            <div class="check-item"><i>✓</i><span>الطلبة يعرفون قناة التواصل ومواعيد الأنشطة.</span></div>
-            <div class="check-item"><i>✓</i><span>أي ملاحظة أو تعارض منسق مع الجهة المعنية.</span></div>
+        <!-- 7 · توحيد المادة العلمية -->
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="7 من 12">
+          <div class="stage-slide-inner">
+            <div class="slide-head">
+              <span class="eyebrow">05 · توحيد المادة العلمية</span>
+              <h2>فرصة تعليمية متكافئة بين الشعب</h2>
+            </div>
+            <div class="split">
+              <article class="panel accent">
+                <span class="tag"><i class="fas fa-book" aria-hidden="true"></i> المحتوى الأساسي</span>
+                <h3>منهج وموضوعات موحّدة</h3>
+                <p>في المساقات المشتركة، يتفق المدرسون على الموضوعات الأساسية والمادة العلمية حتى يحصل الطلبة على محتوى متقارب بين الشعب.</p>
+              </article>
+              <article class="panel">
+                <span class="tag"><i class="fas fa-chalkboard" aria-hidden="true"></i> طريقة العرض</span>
+                <h3>مرونة في الشرح والتسجيل</h3>
+                <p>يمكن أن تختلف طريقة شرح المدرس أو تسجيل الفيديو، مع المحافظة على المنهج والمادة العلمية المتفق عليهما.</p>
+              </article>
+            </div>
+            <p class="callout"><strong>Best Students:</strong> متابعة رفع المنهج الموحد والمواد والفيديوهات للمساقات المعنية.</p>
           </div>
-          <p class="lead" style="margin:25px auto 0">شكراً لجهودكم في دعم تعلم الطلبة وجودة برامج القسم.</p>
-        </div>
-      </section>
-      <button class="deck-arrow deck-next" id="deckNext" type="button" aria-label="الشريحة التالية">←</button>
-      <button class="deck-arrow deck-prev" id="deckPrev" type="button" aria-label="الشريحة السابقة">→</button>
-      <div class="progress" id="progress" aria-hidden="true" style="width:12.5%"></div>
-    </main>
+        </section>
+
+
+        <!-- 8 · الالتزام بتعليمات منسق المساق -->
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="8 من 12">
+          <div class="stage-slide-inner">
+            <div class="slide-head">
+              <span class="eyebrow">06 · الالتزام بتعليمات منسق المساق</span>
+              <h2>شرط أساسي لجودة العملية التعليمية</h2>
+              <p class="lead">التزام المدرس بتعليمات المنسق ليس إجراءً شكلياً، بل ضمانة أن يتعلم طلبة المساق المادة نفسها ويُقيَّموا بالمعيار نفسه.</p>
+            </div>
+            <div class="score-grid four">
+              <article class="score-card reason">
+                <div class="score-top"><span class="score-ico"><i class="fas fa-scale-balanced" aria-hidden="true"></i></span></div>
+                <h3>تكافؤ الفرص بين الشعب</h3>
+                <p>طلبة المساق يتعلمون الموضوعات نفسها ويُقيَّمون بالمعيار نفسه أياً كانت الشعبة.</p>
+              </article>
+              <article class="score-card reason">
+                <div class="score-top"><span class="score-ico"><i class="fas fa-arrow-right-arrow-left" aria-hidden="true"></i></span></div>
+                <h3>انتقال الطلبة دون فجوات</h3>
+                <p>تناسق المحتوى يحمي الطالب عند تغيير الشعبة أو الانتقال إلى مساق لاحق أو معادلة.</p>
+              </article>
+              <article class="score-card reason">
+                <div class="score-top"><span class="score-ico"><i class="fas fa-file-circle-check" aria-hidden="true"></i></span></div>
+                <h3>مصداقية التقييم</h3>
+                <p>توحيد الأسئلة وتوزيع العلامات يمنع تفاوت الصعوبة بين شعب المساق.</p>
+              </article>
+              <article class="score-card reason">
+                <div class="score-top"><span class="score-ico"><i class="fas fa-list-check" aria-hidden="true"></i></span></div>
+                <h3>متابعة قابلة للقياس</h3>
+                <p>الالتزام الواضح يسهّل متابعة الصفوف وتوثيقها في تقييم مركز التطوير الأكاديمي.</p>
+              </article>
+            </div>
+            <p class="callout">المنسق يوجّه ويدعم ولا يمثل سلطة إدارية على المدرس؛ وعند وجود قصور يتواصل معه المنسق وتُوثَّق الملاحظات وتُتابع مع رئيس القسم.</p>
+          </div>
+        </section>
+
+        <!-- 9 · معايير المساق المنسق المثالي -->
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="9 من 12">
+          <div class="stage-slide-inner">
+            <div class="slide-head">
+              <span class="eyebrow">07 · المساق المنسّق المثالي</span>
+              <h2>مادة موحّدة وتقييم واحد لجميع الشعب</h2>
+            </div>
+            <div class="score-grid">
+              <article class="score-card compact">
+                <div class="score-top"><span class="score-ico"><i class="fas fa-file-lines" aria-hidden="true"></i></span><h3>وصف المساق والمخرجات</h3><span class="phase">قبل الفصل</span></div>
+                <p>موحّد ومنشور قبل بدء الفصل مع توزيع العلامات وطرق التواصل.</p>
+              </article>
+              <article class="score-card compact">
+                <div class="score-top"><span class="score-ico"><i class="fas fa-calendar-days" aria-hidden="true"></i></span><h3>الخطة الزمنية</h3><span class="phase">قبل الفصل</span></div>
+                <p>توزيع الموضوعات على الأسابيع متفق عليه بين جميع شعب المساق.</p>
+              </article>
+              <article class="score-card compact">
+                <div class="score-top"><span class="score-ico"><i class="fas fa-photo-film" aria-hidden="true"></i></span><h3>المحاضرات والمواد</h3><span class="phase">أثناء الفصل</span></div>
+                <p>الموضوعات والمواد المكتوبة والتدريب العملي موحّدة، والتسجيل بأسلوب كل مدرس.</p>
+              </article>
+              <article class="score-card compact">
+                <div class="score-top"><span class="score-ico"><i class="fas fa-list-check" aria-hidden="true"></i></span><h3>الواجبات والكويزات</h3><span class="phase">أثناء الفصل</span></div>
+                <p>أنشطة متكافئة في المضمون والعدد والمواعيد بين الشعب.</p>
+              </article>
+              <article class="score-card compact">
+                <div class="score-top"><span class="score-ico"><i class="fas fa-file-pen" aria-hidden="true"></i></span><h3>الاختبارات والتقييم</h3><span class="phase">التقييم</span></div>
+                <p>أسئلة موحّدة أو بنك أسئلة مشترك، مع سؤال نظري/مقالي على الأقل.</p>
+              </article>
+              <article class="score-card compact">
+                <div class="score-top"><span class="score-ico"><i class="fas fa-clipboard-check" aria-hidden="true"></i></span><h3>المتابعة والتوثيق</h3><span class="phase">المتابعة</span></div>
+                <p>المنسق يتابع النشر والالتزام ويوثّق الملاحظات ويُبلغ المدرس بها.</p>
+              </article>
+            </div>
+            <p class="callout"><strong>الحرية المسموحة:</strong> أسلوب الشرح وترتيب المحاضرات والتسجيل. أما الموضوعات والمواد المكتوبة والتدريب العملي والاختبار فتبقى موحّدة.</p>
+          </div>
+        </section>
+
+        <!-- 8 · المساقات المكتبية والاستفسارات -->
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="10 من 12">
+          <div class="stage-slide-inner">
+            <div class="slide-head">
+              <span class="eyebrow">08 · المساقات المكتبية واستفسارات الطلبة</span>
+              <h2>تقييم مستمر وتواصل واضح</h2>
+            </div>
+            <div class="split">
+              <article class="panel accent">
+                <span class="tag"><i class="fas fa-book-open-reader" aria-hidden="true"></i> المساقات المكتبية</span>
+                <h3>متابعة خلال الفصل</h3>
+                <p>تضمين تقييم مرحلي للمساق؛ والاقتراح المعتمد أن يكون اختبار المساق المكتبي مقابلة.</p>
+                <p>يُفضّل استخدام مودل وإضافة أنشطة مثل الواجبات والكويزات حيث تلائم المساق.</p>
+              </article>
+              <article class="panel">
+                <span class="tag"><i class="fas fa-comment-dots" aria-hidden="true"></i> استفسارات الطلبة</span>
+                <h3>قناة معلنة واستجابة منتظمة</h3>
+                <p>يوضح المدرس للطلبة قناة التواصل المناسبة، ويتابع استفساراتهم ويرد عليها، خصوصاً ما يتصل بفهم المادة ومتابعة المساق.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9 · الاختبارات النصفية -->
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="11 من 12">
+          <div class="stage-slide-inner">
+            <div class="slide-head">
+              <span class="eyebrow">09 · الاختبارات النصفية</span>
+              <h2>جودة الاختبار ومتابعة تنفيذه</h2>
+            </div>
+            <div class="split">
+              <article class="panel accent">
+                <span class="tag"><i class="fas fa-calendar-day" aria-hidden="true"></i> الموعد المحدد</span>
+                <div class="date-big">2–10</div>
+                <p class="date-month">ديسمبر 2026</p>
+                <h3>فترة الاختبارات النصفية</h3>
+                <p>للفصل الدراسي 2026/2027.</p>
+              </article>
+              <article class="panel">
+                <span class="tag"><i class="fas fa-clipboard-list" aria-hidden="true"></i> ما ينبغي تأكيده</span>
+                <ul>
+                  <li>الأصل تنفيذ الاختبار عبر مودل، مع مراعاة الاستثناءات المعتمدة.</li>
+                  <li>الاهتمام بجودة الأسئلة وقياسها للفهم.</li>
+                  <li>تضمين سؤال نظري/مقالي واحد على الأقل.</li>
+                  <li>متابعة سير الاختبارات والتنسيق بشأن التعارضات.</li>
+                </ul>
+              </article>
+            </div>
+            <p class="callout">خلال فترة الاختبارات تتوقف اللقاءات الوجاهية، وتُخفف الكويزات والتسليمات.</p>
+          </div>
+        </section>
+
+        <!-- 10 · الخلاصة -->
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="12 من 12">
+          <div class="stage-slide-inner closing">
+            <div class="closing-mark" aria-hidden="true"><i class="fas fa-check"></i></div>
+            <span class="eyebrow">محاور المتابعة</span>
+            <h2>جودة المساق تظهر في تفاصيله</h2>
+            <div class="check-grid">
+              <div class="check"><i class="fas fa-circle-check" aria-hidden="true"></i><span>اكتمال تقييم الصفوف وفق بنود مركز التطوير الأكاديمي.</span></div>
+              <div class="check"><i class="fas fa-circle-check" aria-hidden="true"></i><span>انعقاد اللقاءات الأونلاين ومتابعة تفاعل الطلبة.</span></div>
+              <div class="check"><i class="fas fa-circle-check" aria-hidden="true"></i><span>توحيد المادة العلمية والتقييم في المساقات المشتركة.</span></div>
+              <div class="check"><i class="fas fa-circle-check" aria-hidden="true"></i><span>التزام المدرسين بتعليمات منسقي المساقات.</span></div>
+              <div class="check"><i class="fas fa-circle-check" aria-hidden="true"></i><span>تقييم المساقات المكتبية والرد على استفسارات الطلبة.</span></div>
+              <div class="check"><i class="fas fa-circle-check" aria-hidden="true"></i><span>اختبارات نصفية واضحة وعالية الجودة ومتابعة تنفيذها.</span></div>
+            </div>
+            <p class="lead" style="margin-top:clamp(14px,1.8cqw,24px)">شكراً لجهودكم في دعم تعلّم الطلبة وجودة التدريس.</p>
+          </div>
+        </section>
+
+        <button class="deck-arrow deck-prev" id="deckPrev" type="button" aria-label="الشريحة السابقة">→</button>
+        <button class="deck-arrow deck-next" id="deckNext" type="button" aria-label="الشريحة التالية">←</button>
+        <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+      </main>
     </div>
 
     <footer class="presentation-footer">
-      <span class="hint">استخدم ← للتالي و→ للسابق أو مسافة للتنقل · Esc للخروج من ملء الشاشة</span>
-      <div class="controls"><button class="nav-btn" id="next" type="button" aria-label="الشريحة التالية">←</button><span class="counter" id="counter" aria-live="polite">1 / 8</span><button class="nav-btn" id="prev" type="button" aria-label="الشريحة السابقة">→</button></div>
+      <span class="hint">استخدم ← و→ للتنقل، أو مسافة، أو اسحب على الشاشة · Esc للخروج من ملء الشاشة</span>
+      <div class="controls">
+        <button class="nav-btn" id="next" type="button" aria-label="الشريحة التالية">←</button>
+        <span class="counter" id="counter" aria-live="polite">1 / 12</span>
+        <button class="nav-btn" id="prev" type="button" aria-label="الشريحة السابقة">→</button>
+      </div>
     </footer>
   </div>
+
   <script>
-    (()=>{
-      const slides=[...document.querySelectorAll('.stage-slide')],counter=document.getElementById('counter'),progress=document.getElementById('progress'),prev=document.getElementById('prev'),next=document.getElementById('next'),deckPrev=document.getElementById('deckPrev'),deckNext=document.getElementById('deckNext');
-      let current=0;
-      function show(index){current=Math.max(0,Math.min(slides.length-1,index));slides.forEach((slide,i)=>{slide.classList.toggle('active',i===current);slide.setAttribute('aria-hidden',i===current?'false':'true')});counter.textContent=`${current+1} / ${slides.length}`;progress.style.width=`${((current+1)/slides.length)*100}%`;prev.disabled=current===0;next.disabled=current===slides.length-1;deckPrev.disabled=current===0;deckNext.disabled=current===slides.length-1;history.replaceState(null,'',`#slide-${current+1}`)}
-      prev.addEventListener('click',()=>show(current-1));next.addEventListener('click',()=>show(current+1));deckPrev.addEventListener('click',()=>show(current-1));deckNext.addEventListener('click',()=>show(current+1));
-      document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(['ArrowLeft',' ','PageDown'].includes(e.key)){e.preventDefault();show(current+1)}else if(['ArrowRight','Backspace','PageUp'].includes(e.key)){e.preventDefault();show(current-1)}else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1)});
-      document.getElementById('fullscreenBtn').addEventListener('click',async()=>{try{if(!document.fullscreenElement)await document.getElementById('deck').requestFullscreen();else await document.exitFullscreen()}catch{}});
-      const match=location.hash.match(/slide-(\d+)/);if(match)show(Number(match[1])-1);else show(0);
-      let touchStart=null;document.getElementById('deck').addEventListener('touchstart',e=>{touchStart=e.changedTouches[0].clientX},{passive:true});document.getElementById('deck').addEventListener('touchend',e=>{if(touchStart===null)return;const dx=e.changedTouches[0].clientX-touchStart;if(Math.abs(dx)>60)show(current+(dx>0?1:-1));touchStart=null},{passive:true});
+    (() => {
+      const deck = document.getElementById('deck');
+      const main = document.querySelector('.presentation-main');
+      const slides = [...deck.querySelectorAll('.stage-slide')];
+      const counter = document.getElementById('counter');
+      const progress = document.getElementById('progressBar');
+      const prev = document.getElementById('prev');
+      const next = document.getElementById('next');
+      const deckPrev = document.getElementById('deckPrev');
+      const deckNext = document.getElementById('deckNext');
+      let current = 0;
+
+      const isCompact = () => window.matchMedia('(max-width: 820px)').matches;
+
+      function fitDeck() {
+        if (document.fullscreenElement === deck) return;
+        if (isCompact()) { deck.style.width = ''; return; }
+        const availableWidth = Math.min(main.clientWidth || 1180, 1180);
+        const availableHeight = Math.max(0, main.clientHeight || 0);
+        deck.style.width = `${Math.min(availableWidth, availableHeight * 16 / 9)}px`;
+      }
+
+      function show(index) {
+        current = Math.max(0, Math.min(slides.length - 1, index));
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === current);
+          slide.setAttribute('aria-hidden', i === current ? 'false' : 'true');
+        });
+        counter.textContent = `${current + 1} / ${slides.length}`;
+        progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+        prev.disabled = current === 0;
+        next.disabled = current === slides.length - 1;
+        deckPrev.disabled = current === 0;
+        deckNext.disabled = current === slides.length - 1;
+        if (isCompact()) window.scrollTo({ top: 0, behavior: 'smooth' });
+        history.replaceState(null, '', `#slide-${current + 1}`);
+      }
+
+      prev.addEventListener('click', () => show(current - 1));
+      next.addEventListener('click', () => show(current + 1));
+      deckPrev.addEventListener('click', () => show(current - 1));
+      deckNext.addEventListener('click', () => show(current + 1));
+      deck.querySelectorAll('[data-goto]').forEach(el => {
+        el.addEventListener('click', () => show(Number(el.dataset.goto)));
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        if (['ArrowLeft', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); show(current + 1); }
+        else if (['ArrowRight', 'Backspace', 'PageUp'].includes(e.key)) { e.preventDefault(); show(current - 1); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0); }
+        else if (e.key === 'End') { e.preventDefault(); show(slides.length - 1); }
+      });
+
+      document.getElementById('fullscreenBtn').addEventListener('click', async () => {
+        try {
+          if (!document.fullscreenElement) await deck.requestFullscreen();
+          else await document.exitFullscreen();
+        } catch {}
+      });
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      window.addEventListener('resize', fitDeck);
+      document.addEventListener('fullscreenchange', fitDeck);
+      fitDeck();
+
+      const match = location.hash.match(/slide-(\d+)/);
+      show(match ? Number(match[1]) - 1 : 0);
+
+      let touchStart = null;
+      deck.addEventListener('touchstart', e => { touchStart = e.changedTouches[0].clientX; }, { passive: true });
+      deck.addEventListener('touchend', e => {
+        if (touchStart === null) return;
+        const dx = e.changedTouches[0].clientX - touchStart;
+        if (Math.abs(dx) > 60) show(current + (dx > 0 ? 1 : -1));
+        touchStart = null;
+      }, { passive: true });
     })();
   </script>
-  </div>
 </body>
 </html>
