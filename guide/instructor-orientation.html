@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="عرض توجيهي لأعضاء الهيئة التدريسية حول متابعة جودة المساقات وفق بنود مركز التطوير الأكاديمي، وتقييم الأداء التدريسي وتجربة الطالب، واللقاءات الأونلاين، والتزام المدرسين بتعليمات منسقي المساقات، والاختبارات النصفية.">
+  <meta name="description" content="عرض اجتماع مجلس القسم: الخطة التشغيلية للقسم، معايير جودة المساقات وآليات التقييم، تقييم الأداء التدريسي، والاختبارات النصفية.">
   <meta name="theme-color" content="#005baa">
-  <title>عرض توجيهي للمدرسين | قسم الهندسة والأنظمة الإلكترونية</title>
+  <title>اجتماع مجلس القسم | قسم الهندسة والأنظمة الإلكترونية</title>
   <link rel="icon" type="image/png" href="../assets/images/department-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,26 +62,15 @@
     .chip{display:inline-flex;align-items:center;gap:.45em;padding:.34em 1em;border:1px solid #ffffff5c;border-radius:999px;background:#ffffff14;color:#fff;font-size:var(--fs-note);font-weight:600;line-height:1.6}
     .chip i{color:var(--accent-light)}
 
-    /* ---------- محاور اللقاء: شجرة محورين ---------- */
-    .agenda{display:grid;gap:var(--gap)}
-    .branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
-    .branch{padding:.6em .72em .68em;border:1px solid var(--border);border-radius:var(--radius);background:linear-gradient(150deg,#fff,#f4f9fd);box-shadow:0 5px 18px rgba(0,64,128,.06)}
-    .branch-head{display:inline-flex;align-items:center;gap:.5em;padding:.42em .95em;border:0;border-radius:999px;background:var(--primary);color:#fff;font-size:1em;font-weight:800;line-height:1.4;cursor:pointer;box-shadow:0 4px 12px rgba(0,64,128,.18);transition:background .2s,transform .2s}
-    .branch-head i{color:var(--accent-light);font-size:.95em}
-    .branch-head:hover,.branch-head:focus-visible{background:var(--primary-dark)}
-    .branch-kids{position:relative;display:grid;gap:.4em;margin-inline-start:1em;padding-top:.55em;padding-inline-start:.9em;border-inline-start:2px solid rgba(0,91,170,.2)}
-    .kid,.leaf{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.55em;border:1px solid var(--border);border-radius:var(--radius-sm);background:#fff;color:inherit;text-align:start;cursor:pointer;box-shadow:0 3px 12px rgba(0,64,128,.05);transition:transform .18s,border-color .18s,box-shadow .18s}
-    .kid{padding:.44em .66em}
-    .kid:before{content:"";position:absolute;inset-inline-start:-.98em;top:50%;width:.86em;height:2px;transform:translateY(-50%);background:rgba(0,91,170,.2)}
-    .kid:hover,.kid:focus-visible,.leaf:hover,.leaf:focus-visible{transform:translateY(-1px);border-color:rgba(98,187,70,.55);box-shadow:0 8px 20px rgba(0,64,128,.1)}
-    .kid-ico{display:grid;width:1.9em;height:1.9em;place-items:center;border-radius:.55em;background:rgba(0,91,170,.08);color:var(--primary);font-size:.95em}
-    .kid-txt{display:flex;min-width:0;flex-direction:column;gap:.04em}
-    .kid-txt strong{color:var(--primary-dark);font-size:.97em;font-weight:800;line-height:1.4}
-    .kid-txt span{color:var(--text-muted);font-size:.84em;line-height:1.5}
-    .kid-go{color:var(--accent-dark);font-size:.9em}
-    .leaves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
-    .leaf{padding:.5em .75em;grid-template-columns:auto 1fr}
-    .leaf .kid-ico{background:rgba(98,187,70,.14);color:var(--accent-dark)}
+    /* ---------- أجندة الاجتماع ---------- */
+    .agenda-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+    .agenda-item{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.75em;padding:.62em .85em;border:1px solid var(--border);border-inline-start:4px solid rgba(0,91,170,.22);border-radius:var(--radius-sm);background:#fff;color:inherit;text-align:start;cursor:pointer;box-shadow:0 4px 14px rgba(0,64,128,.05);transition:transform .18s,border-color .18s,box-shadow .18s}
+    .agenda-item:hover,.agenda-item:focus-visible{transform:translateY(-1px);border-color:rgba(98,187,70,.5);border-inline-start-color:var(--accent);box-shadow:0 8px 22px rgba(0,64,128,.1)}
+    .agenda-num{display:grid;width:2.15em;height:2.15em;place-items:center;border-radius:.62em;background:rgba(0,91,170,.09);color:var(--primary);font-size:1em;font-weight:900;font-variant-numeric:tabular-nums}
+    .agenda-txt{display:flex;min-width:0;flex-direction:column;gap:.08em}
+    .agenda-txt strong{color:var(--primary-dark);font-size:1em;font-weight:800;line-height:1.4}
+    .agenda-txt span{color:var(--text-muted);font-size:.85em;line-height:1.5}
+    .agenda-go{color:var(--accent-dark);font-size:.9em}
 
     /* ---------- بطاقات بنود التقييم ---------- */
     .score-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-content:center}
@@ -207,7 +196,7 @@
       .cover-inner{grid-template-columns:1fr;justify-items:start}
       .cover-logo{order:-1;width:96px;margin-bottom:10px}
       .cover-slide h1{font-size:2.05rem}
-      .score-grid,.score-grid.four,.crit-grid,.goal-grid,.split,.check-grid,.branches,.leaves{grid-template-columns:1fr}
+      .score-grid,.score-grid.four,.crit-grid,.goal-grid,.split,.check-grid,.agenda-grid{grid-template-columns:1fr}
       .score-card.wide{grid-column:1/-1;grid-template-columns:auto 1fr;row-gap:.3em}
       .score-card.wide .score-pts{grid-column:2;justify-self:start}
       .deck-arrow,.progress{display:none}
@@ -245,6 +234,7 @@
       .cover-inner{grid-template-columns:1fr auto}
       .cover-logo{order:0;width:52mm;margin:0}
       .crit-grid,.goal-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+      .agenda-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
       .score-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
       .score-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))!important}
       .score-card.wide{grid-column:span 2!important}
@@ -280,101 +270,105 @@
     </header>
 
     <div class="presentation-main">
-      <main class="deck" id="deck" aria-roledescription="عرض تقديمي" aria-label="عرض توجيهي لأعضاء الهيئة التدريسية">
+      <main class="deck" id="deck" aria-roledescription="عرض تقديمي" aria-label="عرض اجتماع مجلس القسم">
 
-        <!-- 1 · الغلاف -->
-        <section class="stage-slide cover-slide active" aria-roledescription="شريحة" aria-label="1 من 15">
+        <section class="stage-slide cover-slide active" aria-roledescription="شريحة" aria-label="1 من 17">
           <div class="stage-slide-inner cover-inner">
             <div class="cover-copy">
-              <span class="eyebrow"><i class="fas fa-chalkboard-user" aria-hidden="true"></i> لقاء توجيهي لأعضاء الهيئة التدريسية</span>
-              <h1>لقاء المتابعة<br><span>لتحسين جودة<br>العملية التعليمية</span></h1>
-              <p class="lead">محاور موجزة حول تقييم الصفوف الدراسية، اللقاءات الأونلاين، توحيد المادة العلمية، والتقييم والاختبارات النصفية.</p>
+              <span class="eyebrow"><i class="fas fa-users" aria-hidden="true"></i> قسم الهندسة والأنظمة الإلكترونية</span>
+              <h1>اجتماع مجلس القسم</h1>
+              <p class="lead">نلتقي لتوحيد الرؤية حول خطة القسم، ومعايير جودة المساقات وتقييم الأداء التدريسي، والاستعداد للاختبارات النصفية.</p>
               <div class="chips">
-                <span class="chip"><i class="fas fa-user-tie" aria-hidden="true"></i> إعداد وعرض: م. محمود وليد الشيخ خليل</span>
-                <span class="chip"><i class="fas fa-calendar-day" aria-hidden="true"></i> مجلس القسم · 26 نوفمبر 2026</span>
+                <span class="chip"><i class="fas fa-users" aria-hidden="true"></i> باسم مجلس القسم</span>
+                <span class="chip"><i class="fas fa-calendar-day" aria-hidden="true"></i> 26 نوفمبر 2026</span>
               </div>
             </div>
             <div class="cover-logo" aria-hidden="true"><img src="../assets/images/department-logo.png" alt=""></div>
           </div>
         </section>
-
-        <!-- 2 · محاور اللقاء -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="2 من 15">
+        <!-- 2 · أجندة الاجتماع -->
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="2 من 17">
           <div class="stage-slide-inner">
             <div class="slide-head">
-              <span class="eyebrow">محاور اللقاء</span>
-              <h2>ماذا سنتناول؟</h2>
-              <p class="head-note"><i class="fas fa-hand-pointer" aria-hidden="true"></i> اختر محوراً للانتقال إليه مباشرة</p>
+              <span class="eyebrow">أجندة الاجتماع</span>
+              <h2>بنود الاجتماع</h2>
+              <p class="head-note"><i class="fas fa-hand-pointer" aria-hidden="true"></i> اختر بنداً للانتقال إليه مباشرة</p>
             </div>
-            <div class="agenda">
-              <div class="branches">
-                <section class="branch">
-                  <button class="branch-head" type="button" data-goto="2">
-                    <i class="fas fa-diagram-project" aria-hidden="true"></i> التقييم الأكاديمي
-                  </button>
-                  <div class="branch-kids">
-                    <button class="kid" type="button" data-goto="3">
-                      <span class="kid-ico"><i class="fas fa-clipboard-check" aria-hidden="true"></i></span>
-                      <span class="kid-txt"><strong>تقييم الصفوف الدراسية</strong><span>أحد عشر بنداً بمجموع 25 نقطة.</span></span>
-                      <i class="fas fa-arrow-left kid-go" aria-hidden="true"></i>
-                    </button>
-                    <button class="kid" type="button" data-goto="6">
-                      <span class="kid-ico"><i class="fas fa-user-graduate" aria-hidden="true"></i></span>
-                      <span class="kid-txt"><strong>تقييم الأداء التدريسي</strong><span>ثمانية معايير لتجربة الطالب.</span></span>
-                      <i class="fas fa-arrow-left kid-go" aria-hidden="true"></i>
-                    </button>
-                  </div>
-                </section>
-                <section class="branch">
-                  <button class="branch-head" type="button" data-goto="8">
-                    <i class="fas fa-sitemap" aria-hidden="true"></i> تنسيق المساقات المشتركة
-                  </button>
-                  <div class="branch-kids">
-                    <button class="kid" type="button" data-goto="8">
-                      <span class="kid-ico"><i class="fas fa-ruler-combined" aria-hidden="true"></i></span>
-                      <span class="kid-txt"><strong>النطاق: ما يوحَّد وما يبقى للمدرس</strong></span>
-                      <i class="fas fa-arrow-left kid-go" aria-hidden="true"></i>
-                    </button>
-                    <button class="kid" type="button" data-goto="9">
-                      <span class="kid-ico"><i class="fas fa-handshake-angle" aria-hidden="true"></i></span>
-                      <span class="kid-txt"><strong>المبدأ: التزام المدرس بتعليمات المنسق</strong></span>
-                      <i class="fas fa-arrow-left kid-go" aria-hidden="true"></i>
-                    </button>
-                    <button class="kid" type="button" data-goto="10">
-                      <span class="kid-ico"><i class="fas fa-list-check" aria-hidden="true"></i></span>
-                      <span class="kid-txt"><strong>المعيار: مواصفات المساق المنسّق المثالي</strong></span>
-                      <i class="fas fa-arrow-left kid-go" aria-hidden="true"></i>
-                    </button>
-                  </div>
-                </section>
-              </div>
-              <div class="leaves">
-                <button class="leaf" type="button" data-goto="7">
-                  <span class="kid-ico"><i class="fas fa-video" aria-hidden="true"></i></span>
-                  <span class="kid-txt"><strong>اللقاءات الأونلاين</strong></span>
+            <div class="agenda-grid">
+                <button class="agenda-item" type="button" data-goto="2">
+                  <span class="agenda-num">1</span>
+                  <span class="agenda-txt"><strong>الترحيب والتعارف</strong><span>افتتاح الاجتماع والتعارف بين الحضور.</span></span>
+                  <i class="fas fa-arrow-left agenda-go" aria-hidden="true"></i>
                 </button>
-                <button class="leaf" type="button" data-goto="11">
-                  <span class="kid-ico"><i class="fas fa-book-open-reader" aria-hidden="true"></i></span>
-                  <span class="kid-txt"><strong>المساقات المكتبية</strong></span>
+                <button class="agenda-item" type="button" data-goto="3">
+                  <span class="agenda-num">2</span>
+                  <span class="agenda-txt"><strong>خطة القسم وآليات التنفيذ والمتابعة</strong><span>الخطة التشغيلية للقسم ودور الهيئة الأكاديمية.</span></span>
+                  <i class="fas fa-arrow-left agenda-go" aria-hidden="true"></i>
                 </button>
-                <button class="leaf" type="button" data-goto="12">
-                  <span class="kid-ico"><i class="fas fa-file-pen" aria-hidden="true"></i></span>
-                  <span class="kid-txt"><strong>الاختبارات النصفية</strong></span>
+                <button class="agenda-item" type="button" data-goto="4">
+                  <span class="agenda-num">3</span>
+                  <span class="agenda-txt"><strong>معايير جودة محتوى المساقات وآليات التقييم</strong><span>تقييم الصفوف، تنسيق المساقات، واللقاءات.</span></span>
+                  <i class="fas fa-arrow-left agenda-go" aria-hidden="true"></i>
                 </button>
-                <button class="leaf" type="button" data-goto="13">
-                  <span class="kid-ico"><i class="fas fa-clipboard-list" aria-hidden="true"></i></span>
-                  <span class="kid-txt"><strong>الخطة التشغيلية</strong></span>
+                <button class="agenda-item" type="button" data-goto="13">
+                  <span class="agenda-num">4</span>
+                  <span class="agenda-txt"><strong>معايير تقييم المدرسين والتطوير الأكاديمي</strong><span>معايير تقييم الأداء التدريسي من قبل الطلبة.</span></span>
+                  <i class="fas fa-arrow-left agenda-go" aria-hidden="true"></i>
                 </button>
-              </div>
+                <button class="agenda-item" type="button" data-goto="14">
+                  <span class="agenda-num">5</span>
+                  <span class="agenda-txt"><strong>الامتحانات النصفية: آليات الإعداد والتنفيذ والمتابعة</strong><span>الموعد، جودة الاختبار، وجدول المراقبات.</span></span>
+                  <i class="fas fa-arrow-left agenda-go" aria-hidden="true"></i>
+                </button>
+                <button class="agenda-item" type="button" data-goto="15">
+                  <span class="agenda-num">6</span>
+                  <span class="agenda-txt"><strong>مناقشة المستجدات والمقترحات التي تهم عمل القسم</strong><span>مداخلات ومقترحات أعضاء الهيئة الأكاديمية.</span></span>
+                  <i class="fas fa-arrow-left agenda-go" aria-hidden="true"></i>
+                </button>
             </div>
           </div>
         </section>
 
-        <!-- 3 · التقييم الأكاديمي -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="3 من 15">
+        <!-- 3 · الترحيب والتعارف -->
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="3 من 17">
+          <div class="stage-slide-inner closing">
+            <div class="closing-mark" aria-hidden="true"><i class="fas fa-handshake"></i></div>
+            <span class="eyebrow">01 · الترحيب والتعارف</span>
+            <h2>الترحيب والتعارف</h2>
+            <p class="lead">نرحّب بأعضاء الهيئة الأكاديمية في اجتماع مجلس القسم، ونبدأ بالتعارف قبل الانتقال إلى بنود الاجتماع.</p>
+          </div>
+        </section>
+
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="4 من 17">
           <div class="stage-slide-inner">
             <div class="slide-head">
-              <span class="eyebrow">01 · التقييم الأكاديمي</span>
+              <span class="eyebrow">02 · خطة القسم التشغيلية</span>
+              <h2>الخطة التشغيلية للقسم: ثماني غايات ودور الهيئة الأكاديمية</h2>
+              <p class="lead">خطة القسم التشغيلية تُترجم الخطة الاستراتيجية إلى أهداف وأنشطة ومسؤوليات ومؤشرات أداء وشواهد متابعة.</p>
+            </div>
+            <div class="goal-grid">
+              <article class="goal"><span class="crit-num">1</span><strong>الارتقاء بالمنظومة التعليمية</strong></article>
+              <article class="goal"><span class="crit-num">2</span><strong>التميز في البحث العلمي التطبيقي</strong></article>
+              <article class="goal"><span class="crit-num">3</span><strong>تميز الطلبة والخريجين</strong></article>
+              <article class="goal"><span class="crit-num">4</span><strong>الحوكمة والمرونة المؤسساتية</strong></article>
+              <article class="goal"><span class="crit-num">5</span><strong>الشراكات المجتمعية والدولية</strong></article>
+              <article class="goal"><span class="crit-num">6</span><strong>تميز الكادر الأكاديمي</strong></article>
+              <article class="goal"><span class="crit-num">7</span><strong>تطوير البيئة الأكاديمية</strong></article>
+              <article class="goal"><span class="crit-num">8</span><strong>التميز في التعليم الإلكتروني</strong></article>
+            </div>
+            <div class="invig">
+              <span class="ico"><i class="fas fa-people-group" aria-hidden="true"></i></span>
+              <div>
+                <strong>دعوة للمشاركة</strong>
+                <p>من يستطيع من أعضاء الهيئة الأكاديمية المشاركة في لجان الخطة أو تنفيذ أنشطتها أو رفع شواهدها، فليُبدِ استعداده لرئيس القسم.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="5 من 17">
+          <div class="stage-slide-inner">
+            <div class="slide-head">
+              <span class="eyebrow">03 · جودة المساقات · مسارا التقييم</span>
               <h2>التقييم الأكاديمي لجودة العملية التعليمية</h2>
               <p class="lead">الأول لجاهزية الصف الإلكتروني، والثاني لتجربة الطالب مع المدرس.</p>
             </div>
@@ -407,12 +401,10 @@
             <p class="callout"><strong>المصدر:</strong> بنود مركز التطوير الأكاديمي لتقييم الصفوف، ومعايير مركز التطوير والتعليم الإلكتروني لتقييم الأداء التدريسي.</p>
           </div>
         </section>
-
-        <!-- 4 · بنود التقييم 1 -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="4 من 15">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="6 من 17">
           <div class="stage-slide-inner">
             <div class="slide-head">
-              <span class="eyebrow">02 · تقييم الصفوف الدراسية · 1 من 2</span>
+              <span class="eyebrow">03 · جودة المساقات · المساق والمحتوى والمحاضرات</span>
               <h2>المساق والمحتوى والمحاضرات</h2>
               <p class="head-note"><i class="fas fa-star" aria-hidden="true"></i> 13 من 25 نقطة</p>
             </div>
@@ -450,12 +442,10 @@
             </div>
           </div>
         </section>
-
-        <!-- 4 · بنود التقييم 2 -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="5 من 15">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="7 من 17">
           <div class="stage-slide-inner">
             <div class="slide-head">
-              <span class="eyebrow">03 · تقييم الصفوف الدراسية · 2 من 2</span>
+              <span class="eyebrow">03 · جودة المساقات · الواجبات والتقييم والتفاعل</span>
               <h2>الواجبات والتقييم والتفاعل</h2>
               <p class="head-note"><i class="fas fa-star" aria-hidden="true"></i> 12 من 25 نقطة</p>
             </div>
@@ -491,12 +481,10 @@
             </div>
           </div>
         </section>
-
-        <!-- 5 · كيف تُحتسب الدرجة -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="6 من 15">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="8 من 17">
           <div class="stage-slide-inner">
             <div class="slide-head">
-              <span class="eyebrow">04 · بنود مركز التطوير الأكاديمي</span>
+              <span class="eyebrow">03 · جودة المساقات · كيف تُحتسب الدرجة</span>
               <h2>كيف تُحتسب الدرجة؟</h2>
             </div>
             <div class="table-wrap">
@@ -559,58 +547,37 @@
             <p class="callout">كل شريحة تمثل <strong>الحد الأدنى</strong> لنسبة الإنجاز؛ فمن بلغ 85% في نشر المحاضرات حصل على 4 نقاط. أما البنود غير النسبية فتُقيَّم بحسب حالة العنصر: مكتمل، ناقص، أو غير منفَّذ.</p>
           </div>
         </section>
-
-        <!-- 7 · معايير تقييم الأداء التدريسي -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="7 من 15">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="9 من 17">
           <div class="stage-slide-inner">
             <div class="slide-head">
-              <span class="eyebrow">05 · معايير تقييم الأداء التدريسي من قبل الطلبة</span>
-              <h2>ثمانية معايير تحدد تجربة الطالب</h2>
+              <span class="eyebrow">03 · جودة المساقات · اللقاءات الإلكترونية والوجاهية</span>
+              <h2>اللقاءات الإلكترونية والوجاهية جزء من متابعة المساق</h2>
             </div>
-            <div class="crit-grid">
-              <article class="crit"><span class="crit-num">1</span><div><h3>الالتزام بإتاحة المحتوى</h3><p>يرفع المدرس المحاضرات والمواد التعليمية في مواعيدها المحددة بخطة المساق.</p></div></article>
-              <article class="crit"><span class="crit-num">2</span><div><h3>تنظيم المساق الإلكتروني</h3><p>يعرض محتوى المساق وأنشطته على المنصة بتنظيم واضح يسهّل الوصول إليه.</p></div></article>
-              <article class="crit"><span class="crit-num">3</span><div><h3>جودة المواد التعليمية</h3><p>يقدم مواد دقيقة ومناسبة لأهداف المساق، بما فيها التسجيلات المرئية، وتعزز فهم المفاهيم.</p></div></article>
-              <article class="crit"><span class="crit-num">4</span><div><h3>جودة التدريس وتحقيق مخرجات التعلم</h3><p>يشرح المفاهيم بوضوح وتسلسل، ويربطها بأهداف المساق ومخرجات التعلم.</p></div></article>
-              <article class="crit"><span class="crit-num">5</span><div><h3>إدارة اللقاءات والتفاعل التعليمي</h3><p>يدير اللقاءات المباشرة بفاعلية، ويشجع الطلبة على المشاركة والتفاعل.</p></div></article>
-              <article class="crit"><span class="crit-num">6</span><div><h3>الأنشطة والواجبات والتقويم</h3><p>يقدم أنشطة وتقويمات مرتبطة بأهداف المساق، تتيح تطبيق المعرفة وقياس مخرجات التعلم.</p></div></article>
-              <article class="crit"><span class="crit-num">7</span><div><h3>المتابعة والتغذية الراجعة</h3><p>يرد على استفسارات الطلبة في الوقت المناسب، ويقدم تغذية راجعة بنّاءة تدعم تطوير أدائهم.</p></div></article>
-              <article class="crit"><span class="crit-num">8</span><div><h3>التعامل المهني والعدالة</h3><p>يتعامل مع الطلبة باحترام وإنصاف، ويراعي احتياجاتهم، ويتيح لهم التعبير عن آرائهم في بيئة داعمة.</p></div></article>
-            </div>
-            <p class="callout"><strong>المصدر:</strong> مركز التطوير والتعليم الإلكتروني — معايير تقييم الأداء التدريسي من قبل الطلبة.</p>
-          </div>
-        </section>
-
-        <!-- 8 · اللقاءات الأونلاين -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="8 من 15">
-          <div class="stage-slide-inner">
-            <div class="slide-head">
-              <span class="eyebrow">06 · اللقاءات الأونلاين</span>
-              <h2>اللقاء الإلكتروني جزء من متابعة المساق</h2>
-            </div>
-            <div class="guide-list">
-              <div class="guide-row">
-                <span class="ico"><i class="fas fa-calendar-days" aria-hidden="true"></i></span>
-                <div><h3>عقد اللقاءات المقررة</h3><p>متابعة انعقاد اللقاءات الأونلاين، بما فيها لقاءات المدرسين الموجودين خارج القطاع.</p></div>
-              </div>
-              <div class="guide-row">
-                <span class="ico"><i class="fas fa-comments" aria-hidden="true"></i></span>
-                <div><h3>الحضور والتفاعل</h3><p>إتاحة فرصة للطلبة للسؤال ومناقشة محتوى المساق أثناء اللقاء.</p></div>
-              </div>
-              <div class="guide-row">
-                <span class="ico"><i class="fas fa-chart-line" aria-hidden="true"></i></span>
-                <div><h3>المتابعة والتقييم</h3><p>إدراج اللقاءات الأونلاين ومتابعة تواصل المدرس مع الطلبة ضمن مراجعة سير المساق.</p></div>
-              </div>
+            <div class="split">
+              <article class="panel accent">
+                <span class="tag"><i class="fas fa-video" aria-hidden="true"></i> اللقاءات الإلكترونية</span>
+                <ul>
+                  <li>متابعة انعقاد اللقاءات المقررة، بما فيها لقاءات المدرسين الموجودين خارج القطاع.</li>
+                  <li>إتاحة فرصة للطلبة للسؤال ومناقشة محتوى المساق أثناء اللقاء.</li>
+                  <li>إدراج اللقاءات ومتابعة تواصل المدرس مع الطلبة ضمن مراجعة سير المساق.</li>
+                </ul>
+              </article>
+              <article class="panel">
+                <span class="tag"><i class="fas fa-chalkboard-user" aria-hidden="true"></i> اللقاءات الوجاهية</span>
+                <ul>
+                  <li>الالتزام بمواعيد المحاضرات في الجدول الوجاهي المحدَّث أسبوعياً.</li>
+                  <li>تخصيص الدوام الوجاهي للمناقشة (ديسكشن).</li>
+                  <li>متابعة حضور الطلبة وتفاعلهم في القاعة.</li>
+                </ul>
+              </article>
             </div>
             <p class="callout">تُراعى طبيعة المساق وظروف المدرس والطلبة عند التنسيق للقاءات.</p>
           </div>
         </section>
-
-        <!-- 7 · توحيد المادة العلمية -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="9 من 15">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="10 من 17">
           <div class="stage-slide-inner">
             <div class="slide-head">
-              <span class="eyebrow">07 · توحيد المادة العلمية</span>
+              <span class="eyebrow">03 · جودة المساقات · النطاق</span>
               <h2>النطاق: ما يوحَّد وما يبقى للمدرس</h2>
               <p class="lead">الموضوعات والمواد المكتوبة والتدريب العملي والاختبار موحّدة؛ وأسلوب الشرح وتسجيل الفيديو وترتيب المحاضرات متروك للمدرس.</p>
             </div>
@@ -628,13 +595,10 @@
             </div>
           </div>
         </section>
-
-
-        <!-- 8 · الالتزام بتعليمات منسق المساق -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="10 من 15">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="11 من 17">
           <div class="stage-slide-inner">
             <div class="slide-head">
-              <span class="eyebrow">08 · الالتزام بتعليمات منسق المساق</span>
+              <span class="eyebrow">03 · جودة المساقات · المبدأ</span>
               <h2>المبدأ: التزام المدرس بتعليمات المنسق</h2>
               <p class="lead">ضمانة أن يتعلم طلبة المساق المادة نفسها ويُقيَّموا بالمعيار نفسه، لا إجراءً شكلياً.</p>
             </div>
@@ -663,12 +627,10 @@
             <p class="callout">منسّق كل مساق مكلّف بمتابعة التزام المدرس بخطة المساق والمادة الموحّدة، والتواصل معه عند وجود قصور، وتوثيق الملاحظات ومتابعتها مع رئيس القسم.</p>
           </div>
         </section>
-
-        <!-- 9 · معايير المساق المنسق المثالي -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="11 من 15">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="12 من 17">
           <div class="stage-slide-inner">
             <div class="slide-head">
-              <span class="eyebrow">09 · المساق المنسّق المثالي</span>
+              <span class="eyebrow">03 · جودة المساقات · المعيار</span>
               <h2>المعيار: مواصفات المساق المنسّق المثالي</h2>
               <p class="lead">ستة عناصر تُقرأ بالترتيب: قبل الفصل، وأثناءه، ثم التقييم والمتابعة.</p>
             </div>
@@ -700,12 +662,10 @@
             </div>
           </div>
         </section>
-
-        <!-- 8 · المساقات المكتبية والاستفسارات -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="12 من 15">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="13 من 17">
           <div class="stage-slide-inner">
             <div class="slide-head">
-              <span class="eyebrow">10 · المساقات المكتبية</span>
+              <span class="eyebrow">03 · جودة المساقات · المساقات المكتبية</span>
               <h2>المساقات المكتبية واستفسارات الطلبة</h2>
             </div>
             <div class="split">
@@ -723,12 +683,29 @@
             </div>
           </div>
         </section>
-
-        <!-- 9 · الاختبارات النصفية -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="13 من 15">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="14 من 17">
           <div class="stage-slide-inner">
             <div class="slide-head">
-              <span class="eyebrow">11 · الاختبارات النصفية</span>
+              <span class="eyebrow">04 · تقييم المدرسين · معايير الأداء التدريسي</span>
+              <h2>ثمانية معايير تحدد تجربة الطالب</h2>
+            </div>
+            <div class="crit-grid">
+              <article class="crit"><span class="crit-num">1</span><div><h3>الالتزام بإتاحة المحتوى</h3><p>يرفع المدرس المحاضرات والمواد التعليمية في مواعيدها المحددة بخطة المساق.</p></div></article>
+              <article class="crit"><span class="crit-num">2</span><div><h3>تنظيم المساق الإلكتروني</h3><p>يعرض محتوى المساق وأنشطته على المنصة بتنظيم واضح يسهّل الوصول إليه.</p></div></article>
+              <article class="crit"><span class="crit-num">3</span><div><h3>جودة المواد التعليمية</h3><p>يقدم مواد دقيقة ومناسبة لأهداف المساق، بما فيها التسجيلات المرئية، وتعزز فهم المفاهيم.</p></div></article>
+              <article class="crit"><span class="crit-num">4</span><div><h3>جودة التدريس وتحقيق مخرجات التعلم</h3><p>يشرح المفاهيم بوضوح وتسلسل، ويربطها بأهداف المساق ومخرجات التعلم.</p></div></article>
+              <article class="crit"><span class="crit-num">5</span><div><h3>إدارة اللقاءات والتفاعل التعليمي</h3><p>يدير اللقاءات المباشرة بفاعلية، ويشجع الطلبة على المشاركة والتفاعل.</p></div></article>
+              <article class="crit"><span class="crit-num">6</span><div><h3>الأنشطة والواجبات والتقويم</h3><p>يقدم أنشطة وتقويمات مرتبطة بأهداف المساق، تتيح تطبيق المعرفة وقياس مخرجات التعلم.</p></div></article>
+              <article class="crit"><span class="crit-num">7</span><div><h3>المتابعة والتغذية الراجعة</h3><p>يرد على استفسارات الطلبة في الوقت المناسب، ويقدم تغذية راجعة بنّاءة تدعم تطوير أدائهم.</p></div></article>
+              <article class="crit"><span class="crit-num">8</span><div><h3>التعامل المهني والعدالة</h3><p>يتعامل مع الطلبة باحترام وإنصاف، ويراعي احتياجاتهم، ويتيح لهم التعبير عن آرائهم في بيئة داعمة.</p></div></article>
+            </div>
+            <p class="callout"><strong>المصدر:</strong> مركز التطوير والتعليم الإلكتروني — معايير تقييم الأداء التدريسي من قبل الطلبة.</p>
+          </div>
+        </section>
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="15 من 17">
+          <div class="stage-slide-inner">
+            <div class="slide-head">
+              <span class="eyebrow">05 · الاختبارات النصفية</span>
               <h2>فترة الاختبارات النصفية ومتطلبات تنفيذها</h2>
             </div>
             <div class="split">
@@ -737,7 +714,7 @@
                 <h3>فترة الاختبارات النصفية</h3>
                 <p class="date-range">من <b>2</b> إلى <b>10</b></p>
                 <p class="date-month">من شهر ديسمبر (شهر 12) · 2026</p>
-                <p class="panel-note">للفصل الدراسي 2026/2027. وخلالها تتوقف اللقاءات الوجاهية، وتُخفف الكويزات والتسليمات.</p>
+                <p class="panel-note">للفصل الدراسي 2026/2027. وخلالها <strong>تتوقف اللقاءات الوجاهية</strong>، وتُخفف الكويزات والتسليمات.</p>
               </article>
               <article class="panel">
                 <span class="tag"><i class="fas fa-clipboard-list" aria-hidden="true"></i> ما ينبغي تأكيده</span>
@@ -746,6 +723,7 @@
                   <li>الاهتمام بجودة الأسئلة وقياسها للفهم.</li>
                   <li>تضمين سؤال نظري/مقالي واحد على الأقل.</li>
                   <li>متابعة سير الاختبارات والتنسيق بشأن التعارضات.</li>
+                  <li>تعليق المحاضرات الوجاهية خلال فترة الاختبارات.</li>
                 </ul>
               </article>
             </div>
@@ -758,46 +736,39 @@
             </div>
           </div>
         </section>
-
-        <!-- 13 · الخطة التشغيلية للقسم -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="14 من 15">
+        <!-- 16 · مناقشة المستجدات والمقترحات -->
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="16 من 17">
           <div class="stage-slide-inner">
             <div class="slide-head">
-              <span class="eyebrow">12 · الخطة التشغيلية للقسم</span>
-              <h2>الخطة التشغيلية للقسم: ثماني غايات ودور الهيئة الأكاديمية</h2>
-              <p class="lead">خطة القسم التشغيلية تُترجم الخطة الاستراتيجية إلى أهداف وأنشطة ومسؤوليات ومؤشرات أداء وشواهد متابعة.</p>
+              <span class="eyebrow">06 · مناقشة المستجدات والمقترحات</span>
+              <h2>مناقشة المستجدات والمقترحات التي تهم عمل القسم</h2>
             </div>
-            <div class="goal-grid">
-              <article class="goal"><span class="crit-num">1</span><strong>الارتقاء بالمنظومة التعليمية</strong></article>
-              <article class="goal"><span class="crit-num">2</span><strong>التميز في البحث العلمي التطبيقي</strong></article>
-              <article class="goal"><span class="crit-num">3</span><strong>تميز الطلبة والخريجين</strong></article>
-              <article class="goal"><span class="crit-num">4</span><strong>الحوكمة والمرونة المؤسساتية</strong></article>
-              <article class="goal"><span class="crit-num">5</span><strong>الشراكات المجتمعية والدولية</strong></article>
-              <article class="goal"><span class="crit-num">6</span><strong>تميز الكادر الأكاديمي</strong></article>
-              <article class="goal"><span class="crit-num">7</span><strong>تطوير البيئة الأكاديمية</strong></article>
-              <article class="goal"><span class="crit-num">8</span><strong>التميز في التعليم الإلكتروني</strong></article>
+            <div class="split">
+              <article class="panel accent">
+                <span class="tag"><i class="fas fa-bullhorn" aria-hidden="true"></i> المستجدات</span>
+                <h3>ما استجد خلال الفصل</h3>
+                <p>يُطرح في هذا البند ما استجد على سير العملية التعليمية في القسم خلال الفصل الدراسي.</p>
+              </article>
+              <article class="panel">
+                <span class="tag"><i class="fas fa-lightbulb" aria-hidden="true"></i> المقترحات</span>
+                <h3>أفكار تطوير العمل</h3>
+                <p>تُطرح مقترحات أعضاء الهيئة الأكاديمية التي تهم عمل القسم وتطوير أدائه.</p>
+              </article>
             </div>
-            <div class="invig">
-              <span class="ico"><i class="fas fa-people-group" aria-hidden="true"></i></span>
-              <div>
-                <strong>دعوة للمشاركة</strong>
-                <p>من يستطيع من أعضاء الهيئة الأكاديمية المشاركة في لجان الخطة أو تنفيذ أنشطتها أو رفع شواهدها، فليُبدِ استعداده لرئيس القسم.</p>
-              </div>
-            </div>
+            <p class="callout">المداخلات مفتوحة لجميع الحضور في هذا البند.</p>
           </div>
         </section>
 
-        <!-- 14 · الخلاصة -->
-        <section class="stage-slide" aria-roledescription="شريحة" aria-label="15 من 15">
+        <section class="stage-slide" aria-roledescription="شريحة" aria-label="17 من 17">
           <div class="stage-slide-inner closing">
             <div class="closing-mark" aria-hidden="true"><i class="fas fa-check"></i></div>
             <span class="eyebrow">محاور المتابعة</span>
             <h2>جودة المساق تظهر في تفاصيله</h2>
             <div class="check-grid">
               <div class="check"><i class="fas fa-circle-check" aria-hidden="true"></i><span>اكتمال تقييم الصفوف وتقييم الأداء التدريسي وفق معايير مركز التطوير.</span></div>
-              <div class="check"><i class="fas fa-circle-check" aria-hidden="true"></i><span>انعقاد اللقاءات الأونلاين ومتابعة تفاعل الطلبة.</span></div>
-              <div class="check"><i class="fas fa-circle-check" aria-hidden="true"></i><span>توحيد المادة العلمية والتقييم في المساقات المشتركة.</span></div>
-              <div class="check"><i class="fas fa-circle-check" aria-hidden="true"></i><span>التزام المدرسين بتعليمات منسقي المساقات.</span></div>
+              <div class="check"><i class="fas fa-circle-check" aria-hidden="true"></i><span>انتظام اللقاءات الإلكترونية والوجاهية ومتابعة تفاعل الطلبة.</span></div>
+              <div class="check"><i class="fas fa-circle-check" aria-hidden="true"></i><span>توحيد المادة العلمية والتقييم، والتزام المدرسين بتعليمات المنسق.</span></div>
+              <div class="check"><i class="fas fa-circle-check" aria-hidden="true"></i><span>المشاركة في تنفيذ الخطة التشغيلية للقسم.</span></div>
               <div class="check"><i class="fas fa-circle-check" aria-hidden="true"></i><span>تقييم المساقات المكتبية والرد على استفسارات الطلبة.</span></div>
               <div class="check"><i class="fas fa-circle-check" aria-hidden="true"></i><span>اختبارات نصفية عالية الجودة والالتزام بجدول المراقبات.</span></div>
             </div>
@@ -815,7 +786,7 @@
       <span class="hint">استخدم ← و→ للتنقل، أو مسافة، أو اسحب على الشاشة · Esc للخروج من ملء الشاشة</span>
       <div class="controls">
         <button class="nav-btn" id="next" type="button" aria-label="الشريحة التالية">←</button>
-        <span class="counter" id="counter" aria-live="polite">1 / 15</span>
+        <span class="counter" id="counter" aria-live="polite">1 / 17</span>
         <button class="nav-btn" id="prev" type="button" aria-label="الشريحة السابقة">→</button>
       </div>
     </footer>
