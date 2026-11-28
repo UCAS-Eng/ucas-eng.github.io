@@ -110,8 +110,14 @@
     .panel p,.panel li{margin:0;color:var(--text-light);font-size:.96em;line-height:1.7}
     .panel ul{display:grid;gap:.3em;margin:0;padding-inline-start:1.15em;list-style:disc}
     .panel li::marker{color:var(--accent-dark)}
-    .date-big{margin:.05em 0;color:var(--primary);font-size:6cqw;font-weight:900;line-height:1;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;text-align:right}
-    .date-month{margin:0;color:var(--primary-dark);font-size:1.35em;font-weight:800;line-height:1.4}
+    .date-range{margin:.1em 0 0;color:var(--primary);font-size:clamp(1.5rem,3.1cqw,2.5rem);font-weight:900;line-height:1.35}
+    .date-range b{font-size:1.5em;font-variant-numeric:tabular-nums}
+    .date-month{margin:0;color:var(--primary-dark);font-size:1.14em;font-weight:800;line-height:1.5}
+    .panel-note{margin:.15em 0 0;color:var(--text-muted);font-size:.88em;line-height:1.6}
+    .invig{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1em;margin-top:var(--gap);padding:.68em 1.1em;border:1px solid rgba(98,187,70,.45);border-inline-start:4px solid var(--accent);border-radius:var(--radius-sm);background:linear-gradient(135deg,rgba(98,187,70,.14),rgba(0,91,170,.05))}
+    .invig .ico{display:grid;width:2.3em;height:2.3em;place-items:center;border-radius:.6em;background:#fff;color:var(--accent-dark)}
+    .invig strong{display:block;color:var(--primary-dark);font-size:1.06em;font-weight:800;line-height:1.4}
+    .invig p{margin:0;color:var(--text-light);font-size:.92em;line-height:1.6}
     .callout{margin-top:var(--gap);padding:.7em 1em;border-inline-start:4px solid var(--accent);border-radius:var(--radius-sm);background:linear-gradient(135deg,rgba(0,91,170,.07),rgba(98,187,70,.08));color:var(--text-light);font-size:.94em;line-height:1.7}
     .callout strong{color:var(--primary-dark)}
 
@@ -218,7 +224,10 @@
       .split,.check-grid{grid-template-columns:1fr 1fr!important}
       .check-grid .check:last-child:nth-child(odd){grid-column:1/-1!important}
       .rubric{font-size:10.5pt}
-      .date-big{font-size:30pt}
+      .date-range{font-size:26pt}
+      .invig{padding:3mm 4mm}
+      .invig strong{font-size:12.5pt}
+      .invig p{font-size:11pt}
       .closing h2{font-size:25pt}
       .closing .lead{font-size:13pt}
     }
@@ -298,7 +307,7 @@
               </button>
               <button class="topic-card" type="button" data-goto="10">
                 <span class="topic-ico"><i class="fas fa-file-pen" aria-hidden="true"></i></span>
-                <span class="topic-body"><strong>الاختبارات النصفية</strong><span>2–10 ديسمبر 2026.</span></span>
+                <span class="topic-body"><strong>الاختبارات النصفية</strong><span>من 2 إلى 10 من شهر ديسمبر (12).</span></span>
                 <i class="fas fa-arrow-left topic-go" aria-hidden="true"></i>
               </button>
             </div>
@@ -605,15 +614,15 @@
           <div class="stage-slide-inner">
             <div class="slide-head">
               <span class="eyebrow">09 · الاختبارات النصفية</span>
-              <h2>جودة الاختبار ومتابعة تنفيذه</h2>
+              <h2>فترة الاختبارات النصفية ومتطلبات تنفيذها</h2>
             </div>
             <div class="split">
               <article class="panel accent">
                 <span class="tag"><i class="fas fa-calendar-day" aria-hidden="true"></i> الموعد المحدد</span>
-                <div class="date-big">2–10</div>
-                <p class="date-month">ديسمبر 2026</p>
                 <h3>فترة الاختبارات النصفية</h3>
-                <p>للفصل الدراسي 2026/2027.</p>
+                <p class="date-range">من <b>2</b> إلى <b>10</b></p>
+                <p class="date-month">من شهر ديسمبر (شهر 12) · 2026</p>
+                <p class="panel-note">للفصل الدراسي 2026/2027. وخلالها تتوقف اللقاءات الوجاهية، وتُخفف الكويزات والتسليمات.</p>
               </article>
               <article class="panel">
                 <span class="tag"><i class="fas fa-clipboard-list" aria-hidden="true"></i> ما ينبغي تأكيده</span>
@@ -625,7 +634,13 @@
                 </ul>
               </article>
             </div>
-            <p class="callout">خلال فترة الاختبارات تتوقف اللقاءات الوجاهية، وتُخفف الكويزات والتسليمات.</p>
+            <div class="invig">
+              <span class="ico"><i class="fas fa-user-shield" aria-hidden="true"></i></span>
+              <div>
+                <strong>الالتزام بجدول المراقبات</strong>
+                <p>حضور الاختبار في موعده والقاعة المحددة، وتنفيذ مهمة المراقبة كما وردت في الجدول، والتبليغ المبكر عن أي تعارض.</p>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -641,7 +656,7 @@
               <div class="check"><i class="fas fa-circle-check" aria-hidden="true"></i><span>توحيد المادة العلمية والتقييم في المساقات المشتركة.</span></div>
               <div class="check"><i class="fas fa-circle-check" aria-hidden="true"></i><span>التزام المدرسين بتعليمات منسقي المساقات.</span></div>
               <div class="check"><i class="fas fa-circle-check" aria-hidden="true"></i><span>تقييم المساقات المكتبية والرد على استفسارات الطلبة.</span></div>
-              <div class="check"><i class="fas fa-circle-check" aria-hidden="true"></i><span>اختبارات نصفية واضحة وعالية الجودة ومتابعة تنفيذها.</span></div>
+              <div class="check"><i class="fas fa-circle-check" aria-hidden="true"></i><span>اختبارات نصفية عالية الجودة والالتزام بجدول المراقبات.</span></div>
             </div>
             <p class="lead" style="margin-top:clamp(14px,1.8cqw,24px)">شكراً لجهودكم في دعم تعلّم الطلبة وجودة التدريس.</p>
           </div>
