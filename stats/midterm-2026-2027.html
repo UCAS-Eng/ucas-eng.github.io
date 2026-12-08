@@ -4,142 +4,308 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>إحصائية الاختبارات النصفية - قسم هندسة الحاسوب</title>
-<meta name="description" content="إحصائية الاختبارات النصفية في صفوف قسم هندسة الحاسوب بحسب التخصص والمساق والمدرس مع تاريخ العقد، الفصل الأول 2026-2027">
+<meta name="description" content="إحصائية الاختبارات النصفية في صفوف قسم هندسة الحاسوب: نسب وأرقام بحسب التخصص والمساق والمدرس مع تاريخ العقد وإمكانية تصدير البيانات إلى Excel">
 <style>
-:root{--primary:#005baa;--primary-dark:#004080;--accent:#62bb46;--bg:#f0f5fa;--card:#fff;
---text:#1a1a2e;--muted:#6a7285;--border:rgba(0,91,170,.12);--ok:#1e7d3c;--okbg:#e6f6eb;
---no:#a52222;--nobg:#fdeaea;--na:#5a6270;--nabg:#eef0f4}
+:root{--primary:#005baa;--primary-dark:#004080;--primary-light:#0a7bd8;--accent:#62bb46;
+--bg:#eef4fa;--card:#fff;--text:#16233a;--muted:#66738a;--border:rgba(0,91,170,.14);
+--ok:#1e7d3c;--okbg:#e7f7ec;--no:#a52222;--nobg:#fdecec;--na:#586072;--nabg:#eceef3;
+--shadow:0 6px 24px rgba(16,42,74,.08);--shadow-hover:0 12px 32px rgba(16,42,74,.13)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);direction:rtl;
-font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",Arial,sans-serif;line-height:1.7;text-align:start}
-header{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;padding:36px 22px 28px}
-.wrap{max-width:1180px;margin:0 auto}
-header h1{margin:0 0 6px;font-size:clamp(22px,3vw,31px)}
-header p{margin:2px 0;opacity:.93;font-size:15px}
-main{max-width:1180px;margin:0 auto;padding:24px 18px 60px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
-@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:560px){.cards{grid-template-columns:1fr}}
-.card{background:var(--card);border-radius:16px;padding:15px 18px;box-shadow:0 6px 22px rgba(0,0,0,.06);
-border-inline-start:6px solid var(--primary)}
-.card .n{font-size:29px;font-weight:700;line-height:1.2}
-.card .l{font-size:14px;color:var(--muted)}
-.card.ok{border-color:var(--ok)} .card.no{border-color:var(--no)} .card.na{border-color:var(--na)}
-.lead{background:#fff;border-radius:14px;padding:12px 16px;margin:0 0 18px;font-size:14px;
-box-shadow:0 4px 18px rgba(0,0,0,.05);color:#333}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;border-bottom:2px solid var(--border);padding-bottom:10px}
+font-family:"Segoe UI","Noto Naskh Arabic","Tahoma",Arial,sans-serif;line-height:1.75;text-align:start}
+a{color:var(--primary-dark)}
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,#00325f,#005baa 55%,#0a7bd8);color:#fff;
+padding:40px 22px 34px}
+header::after{content:"";position:absolute;inset:auto -80px -120px auto;width:340px;height:340px;border-radius:50%;
+background:rgba(255,255,255,.07)}
+.wrap{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:.4px;background:rgba(255,255,255,.16);
+border:1px solid rgba(255,255,255,.3);padding:4px 12px;border-radius:999px;margin-bottom:12px}
+header h1{margin:0 0 8px;font-size:clamp(23px,3.2vw,33px);line-height:1.35}
+header p{margin:3px 0;font-size:15px;opacity:.94}
+main{max-width:1200px;margin:0 auto;padding:0 18px 64px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:-26px;position:relative;z-index:2}
+@media(max-width:560px){.kpis{margin-top:18px;gap:10px}.kpi .n{font-size:26px}}
+.kpi{background:var(--card);border-radius:16px;padding:16px 16px 14px;box-shadow:var(--shadow);
+border-top:5px solid var(--primary)}
+.kpi .n{font-size:32px;font-weight:800;line-height:1.1;letter-spacing:-.5px}
+.kpi .l{font-size:13.5px;color:var(--muted);margin-top:2px}
+.kpi .p{font-size:12.5px;font-weight:700;margin-top:6px}
+.kpi.ok{border-top-color:var(--ok)}.kpi.ok .p{color:var(--ok)}
+.kpi.no{border-top-color:var(--no)}.kpi.no .p{color:var(--no)}
+.kpi.na{border-top-color:var(--na)}.kpi.na .p{color:var(--na)}
+.kpi.ex{border-top-color:#b8860b}.kpi.ex .p{color:#8a6508}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:22px 0 6px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:#fff;text-decoration:none;
+padding:10px 18px;border-radius:12px;font-size:14px;font-weight:600;box-shadow:0 6px 18px rgba(0,91,170,.25)}
+.btn:hover{background:var(--primary-dark)}
+.btn.ghost{background:#fff;color:var(--primary-dark);border:1px solid var(--border);box-shadow:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;border-bottom:2px solid var(--border);padding-bottom:12px;margin:26px 0 18px}
 .tabs button{border:1px solid var(--border);background:#fff;color:var(--primary-dark);border-radius:999px;
-padding:8px 18px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+padding:8px 17px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:.15s}
+.tabs button:hover{background:#e9f2fb}
 .tabs button[aria-selected="true"]{background:var(--primary);color:#fff;border-color:var(--primary)}
 .panel[hidden]{display:none}
-h2{font-size:20px;margin:28px 0 10px;padding-inline-start:10px;border-inline-start:5px solid var(--accent)}
-h3{font-size:16px;margin:18px 0 8px;color:var(--primary-dark)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-.chips a{background:#fff;border:1px solid var(--border);border-radius:999px;padding:5px 13px;font-size:13px;
-color:var(--primary-dark);text-decoration:none}
-.chips a:hover{background:#e8f1fa}
+h2{font-size:20px;margin:30px 0 12px;padding-inline-start:11px;border-inline-start:5px solid var(--accent)}
+h3{font-size:15.5px;margin:20px 0 8px;color:var(--primary-dark);display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.chips a{background:#fff;border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:13px;
+color:var(--primary-dark);text-decoration:none;font-weight:600}
+.chips a:hover{background:#e9f2fb}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.box{background:#fff;border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+.box h3{margin-top:0}
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+.bar-row .nm{font-size:13.5px;font-weight:600}
+.bar-row .vl{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:26px;text-align:end}
+.track{grid-column:1/-1;height:10px;background:#e8eef6;border-radius:999px;overflow:hidden;display:flex}
+.track .fill{background:linear-gradient(90deg,#1e7d3c,#4caf50);height:100%}
+.track .fill2{background:#dcdfe6;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px}
+.dot-ok{background:#4caf50}.dot-no{background:#dcdfe6}
+.dates{display:flex;flex-direction:column;gap:9px}
+.drow{display:grid;grid-template-columns:96px 1fr 30px;gap:10px;align-items:center;font-size:13px}
+.drow .track2{display:block;background:#eaf0f7;border-radius:6px;padding:0}
+.drow .dt{color:var(--muted);font-variant-numeric:tabular-nums}
+.dbar{display:block;height:14px;border-radius:6px;background:linear-gradient(90deg,#005baa,#0a7bd8);min-width:6px}
+.drow .c{font-weight:700;font-size:12.5px;text-align:start}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;
-box-shadow:0 4px 18px rgba(0,0,0,.05);direction:rtl;margin-bottom:6px}
-th,td{padding:9px 12px;text-align:start;vertical-align:top;border-bottom:1px solid var(--border);font-size:14px}
-th{background:#e8f1fa;font-weight:700;color:var(--primary-dark);white-space:nowrap}
-tr:last-child td{border-bottom:none}
-tbody tr:hover{background:#f7fbff}
-.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600;white-space:nowrap}
+box-shadow:var(--shadow);direction:rtl;margin-bottom:8px}
+th,td{padding:9px 12px;text-align:start;vertical-align:top;border-bottom:1px solid var(--border);font-size:13.5px}
+th{background:#e6eff9;font-weight:700;color:var(--primary-dark);white-space:nowrap;font-size:13px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f6faff}
+tfoot td{background:#eef4fb;font-weight:700}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
 .badge.ok{background:var(--okbg);color:var(--ok)}
 .badge.no{background:var(--nobg);color:var(--no)}
 .badge.na{background:var(--nabg);color:var(--na)}
-.small{color:var(--muted);font-size:13px}
-.date{line-height:1.9;font-variant-numeric:tabular-nums}
-.tbl{overflow-x:auto;border-radius:14px;margin-bottom:6px}
-.note{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 4px 18px rgba(0,0,0,.05);font-size:14px;color:#333}
-.note ul{margin:8px 0 0;padding-inline-start:22px}
-.note li{margin:4px 0}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:18px}
-.sp-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin:30px 0 6px}
+.badge.ex{background:#fdf3d8;color:#8a6508}
+.small{color:var(--muted);font-size:12.5px}
+.date{font-variant-numeric:tabular-nums}
+.tbl{overflow-x:auto;border-radius:14px;margin-bottom:8px}
+.sp-head{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;margin:32px 0 10px}
 .sp-head h2{margin:0}
-.counts{font-size:13px;color:var(--muted)}
-@media print{body{background:#fff}.card,table,.note,.lead{box-shadow:none;border:1px solid #ddd}
-.tabs,.chips{display:none}.panel[hidden]{display:block !important}
-header{background:#004080 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-tr{page-break-inside:avoid}}
+.counts{font-size:13px;color:var(--muted);font-weight:600}
+.note{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);font-size:13.8px}
+.note ul{margin:8px 0 0;padding-inline-start:22px}
+.note li{margin:5px 0}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0 0}
+.kv div{background:#f5f9fe;border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--muted)}
+.kv b{display:block;font-size:19px;color:var(--text);font-weight:800}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:26px 10px 10px}
+@media print{
+ body{background:#fff}
+ .kpi,.box,table,.note{box-shadow:none;border:1px solid #dde3ea}
+ .tabs,.toolbar{display:none}
+ .panel[hidden]{display:block !important}
+ header{background:#004080 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ tr{page-break-inside:avoid}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<h1>إحصائية الاختبارات النصفية</h1>
-<p>قسم هندسة الحاسوب — عمادة الهندسة والنظم الذكية</p>
-<p>من عقد اختباراً نصفياً ومن لم يعقد، مع تاريخ العقد، بحسب التخصص ثم المساق ثم المدرس</p>
-<p class="small" style="opacity:.8">الفصل الدراسي الأول 2026/2027 — تاريخ الإعداد: 8 ديسمبر 2026</p>
+<span class="eyebrow">عمادة الهندسة والنظم الذكية · الفصل الأول 2026/2027</span>
+<h1>إحصائية الاختبارات النصفية — قسم هندسة الحاسوب</h1>
+<p>من عقد اختباراً نصفياً على منصة المودل ومن لم يعقد، مع تاريخ العقد، بحسب التخصص ثم المساق ثم المدرس.</p>
+<p class="small" style="opacity:.85">تاريخ الإعداد: 8 ديسمبر 2026 · المصدر: منصة المودل وجدول تقييم الصفوف الرسمي</p>
 </div></header>
 <main>
-<div class="cards">
-<div class="card"><div class="n">163</div><div class="l">تجميعات (مساق/مدرس)</div><div class="small">315 صفاً (شعبة)</div></div>
-<div class="card ok"><div class="n">54</div><div class="l">عقدوا اختباراً نصفياً</div><div class="small">33% من التجميعات</div></div>
-<div class="card no"><div class="n">91</div><div class="l">لم يعقدوا اختباراً نصفياً</div><div class="small">56% من التجميعات (لهم صف إلكتروني)</div></div>
-<div class="card na"><div class="n">18</div><div class="l">بلا صف إلكتروني</div><div class="small">لم يوجد لهم صف على المودل — <a href="#tab-noc">عرض القائمة</a></div></div>
+<div class="kpis">
+<div class="kpi"><div class="n">161</div><div class="l">تجميعة (مساق + مدرس)</div><div class="p">310 صفاً (شعبة)</div></div>
+<div class="kpi ok"><div class="n">54</div><div class="l">عقدوا اختباراً نصفياً</div><div class="p">34% من التجميعات</div></div>
+<div class="kpi no"><div class="n">91</div><div class="l">لم يعقدوا (لهم صف)</div><div class="p">57% من التجميعات</div></div>
+<div class="kpi na"><div class="n">16</div><div class="l">بلا صف إلكتروني</div><div class="p">10% من التجميعات</div></div>
+<div class="kpi ex"><div class="n">61</div><div class="l">اختبار نصفي منشور</div><div class="p">14 بدون تاريخ محدد</div></div>
 </div>
-<p class="lead">اعتُمد أن الاختبارات النصفية تُعقد على منصة المودل، ولم تُعقد اختبارات ورقية أو خارج المنصة؛ لذلك كل من لم ينشر اختباراً نصفياً على المودل يُعدّ لم يعقد. التبويب الأول يعرض التصنيف بالتخصص ثم المساق ثم المدرس، والثاني بترتيب المدرسين، والثالث قائمة الصفوف التي لم يوجد لها صف على المودل.</p>
+<div class="toolbar">
+<div class="small">النطاق: 161 تجميعة داخل القسم، بعد استثناء 5 صفاً لمتطلبات خارج العمادة.</div>
+<div>
+<a class="btn" href="midterm-2026-2027.xlsx" download>⬇ تصدير البيانات (Excel)</a>
+</div>
+</div>
 <div class="tabs" role="tablist">
-<button role="tab" id="tab-btn-course" aria-selected="true" aria-controls="tab-course">بحسب التخصص والمساق</button>
-<button role="tab" id="tab-btn-teacher" aria-selected="false" aria-controls="tab-teacher">بحسب المدرس</button>
-<button role="tab" id="tab-btn-noc" aria-selected="false" aria-controls="tab-noc">بلا صف إلكتروني (18)</button>
+<button role="tab" id="tb-ov" aria-selected="true" aria-controls="p-ov">نظرة عامة</button>
+<button role="tab" id="tb-sp" aria-selected="false" aria-controls="p-sp">التخصص والمساق</button>
+<button role="tab" id="tb-t" aria-selected="false" aria-controls="p-t">المدرسون</button>
+<button role="tab" id="tb-noc" aria-selected="false" aria-controls="p-noc">بلا صف إلكتروني (16)</button>
 </div>
 
-<section class="panel" id="tab-course" role="tabpanel" aria-labelledby="tab-btn-course">
+<section class="panel" id="p-ov" role="tabpanel" aria-labelledby="tb-ov">
+<div class="grid2">
+<div class="box"><h3>نسبة من عقد اختباراً نصفياً بحسب التخصص</h3><div class="bars">
+<div class="bar-row"><span class="nm">بكالوريوس هندسة أمن المعلومات السيبراني</span><span class="vl">9 / 33 · 27%</span><span class="track"><span class="fill" style="width:27.3%"></span><span class="fill2" style="width:72.7%"></span></span></div>
+<div class="bar-row"><span class="nm">بكالوريوس علم البيانات والذكاء الاصطناعي</span><span class="vl">15 / 50 · 30%</span><span class="track"><span class="fill" style="width:30.0%"></span><span class="fill2" style="width:70.0%"></span></span></div>
+<div class="bar-row"><span class="nm">دبلوم أمن المعلومات</span><span class="vl">15 / 27 · 56%</span><span class="track"><span class="fill" style="width:55.6%"></span><span class="fill2" style="width:44.4%"></span></span></div>
+<div class="bar-row"><span class="nm">دبلوم شبكات الحاسوب والإنترنت</span><span class="vl">1 / 7 · 14%</span><span class="track"><span class="fill" style="width:14.3%"></span><span class="fill2" style="width:85.7%"></span></span></div>
+<div class="bar-row"><span class="nm">مساقات مشتركة وخدمة</span><span class="vl">14 / 44 · 32%</span><span class="track"><span class="fill" style="width:31.8%"></span><span class="fill2" style="width:68.2%"></span></span></div>
+</div><div class="legend"><span><i class="dot-ok"></i>عقدوا</span><span><i class="dot-no"></i>لم يعقدوا (يشمل بلا صف)</span></div></div>
+<div class="box"><h3>أرقام أساسية</h3>
+<div class="kv">
+<div><b>52</b>مدرساً في القسم</div>
+<div><b>70</b>مساقاً</div>
+<div><b>9</b>مدرساً عقد في كل مساقاته</div>
+<div><b>16</b>مدرساً لم يعقد أي اختبار</div>
+<div><b>28</b>مساقاً عقد فيه كل المدرسين</div>
+<div><b>32</b>مساقاً لم يعقد فيه أحد</div>
+</div>
+<p class="small" style="margin-top:12px">معدل الاختبارات لكل تجميعة عاقدة: 1.13 اختباراً، وأول موعد عقد 1 يوليو 2026 وآخر موعد 20 ديسمبر 2026.</p>
+</div>
+</div>
+<div class="box" style="margin-top:16px"><h3>توزيع مواعيد فتح الاختبارات النصفية</h3><p class="small" style="margin:-4px 0 14px">عدد الاختبارات التي يُفتح تسليمها في كل يوم.</p><div class="bars">
+<div class="bar-row"><span class="nm">1 يوليو 2026</span><span class="vl">1</span><span class="track"><span class="fill" style="width:9%"></span></span></div>
+<div class="bar-row"><span class="nm">2 ديسمبر 2026</span><span class="vl">2</span><span class="track"><span class="fill" style="width:18%"></span></span></div>
+<div class="bar-row"><span class="nm">3 ديسمبر 2026</span><span class="vl">11</span><span class="track"><span class="fill" style="width:100%"></span></span></div>
+<div class="bar-row"><span class="nm">5 ديسمبر 2026</span><span class="vl">8</span><span class="track"><span class="fill" style="width:73%"></span></span></div>
+<div class="bar-row"><span class="nm">6 ديسمبر 2026</span><span class="vl">7</span><span class="track"><span class="fill" style="width:64%"></span></span></div>
+<div class="bar-row"><span class="nm">7 ديسمبر 2026</span><span class="vl">1</span><span class="track"><span class="fill" style="width:9%"></span></span></div>
+<div class="bar-row"><span class="nm">8 ديسمبر 2026</span><span class="vl">4</span><span class="track"><span class="fill" style="width:36%"></span></span></div>
+<div class="bar-row"><span class="nm">9 ديسمبر 2026</span><span class="vl">6</span><span class="track"><span class="fill" style="width:55%"></span></span></div>
+<div class="bar-row"><span class="nm">10 ديسمبر 2026</span><span class="vl">3</span><span class="track"><span class="fill" style="width:27%"></span></span></div>
+<div class="bar-row"><span class="nm">12 ديسمبر 2026</span><span class="vl">1</span><span class="track"><span class="fill" style="width:9%"></span></span></div>
+<div class="bar-row"><span class="nm">14 ديسمبر 2026</span><span class="vl">2</span><span class="track"><span class="fill" style="width:18%"></span></span></div>
+<div class="bar-row"><span class="nm">20 ديسمبر 2026</span><span class="vl">1</span><span class="track"><span class="fill" style="width:9%"></span></span></div>
+</div></div>
+<h2>الملخص بحسب التخصص</h2><div class="tbl"><table><thead><tr><th>التخصص</th><th>تجميعات</th><th>صفوف (شعب)</th><th>عقدوا</th><th>لم يعقدوا</th><th>بلا صف</th><th>نسبة العقد</th></tr></thead><tbody>
+<tr><td><strong>بكالوريوس هندسة أمن المعلومات السيبراني</strong></td><td>33</td><td>62</td><td>9</td><td>23</td><td>1</td><td>27%</td></tr>
+<tr><td><strong>بكالوريوس علم البيانات والذكاء الاصطناعي</strong></td><td>50</td><td>95</td><td>15</td><td>34</td><td>1</td><td>30%</td></tr>
+<tr><td><strong>دبلوم أمن المعلومات</strong></td><td>27</td><td>54</td><td>15</td><td>12</td><td>0</td><td>56%</td></tr>
+<tr><td><strong>دبلوم شبكات الحاسوب والإنترنت</strong></td><td>7</td><td>10</td><td>1</td><td>2</td><td>4</td><td>14%</td></tr>
+<tr><td><strong>مساقات مشتركة وخدمة</strong></td><td>44</td><td>89</td><td>14</td><td>20</td><td>10</td><td>32%</td></tr>
+<tr><td><strong>الإجمالي</strong></td><td>161</td><td>310</td><td>54</td><td>91</td><td>16</td><td>34%</td></tr>
+</tbody></table></div>
+<h2>الملخص بحسب المساق</h2><div class="tbl"><table><thead><tr><th>المساق</th><th>الرمز</th><th>التخصص</th><th>المدرسون</th><th>عقدوا</th><th>لم يعقدوا</th><th>نسبة العقد</th></tr></thead><tbody>
+<tr><td>أخلاقيات عصر المعلومات</td><td class="small">DINF 1101</td><td class="small">دبلوم أمن المعلومات</td><td>2</td><td>1</td><td>1</td><td>50%</td></tr>
+<tr><td>أساسيات علم البيانات و الذكاء الاصطناعي</td><td class="small">DSAI 1301</td><td class="small">بكالوريوس علم البيانات والذكاء الاصطناعي</td><td>2</td><td>2</td><td>0</td><td>100%</td></tr>
+<tr><td>أمن الشبكات اللاسلكية</td><td class="small">ISSE 5320</td><td class="small">بكالوريوس هندسة أمن المعلومات السيبراني</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+<tr><td>أمن الشبكات والنظم الموزعة</td><td class="small">ISSE 4309</td><td class="small">بكالوريوس هندسة أمن المعلومات السيبراني</td><td>1</td><td>0</td><td>1</td><td>0%</td></tr>
+<tr><td>أمن وتدقيق نظم المعلومات</td><td class="small">ISSE 4311</td><td class="small">بكالوريوس هندسة أمن المعلومات السيبراني</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+<tr><td>إدارة مزودات الانترنت</td><td class="small">DNET 1305</td><td class="small">دبلوم شبكات الحاسوب والإنترنت</td><td>1</td><td>0</td><td>1</td><td>0%</td></tr>
+<tr><td>ادارة شبكات 2</td><td class="small">DNET 2311</td><td class="small">دبلوم شبكات الحاسوب والإنترنت</td><td>1</td><td>0</td><td>1</td><td>0%</td></tr>
+<tr><td>التحليل الجنائي الرقمي</td><td class="small">SYBS 2308</td><td class="small">دبلوم أمن المعلومات</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+<tr><td>التخطيط للطوارئ والاستجابة للحوادث</td><td class="small">ISSE 3208</td><td class="small">بكالوريوس هندسة أمن المعلومات السيبراني</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+<tr><td>التصميم الرقمي</td><td class="small">COMP 2315</td><td class="small">مساقات مشتركة وخدمة</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+<tr><td>التصميم الرقمي (عملي)</td><td class="small">COMP 2115</td><td class="small">مساقات مشتركة وخدمة</td><td>1</td><td>0</td><td>1</td><td>0%</td></tr>
+<tr><td>التعلم العميق (عملي )</td><td class="small">DSAI 3102</td><td class="small">بكالوريوس علم البيانات والذكاء الاصطناعي</td><td>2</td><td>1</td><td>1</td><td>50%</td></tr>
+<tr><td>الحوسبة السحابية</td><td class="small">DSAI 3304</td><td class="small">بكالوريوس علم البيانات والذكاء الاصطناعي</td><td>1</td><td>0</td><td>1</td><td>0%</td></tr>
+<tr><td>الشبكات اللاسلكية</td><td class="small">DNET 2201</td><td class="small">دبلوم شبكات الحاسوب والإنترنت</td><td>1</td><td>0</td><td>1</td><td>0%</td></tr>
+<tr><td>الطب الشرعي والتحقيق لنظم المعلومات</td><td class="small">ISSE 2204</td><td class="small">بكالوريوس هندسة أمن المعلومات السيبراني</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+<tr><td>النظم المغموسة</td><td class="small">COMP 4315</td><td class="small">مساقات مشتركة وخدمة</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+<tr><td>انترنت الاشياء</td><td class="small">DNET 2203</td><td class="small">دبلوم شبكات الحاسوب والإنترنت</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+<tr><td>برمجة الذكاء الاصطناعي (عملي)</td><td class="small">DSAI 2101</td><td class="small">بكالوريوس علم البيانات والذكاء الاصطناعي</td><td>5</td><td>1</td><td>4</td><td>20%</td></tr>
+<tr><td>برمجة الروبوت</td><td class="small">DSAI 4304</td><td class="small">بكالوريوس علم البيانات والذكاء الاصطناعي</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+<tr><td>برمجة الويب</td><td class="small">ISSE 4317</td><td class="small">بكالوريوس هندسة أمن المعلومات السيبراني</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+<tr><td>برمجة للذكاء الاصطناعي</td><td class="small">DSAI 2301</td><td class="small">بكالوريوس علم البيانات والذكاء الاصطناعي</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+<tr><td>تحليل أنظمة</td><td class="small">COMP 2306</td><td class="small">مساقات مشتركة وخدمة</td><td>2</td><td>2</td><td>0</td><td>100%</td></tr>
+<tr><td>تحليل وتمثيل البيانات</td><td class="small">DSAI 2305</td><td class="small">بكالوريوس علم البيانات والذكاء الاصطناعي</td><td>2</td><td>2</td><td>0</td><td>100%</td></tr>
+<tr><td>تحليل وتمثيل البيانات (عملي)</td><td class="small">DSAI 2105</td><td class="small">بكالوريوس علم البيانات والذكاء الاصطناعي</td><td>5</td><td>0</td><td>5</td><td>0%</td></tr>
+<tr><td>تصميم وبرمجة الويب</td><td class="small">SYBS 2309</td><td class="small">دبلوم أمن المعلومات</td><td>1</td><td>0</td><td>1</td><td>0%</td></tr>
+<tr><td>تفاضل وتكامل (1) مناقشة</td><td class="small">MATHA1001</td><td class="small">مساقات مشتركة وخدمة</td><td>3</td><td>0</td><td>3</td><td>0%</td></tr>
+<tr><td>تنقيب بيانات</td><td class="small">ISSE 5318</td><td class="small">بكالوريوس هندسة أمن المعلومات السيبراني</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+<tr><td>رياضيات تطبيقية</td><td class="small">DTEC 1302</td><td class="small">مساقات مشتركة وخدمة</td><td>5</td><td>0</td><td>5</td><td>0%</td></tr>
+<tr><td>سياسات أمن المعلومات السيبراني</td><td class="small">SYBS 2205</td><td class="small">دبلوم أمن المعلومات</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+<tr><td>سيسكو (1)</td><td class="small">DNET 1402</td><td class="small">دبلوم شبكات الحاسوب والإنترنت</td><td>1</td><td>0</td><td>1</td><td>0%</td></tr>
+<tr><td>سيسكو (3)</td><td class="small">DNET 2404</td><td class="small">دبلوم شبكات الحاسوب والإنترنت</td><td>1</td><td>0</td><td>1</td><td>0%</td></tr>
+<tr><td>شبكات متقدمة</td><td class="small">ISSE 5227</td><td class="small">بكالوريوس هندسة أمن المعلومات السيبراني</td><td>1</td><td>0</td><td>1</td><td>0%</td></tr>
+<tr><td>شبكات متقدمة (عملي)</td><td class="small">DINF 1115</td><td class="small">دبلوم أمن المعلومات</td><td>1</td><td>0</td><td>1</td><td>0%</td></tr>
+<tr><td>علم الادراك والمعرفة</td><td class="small">DSAI 4301</td><td class="small">بكالوريوس علم البيانات والذكاء الاصطناعي</td><td>2</td><td>1</td><td>1</td><td>50%</td></tr>
+<tr><td>قرصنة أخلاقية متقدمة</td><td class="small">ISSE 5326</td><td class="small">بكالوريوس هندسة أمن المعلومات السيبراني</td><td>1</td><td>0</td><td>1</td><td>0%</td></tr>
+<tr><td>قواعد بيانات متقدمة</td><td class="small">COMP 3313</td><td class="small">مساقات مشتركة وخدمة</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+<tr><td>قواعد بيانات متقدمة (عملي)</td><td class="small">COMP 3113</td><td class="small">مساقات مشتركة وخدمة</td><td>2</td><td>0</td><td>2</td><td>0%</td></tr>
+<tr><td>كشف التسلل</td><td class="small">ISSE 5324</td><td class="small">بكالوريوس هندسة أمن المعلومات السيبراني</td><td>1</td><td>0</td><td>1</td><td>0%</td></tr>
+<tr><td>لغة إنجليزية تخصصية</td><td class="small">ISSE 2205</td><td class="small">بكالوريوس هندسة أمن المعلومات السيبراني</td><td>2</td><td>1</td><td>1</td><td>50%</td></tr>
+<tr><td>لغة برمجة</td><td class="small">DSAI 1302</td><td class="small">بكالوريوس علم البيانات والذكاء الاصطناعي</td><td>4</td><td>1</td><td>3</td><td>25%</td></tr>
+<tr><td>لغة برمجة</td><td class="small">DINF 1303</td><td class="small">دبلوم أمن المعلومات</td><td>3</td><td>3</td><td>0</td><td>100%</td></tr>
+<tr><td>لغة برمجة (1)</td><td class="small">COMP 2311</td><td class="small">مساقات مشتركة وخدمة</td><td>4</td><td>4</td><td>0</td><td>100%</td></tr>
+<tr><td>لغة برمجة (1) عملي</td><td class="small">COMP 2101</td><td class="small">مساقات مشتركة وخدمة</td><td>6</td><td>0</td><td>6</td><td>0%</td></tr>
+<tr><td>لغة برمجة (عملي)</td><td class="small">DSAI 1101</td><td class="small">بكالوريوس علم البيانات والذكاء الاصطناعي</td><td>8</td><td>1</td><td>7</td><td>12%</td></tr>
+<tr><td>لغة برمجة بايثون</td><td class="small">SYBS 2305</td><td class="small">دبلوم أمن المعلومات</td><td>3</td><td>2</td><td>1</td><td>67%</td></tr>
+<tr><td>لغة برمجة حديثة</td><td class="small">BENG 2307</td><td class="small">مساقات مشتركة وخدمة</td><td>1</td><td>0</td><td>1</td><td>0%</td></tr>
+<tr><td>لغة برمجة عملي</td><td class="small">DINF 1103</td><td class="small">دبلوم أمن المعلومات</td><td>3</td><td>0</td><td>3</td><td>0%</td></tr>
+<tr><td>مبادئ الشبكات</td><td class="small">DINF 1302</td><td class="small">دبلوم أمن المعلومات</td><td>3</td><td>3</td><td>0</td><td>100%</td></tr>
+<tr><td>مبادئ الشبكات</td><td class="small">COMP 3315</td><td class="small">مساقات مشتركة وخدمة</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+<tr><td>مبادئ الشبكات (عملي)</td><td class="small">COMP 3115</td><td class="small">مساقات مشتركة وخدمة</td><td>2</td><td>0</td><td>2</td><td>0%</td></tr>
+<tr><td>مبادئ الشبكات (عملي)</td><td class="small">DINF 1202</td><td class="small">دبلوم أمن المعلومات</td><td>1</td><td>0</td><td>1</td><td>0%</td></tr>
+<tr><td>مساق اختياي (تخصص)</td><td class="small">DNET 2200</td><td class="small">دبلوم شبكات الحاسوب والإنترنت</td><td>1</td><td>0</td><td>1</td><td>0%</td></tr>
+<tr><td>مشروع تخرج (1)</td><td class="small">DSAI 4203</td><td class="small">بكالوريوس علم البيانات والذكاء الاصطناعي</td><td>4</td><td>0</td><td>4</td><td>0%</td></tr>
+<tr><td>مشروع تخرج 1</td><td class="small">ISSE 5317</td><td class="small">بكالوريوس هندسة أمن المعلومات السيبراني</td><td>10</td><td>0</td><td>10</td><td>0%</td></tr>
+<tr><td>مشروع تخرج 2</td><td class="small">ISSE 5323</td><td class="small">بكالوريوس هندسة أمن المعلومات السيبراني</td><td>4</td><td>0</td><td>4</td><td>0%</td></tr>
+<tr><td>معالجة الصور الرقمية</td><td class="small">DSAI 3306</td><td class="small">بكالوريوس علم البيانات والذكاء الاصطناعي</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+<tr><td>مقدمة في التشفير</td><td class="small">ISSE 4310</td><td class="small">بكالوريوس هندسة أمن المعلومات السيبراني</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+<tr><td>مقدمة في الحوسبة</td><td class="small">ISSE 1201</td><td class="small">بكالوريوس هندسة أمن المعلومات السيبراني</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+<tr><td>مقدمة في الحوسبة</td><td class="small">DSAI 1203</td><td class="small">بكالوريوس علم البيانات والذكاء الاصطناعي</td><td>3</td><td>2</td><td>1</td><td>67%</td></tr>
+<tr><td>مقدمة في الحوسبة</td><td class="small">DINF 1201</td><td class="small">دبلوم أمن المعلومات</td><td>4</td><td>4</td><td>0</td><td>100%</td></tr>
+<tr><td>مقدمة في الحوسبة (عملي)</td><td class="small">DINF 1002</td><td class="small">دبلوم أمن المعلومات</td><td>3</td><td>0</td><td>3</td><td>0%</td></tr>
+<tr><td>مقدمة في الحوسبة(عملي)</td><td class="small">ISSE 1002</td><td class="small">بكالوريوس هندسة أمن المعلومات السيبراني</td><td>5</td><td>0</td><td>5</td><td>0%</td></tr>
+<tr><td>مقدمة في الحوسبة(عملي)</td><td class="small">DSAI 1003</td><td class="small">بكالوريوس علم البيانات والذكاء الاصطناعي</td><td>8</td><td>0</td><td>8</td><td>0%</td></tr>
+<tr><td>مقدمة في تشفير البيانات وتطبيقاتها</td><td class="small">SYBS 2301</td><td class="small">دبلوم أمن المعلومات</td><td>1</td><td>0</td><td>1</td><td>0%</td></tr>
+<tr><td>مقدمة في قواعد البيانات</td><td class="small">COMP 2313</td><td class="small">مساقات مشتركة وخدمة</td><td>2</td><td>2</td><td>0</td><td>100%</td></tr>
+<tr><td>مقدمة في قواعد البيانات (عملي)</td><td class="small">COMP 2113</td><td class="small">مساقات مشتركة وخدمة</td><td>8</td><td>0</td><td>8</td><td>0%</td></tr>
+<tr><td>مقدمة في لغة البرمجة</td><td class="small">COMP 2319</td><td class="small">مساقات مشتركة وخدمة</td><td>1</td><td>0</td><td>1</td><td>0%</td></tr>
+<tr><td>مناهج البحث العلمي والكتابة العلمية</td><td class="small">DSAI 4306</td><td class="small">بكالوريوس علم البيانات والذكاء الاصطناعي</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+<tr><td>نظم التشغيل</td><td class="small">COMP 1303</td><td class="small">مساقات مشتركة وخدمة</td><td>1</td><td>1</td><td>0</td><td>100%</td></tr>
+<tr><td>هندسة برمجيات</td><td class="small">COMP 3312</td><td class="small">مساقات مشتركة وخدمة</td><td>2</td><td>1</td><td>1</td><td>50%</td></tr>
+<tr><td><strong>الإجمالي</strong></td><td></td><td></td><td>161</td><td>54</td><td>107</td><td>34%</td></tr></tbody></table></div>
+</section>
+<section class="panel" id="p-sp" role="tabpanel" aria-labelledby="tb-sp" hidden>
 <div class="chips">
 <a href="#sp1">بكالوريوس هندسة أمن المعلومات السيبراني (33)</a>
 <a href="#sp2">بكالوريوس علم البيانات والذكاء الاصطناعي (50)</a>
 <a href="#sp3">دبلوم أمن المعلومات (27)</a>
 <a href="#sp4">دبلوم شبكات الحاسوب والإنترنت (7)</a>
-<a href="#sp5">مساقات مشتركة وخدمة (46)</a>
+<a href="#sp5">مساقات مشتركة وخدمة (44)</a>
 </div>
-<div class="sp-head" id="sp1"><h2>بكالوريوس هندسة أمن المعلومات السيبراني</h2><span class="counts">33 تجميعة · عقد 9 · لم يعقد 24 · بلا صف إلكتروني 1</span></div>
-<h3>أمن الشبكات اللاسلكية <span class="small">(ISSE 5320)</span> — <span class="small">عقد 1 من 1 مدرسين اختباراً نصفياً</span></h3>
+<div class="sp-head" id="sp1"><h2>بكالوريوس هندسة أمن المعلومات السيبراني</h2><span class="counts">33 تجميعة · عقد 9 · لم يعقد 24 · نسبة العقد 27% · بلا صف 1</span></div>
+<h3>أمن الشبكات اللاسلكية <span class="small">(ISSE 5320)</span><span class="badge ok">عقد 1 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>أحمد محمد عبدالله الغول</td><td class="small">101، 201</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الامتحان النصفي لمساق امن الشبكات اللاسلكية</td><td><div class="date">5 ديسمبر 2026، 9:59 ص</div></td></tr>
 </tbody></table></div>
-<h3>أمن الشبكات والنظم الموزعة <span class="small">(ISSE 4309)</span> — <span class="small">عقد 0 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>أمن الشبكات والنظم الموزعة <span class="small">(ISSE 4309)</span><span class="badge no">عقد 0 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>مؤمن جمال محمد كسكين</td><td class="small">101، 201</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>أمن وتدقيق نظم المعلومات <span class="small">(ISSE 4311)</span> — <span class="small">عقد 1 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>أمن وتدقيق نظم المعلومات <span class="small">(ISSE 4311)</span><span class="badge ok">عقد 1 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>أحمد محمد عبدالله الغول</td><td class="small">101، 201، 301</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الامتحان النصفي لمساق امن وتدقيق المعلومات شعبة الوندوز (101 + 201)<br>الامتحان النصفي لمساق امن وتدقيق المعلومات شعبة لينكس (301)</td><td><div class="date"><span class=small>بدون تاريخ محدد</span></div><div class="date"><span class=small>بدون تاريخ محدد</span></div></td></tr>
 </tbody></table></div>
-<h3>التخطيط للطوارئ والاستجابة للحوادث <span class="small">(ISSE 3208)</span> — <span class="small">عقد 1 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>التخطيط للطوارئ والاستجابة للحوادث <span class="small">(ISSE 3208)</span><span class="badge ok">عقد 1 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>رامي رياض محمد لبد</td><td class="small">101، 201</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>Mid-term Exam</td><td><div class="date">3 ديسمبر 2026، 2:00 م</div></td></tr>
 </tbody></table></div>
-<h3>الطب الشرعي والتحقيق لنظم المعلومات <span class="small">(ISSE 2204)</span> — <span class="small">عقد 1 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>الطب الشرعي والتحقيق لنظم المعلومات <span class="small">(ISSE 2204)</span><span class="badge ok">عقد 1 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>سامح عوني محمود سالم</td><td class="small">101، 201</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>Digital Forensics Midterm — Theory<br>Digital Forensics Midterm — Practical</td><td><div class="date">6 ديسمبر 2026، 11:00 ص</div><div class="date">6 ديسمبر 2026، 12:15 م</div></td></tr>
 </tbody></table></div>
-<h3>برمجة الويب <span class="small">(ISSE 4317)</span> — <span class="small">عقد 1 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>برمجة الويب <span class="small">(ISSE 4317)</span><span class="badge ok">عقد 1 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>تامر مجدي محمد اليازوري</td><td class="small">101، 102، 103، 104، 201، 202</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>Midterm Exam</td><td><div class="date">5 ديسمبر 2026، 11:30 ص</div></td></tr>
 </tbody></table></div>
-<h3>تنقيب بيانات <span class="small">(ISSE 5318)</span> — <span class="small">عقد 1 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>تنقيب بيانات <span class="small">(ISSE 5318)</span><span class="badge ok">عقد 1 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>سامح عوني محمود سالم</td><td class="small">101، 201</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>Data Mining Midterm — Theory and Calculations<br>Data Mining Midterm — Practical</td><td><div class="date">14 ديسمبر 2026، 10:00 ص</div><div class="date">14 ديسمبر 2026، 11:30 ص</div></td></tr>
 </tbody></table></div>
-<h3>شبكات متقدمة <span class="small">(ISSE 5227)</span> — <span class="small">عقد 0 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>شبكات متقدمة <span class="small">(ISSE 5227)</span><span class="badge no">عقد 0 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>عبدالجواد سمير قديح شحادة</td><td class="small">301</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>قرصنة أخلاقية متقدمة <span class="small">(ISSE 5326)</span> — <span class="small">عقد 0 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>قرصنة أخلاقية متقدمة <span class="small">(ISSE 5326)</span><span class="badge no">عقد 0 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>عبد الرحمن حمدي سلمان معمر</td><td class="small">101، 102، 201</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>كشف التسلل <span class="small">(ISSE 5324)</span> — <span class="small">عقد 0 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>كشف التسلل <span class="small">(ISSE 5324)</span><span class="badge no">عقد 0 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>سامح عوني محمود سالم</td><td class="small">301</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>لغة إنجليزية تخصصية <span class="small">(ISSE 2205)</span> — <span class="small">عقد 1 من 2 مدرسين اختباراً نصفياً</span></h3>
+<h3>لغة إنجليزية تخصصية <span class="small">(ISSE 2205)</span><span class="badge ex">عقد 1 من 2</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>سماح محمد محمود حمودة</td><td class="small">201</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الامتحان النصفي -  ISSE 2205  اللغة الانجليزية التخصصية</td><td><div class="date">6 ديسمبر 2026، 11:00 ص</div></td></tr>
 <tr><td>سناء وفا توفيق الصايغ</td><td class="small">101، 102</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>مشروع تخرج 1 <span class="small">(ISSE 5317)</span> — <span class="small">عقد 0 من 10 مدرسين اختباراً نصفياً</span></h3>
+<h3>مشروع تخرج 1 <span class="small">(ISSE 5317)</span><span class="badge no">عقد 0 من 10</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>أحمد محمد عبدالله الغول</td><td class="small">103</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>جيهان يحيى شعبان أبو الريش</td><td class="small">204، 210</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
@@ -147,27 +313,27 @@ tr{page-break-inside:avoid}}
 <tr><td>عبد الرحمن حمدي سلمان معمر</td><td class="small">206، 207، 211</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>مؤمن جمال محمد كسكين</td><td class="small">106، 109</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>محمد زاهر عبد الرحيم الشوربجي</td><td class="small">105</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
-<tr><td>محمد ماجد أحمد البايض</td><td class="small">111</td><td><span class="badge na">لم يعقد — لا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
+<tr><td>محمد ماجد أحمد البايض</td><td class="small">111</td><td><span class="badge na">لم يعقد — بلا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
 <tr><td>محمود وليد صبحي الشيخ خليل</td><td class="small">104</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>مي ياسر موسى اللحام</td><td class="small">205</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>ولاء زكري عبد الله وهبه</td><td class="small">208</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>مشروع تخرج 2 <span class="small">(ISSE 5323)</span> — <span class="small">عقد 0 من 4 مدرسين اختباراً نصفياً</span></h3>
+<h3>مشروع تخرج 2 <span class="small">(ISSE 5323)</span><span class="badge no">عقد 0 من 4</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>سامح عوني محمود سالم</td><td class="small">101، 201</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>عبد الرحمن حمدي سلمان معمر</td><td class="small">202</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>محمد زاهر عبد الرحيم الشوربجي</td><td class="small">103، 104، 203</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>نائل عبدالمطلب عبدالكريم أبوراس</td><td class="small">102</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>مقدمة في التشفير <span class="small">(ISSE 4310)</span> — <span class="small">عقد 1 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>مقدمة في التشفير <span class="small">(ISSE 4310)</span><span class="badge ok">عقد 1 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>عبد الرحمن حمدي سلمان معمر</td><td class="small">101، 201</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الامتحان النصفي</td><td><div class="date">2 ديسمبر 2026، 12:00 م</div></td></tr>
 </tbody></table></div>
-<h3>مقدمة في الحوسبة <span class="small">(ISSE 1201)</span> — <span class="small">عقد 1 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>مقدمة في الحوسبة <span class="small">(ISSE 1201)</span><span class="badge ok">عقد 1 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>ديما محمد عبد الله مغاري</td><td class="small">202</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الامتحان النصفي</td><td><div class="date">6 ديسمبر 2026، 12:00 م</div></td></tr>
 </tbody></table></div>
-<h3>مقدمة في الحوسبة(عملي) <span class="small">(ISSE 1002)</span> — <span class="small">عقد 0 من 5 مدرسين اختباراً نصفياً</span></h3>
+<h3>مقدمة في الحوسبة(عملي) <span class="small">(ISSE 1002)</span><span class="badge no">عقد 0 من 5</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>بدر الدين محمد إبراهيم الحليمي</td><td class="small">105</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>خضر محمد خضر خضير</td><td class="small">101، 103</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
@@ -175,22 +341,22 @@ tr{page-break-inside:avoid}}
 <tr><td>محمد زهير محمد كحيل</td><td class="small">104</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>محمد ماجد راشد شعت</td><td class="small">151، 152</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<div class="sp-head" id="sp2"><h2>بكالوريوس علم البيانات والذكاء الاصطناعي</h2><span class="counts">50 تجميعة · عقد 15 · لم يعقد 35 · بلا صف إلكتروني 1</span></div>
-<h3>أساسيات علم البيانات و الذكاء الاصطناعي <span class="small">(DSAI 1301)</span> — <span class="small">عقد 2 من 2 مدرسين اختباراً نصفياً</span></h3>
+<div class="sp-head" id="sp2"><h2>بكالوريوس علم البيانات والذكاء الاصطناعي</h2><span class="counts">50 تجميعة · عقد 15 · لم يعقد 35 · نسبة العقد 30% · بلا صف 1</span></div>
+<h3>أساسيات علم البيانات و الذكاء الاصطناعي <span class="small">(DSAI 1301)</span><span class="badge ok">عقد 2 من 2</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>طارق ماهر خليل التلمس</td><td class="small">104</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الاختبار النصفي لمساق أساسيات علم البيانات و الذكاء الاصطناعي</td><td><div class="date"><span class=small>بدون تاريخ محدد</span></div></td></tr>
 <tr><td>محمد عبد ربه محمود الطهراوي</td><td class="small">101، 102، 103، 201، 202، 203</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الاختبار النصفي لمساق أساسيات علم البيانات و الذكاء الاصطناعي</td><td><div class="date"><span class=small>بدون تاريخ محدد</span></div></td></tr>
 </tbody></table></div>
-<h3>التعلم العميق (عملي ) <span class="small">(DSAI 3102)</span> — <span class="small">عقد 1 من 2 مدرسين اختباراً نصفياً</span></h3>
+<h3>التعلم العميق (عملي ) <span class="small">(DSAI 3102)</span><span class="badge ex">عقد 1 من 2</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>أحمد إيهاب فرج الخطيب</td><td class="small">101</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الامتحان النصفي التجريبي</td><td><div class="date">3 ديسمبر 2026، 8:54 م</div></td></tr>
 <tr><td>زهراء عبد الحكيم محمود الديراوي</td><td class="small">201، 202</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>الحوسبة السحابية <span class="small">(DSAI 3304)</span> — <span class="small">عقد 0 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>الحوسبة السحابية <span class="small">(DSAI 3304)</span><span class="badge no">عقد 0 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>إسراء أحمد خضر فروانة</td><td class="small">101، 201</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>برمجة الذكاء الاصطناعي (عملي) <span class="small">(DSAI 2101)</span> — <span class="small">عقد 1 من 5 مدرسين اختباراً نصفياً</span></h3>
+<h3>برمجة الذكاء الاصطناعي (عملي) <span class="small">(DSAI 2101)</span><span class="badge ex">عقد 1 من 5</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>حمزه محمد حمزه عبيد</td><td class="small">101، 103، 104</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>حنان محمد عامر النخال</td><td class="small">203، 204</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
@@ -198,20 +364,20 @@ tr{page-break-inside:avoid}}
 <tr><td>زهراء عبد الحكيم محمود الديراوي</td><td class="small">201، 202</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>Midterm Test 80 Q</td><td><div class="date"><span class=small>بدون تاريخ محدد</span></div></td></tr>
 <tr><td>وليد خالد وليد الصفدي</td><td class="small">102، 151</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>برمجة الروبوت <span class="small">(DSAI 4304)</span> — <span class="small">عقد 1 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>برمجة الروبوت <span class="small">(DSAI 4304)</span><span class="badge ok">عقد 1 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>شاديه يحيى محمد بارود</td><td class="small">301</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الاختبار النصفي لمساق برمجة الروبوت</td><td><div class="date">6 ديسمبر 2026، 10:00 ص</div></td></tr>
 </tbody></table></div>
-<h3>برمجة للذكاء الاصطناعي <span class="small">(DSAI 2301)</span> — <span class="small">عقد 1 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>برمجة للذكاء الاصطناعي <span class="small">(DSAI 2301)</span><span class="badge ok">عقد 1 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>طارق ماهر خليل التلمس</td><td class="small">101، 102، 103، 201، 202، 203</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الامتحان النصفي مساق برمجة الذكاء الاصطناعي (نظري)</td><td><div class="date">5 ديسمبر 2026، 11:00 ص</div></td></tr>
 </tbody></table></div>
-<h3>تحليل وتمثيل البيانات <span class="small">(DSAI 2305)</span> — <span class="small">عقد 2 من 2 مدرسين اختباراً نصفياً</span></h3>
+<h3>تحليل وتمثيل البيانات <span class="small">(DSAI 2305)</span><span class="badge ok">عقد 2 من 2</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>ثائر نزار عبد سهمود</td><td class="small">101، 102، 103، 201</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>Midterm Exam<br>Midterm v2<br>Midterm V4<br>Midterm - V5</td><td><div class="date"><span class=small>بدون تاريخ محدد</span></div><div class="date"><span class=small>بدون تاريخ محدد</span></div><div class="date"><span class=small>بدون تاريخ محدد</span></div><div class="date"><span class=small>بدون تاريخ محدد</span></div></td></tr>
 <tr><td>مرام سفيان خليل أبو هربيد</td><td class="small">202، 203</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الاختبار النصفي</td><td><div class="date">10 ديسمبر 2026، 12:00 م</div></td></tr>
 </tbody></table></div>
-<h3>تحليل وتمثيل البيانات (عملي) <span class="small">(DSAI 2105)</span> — <span class="small">عقد 0 من 5 مدرسين اختباراً نصفياً</span></h3>
+<h3>تحليل وتمثيل البيانات (عملي) <span class="small">(DSAI 2105)</span><span class="badge no">عقد 0 من 5</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>رشا علي منصور أبو ركاب</td><td class="small">203، 204</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>زهراء عبد الحكيم محمود الديراوي</td><td class="small">205</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
@@ -219,19 +385,19 @@ tr{page-break-inside:avoid}}
 <tr><td>مرام سفيان خليل أبو هربيد</td><td class="small">201، 202</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>وليد خالد وليد الصفدي</td><td class="small">103، 104، 105</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>علم الادراك والمعرفة <span class="small">(DSAI 4301)</span> — <span class="small">عقد 1 من 2 مدرسين اختباراً نصفياً</span></h3>
+<h3>علم الادراك والمعرفة <span class="small">(DSAI 4301)</span><span class="badge ex">عقد 1 من 2</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>إسراء أحمد خضر فروانة</td><td class="small">201، 301</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>Midterm Exam</td><td><div class="date">3 ديسمبر 2026، 1:00 م</div></td></tr>
 <tr><td>ثائر نزار عبد سهمود</td><td class="small">101</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>لغة برمجة <span class="small">(DSAI 1302)</span> — <span class="small">عقد 1 من 4 مدرسين اختباراً نصفياً</span></h3>
+<h3>لغة برمجة <span class="small">(DSAI 1302)</span><span class="badge ex">عقد 1 من 4</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>جيهان يحيى شعبان أبو الريش</td><td class="small">251</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>عبد الرحمن حمدي سلمان معمر</td><td class="small">103</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>عبد الكريم أيمن أحمد ابو سمره</td><td class="small">101، 102</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>Mid Exam</td><td><div class="date">12 ديسمبر 2026، 12:00 م</div></td></tr>
 <tr><td>ولاء زكري عبد الله وهبه</td><td class="small">201، 202</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>لغة برمجة (عملي) <span class="small">(DSAI 1101)</span> — <span class="small">عقد 1 من 8 مدرسين اختباراً نصفياً</span></h3>
+<h3>لغة برمجة (عملي) <span class="small">(DSAI 1101)</span><span class="badge ex">عقد 1 من 8</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>أحمد إيهاب فرج الخطيب</td><td class="small">104</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>Midterm</td><td><div class="date"><span class=small>بدون تاريخ محدد</span></div></td></tr>
 <tr><td>حمزه محمد حمزه عبيد</td><td class="small">101، 102، 151</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
@@ -242,24 +408,24 @@ tr{page-break-inside:avoid}}
 <tr><td>فاطمة الزهراء خالد محمود الهباش</td><td class="small">202، 204</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>وليد خالد وليد الصفدي</td><td class="small">103</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>مشروع تخرج (1) <span class="small">(DSAI 4203)</span> — <span class="small">عقد 0 من 4 مدرسين اختباراً نصفياً</span></h3>
+<h3>مشروع تخرج (1) <span class="small">(DSAI 4203)</span><span class="badge no">عقد 0 من 4</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>إسراء أحمد خضر فروانة</td><td class="small">202</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>شاديه يحيى محمد بارود</td><td class="small">203، 204</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>عبد الكريم أيمن أحمد ابو سمره</td><td class="small">103</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
-<tr><td>مهند السيد محمد ابو كميل</td><td class="small">104</td><td><span class="badge na">لم يعقد — لا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
+<tr><td>مهند السيد محمد ابو كميل</td><td class="small">104</td><td><span class="badge na">لم يعقد — بلا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>معالجة الصور الرقمية <span class="small">(DSAI 3306)</span> — <span class="small">عقد 1 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>معالجة الصور الرقمية <span class="small">(DSAI 3306)</span><span class="badge ok">عقد 1 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>محمد سليم محمد الشيخ علي</td><td class="small">101، 201</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>Midterm Exam</td><td><div class="date">9 ديسمبر 2026، 1:00 م</div></td></tr>
 </tbody></table></div>
-<h3>مقدمة في الحوسبة <span class="small">(DSAI 1203)</span> — <span class="small">عقد 2 من 3 مدرسين اختباراً نصفياً</span></h3>
+<h3>مقدمة في الحوسبة <span class="small">(DSAI 1203)</span><span class="badge ex">عقد 2 من 3</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>جيهان يحيى شعبان أبو الريش</td><td class="small">151، 201</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>Mid Exam</td><td><div class="date">20 ديسمبر 2026، 7:25 ص</div></td></tr>
 <tr><td>سناء وفا توفيق الصايغ</td><td class="small">201، 202</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>عبد الكريم أيمن أحمد ابو سمره</td><td class="small">101، 102</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>Mid Exam</td><td><div class="date">9 ديسمبر 2026، 1:00 م</div></td></tr>
 </tbody></table></div>
-<h3>مقدمة في الحوسبة(عملي) <span class="small">(DSAI 1003)</span> — <span class="small">عقد 0 من 8 مدرسين اختباراً نصفياً</span></h3>
+<h3>مقدمة في الحوسبة(عملي) <span class="small">(DSAI 1003)</span><span class="badge no">عقد 0 من 8</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>أحمد إيهاب فرج الخطيب</td><td class="small">104</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>حمزه محمد حمزه عبيد</td><td class="small">101، 102، 151</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
@@ -270,163 +436,155 @@ tr{page-break-inside:avoid}}
 <tr><td>فاطمة الزهراء خالد محمود الهباش</td><td class="small">202، 204</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>وليد خالد وليد الصفدي</td><td class="small">103</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>مناهج البحث العلمي والكتابة العلمية <span class="small">(DSAI 4306)</span> — <span class="small">عقد 1 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>مناهج البحث العلمي والكتابة العلمية <span class="small">(DSAI 4306)</span><span class="badge ok">عقد 1 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>شاديه يحيى محمد بارود</td><td class="small">301</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الاختبار النصفي لمساق مناهج البحث العلمي والكتابة العلمية</td><td><div class="date">10 ديسمبر 2026، 10:00 ص</div></td></tr>
 </tbody></table></div>
-<div class="sp-head" id="sp3"><h2>دبلوم أمن المعلومات</h2><span class="counts">27 تجميعة · عقد 15 · لم يعقد 12</span></div>
-<h3>أخلاقيات عصر المعلومات <span class="small">(DINF 1101)</span> — <span class="small">عقد 1 من 2 مدرسين اختباراً نصفياً</span></h3>
+<div class="sp-head" id="sp3"><h2>دبلوم أمن المعلومات</h2><span class="counts">27 تجميعة · عقد 15 · لم يعقد 12 · نسبة العقد 56%</span></div>
+<h3>أخلاقيات عصر المعلومات <span class="small">(DINF 1101)</span><span class="badge ex">عقد 1 من 2</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>سجى أحمد عوض المدهون</td><td class="small">201</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>محمود غازي صالح الجمل</td><td class="small">101، 102، 103</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الاختبار النصفي - مساق أخلاقيات عصر المعلومات</td><td><div class="date">9 ديسمبر 2026، 11:59 ص</div></td></tr>
 </tbody></table></div>
-<h3>التحليل الجنائي الرقمي <span class="small">(SYBS 2308)</span> — <span class="small">عقد 1 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>التحليل الجنائي الرقمي <span class="small">(SYBS 2308)</span><span class="badge ok">عقد 1 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>مؤمن جمال محمد كسكين</td><td class="small">101، 102، 201</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الامتحان النصفي النظري</td><td><div class="date">5 ديسمبر 2026، 11:30 ص</div></td></tr>
 </tbody></table></div>
-<h3>تصميم وبرمجة الويب <span class="small">(SYBS 2309)</span> — <span class="small">عقد 0 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>تصميم وبرمجة الويب <span class="small">(SYBS 2309)</span><span class="badge no">عقد 0 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>محمود وليد صبحي الشيخ خليل</td><td class="small">101، 102</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>سياسات أمن المعلومات السيبراني <span class="small">(SYBS 2205)</span> — <span class="small">عقد 1 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>سياسات أمن المعلومات السيبراني <span class="small">(SYBS 2205)</span><span class="badge ok">عقد 1 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>محمود غازي صالح الجمل</td><td class="small">101، 102، 201</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الاختبار النصفي - لمساق سياسات أمن المعلومات السيبراني</td><td><div class="date">3 ديسمبر 2026، 12:59 م</div></td></tr>
 </tbody></table></div>
-<h3>شبكات متقدمة (عملي) <span class="small">(DINF 1115)</span> — <span class="small">عقد 0 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>شبكات متقدمة (عملي) <span class="small">(DINF 1115)</span><span class="badge no">عقد 0 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>بدر الدين محمد إبراهيم الحليمي</td><td class="small">101</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>لغة برمجة <span class="small">(DINF 1303)</span> — <span class="small">عقد 3 من 3 مدرسين اختباراً نصفياً</span></h3>
+<h3>لغة برمجة <span class="small">(DINF 1303)</span><span class="badge ok">عقد 3 من 3</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>خضر محمد خضر خضير</td><td class="small">102</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الامتحان النصفي</td><td><div class="date">8 ديسمبر 2026، 12:00 م</div></td></tr>
 <tr><td>رواء عادل حسن دلول</td><td class="small">201</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الامتحان النصفي</td><td><div class="date">8 ديسمبر 2026، 12:00 م</div></td></tr>
 <tr><td>محمد زاهر عبد الرحيم الشوربجي</td><td class="small">101، 103</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الامتحان النصفي</td><td><div class="date">8 ديسمبر 2026، 12:00 م</div></td></tr>
 </tbody></table></div>
-<h3>لغة برمجة بايثون <span class="small">(SYBS 2305)</span> — <span class="small">عقد 2 من 3 مدرسين اختباراً نصفياً</span></h3>
+<h3>لغة برمجة بايثون <span class="small">(SYBS 2305)</span><span class="badge ex">عقد 2 من 3</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>حمزه محمد حمزه عبيد</td><td class="small">102</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الاختبار النصفي</td><td><div class="date"><span class=small>بدون تاريخ محدد</span></div></td></tr>
 <tr><td>سجى جمال تيم سحويل</td><td class="small">201</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>عيد أحمد عيد أبو بيض</td><td class="small">101</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الاختبار النصفي</td><td><div class="date">10 ديسمبر 2026، 1:00 م</div></td></tr>
 </tbody></table></div>
-<h3>لغة برمجة عملي <span class="small">(DINF 1103)</span> — <span class="small">عقد 0 من 3 مدرسين اختباراً نصفياً</span></h3>
+<h3>لغة برمجة عملي <span class="small">(DINF 1103)</span><span class="badge no">عقد 0 من 3</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>بدر الدين محمد إبراهيم الحليمي</td><td class="small">104</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>سجى جمال تيم سحويل</td><td class="small">201</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>محمد زهير محمد كحيل</td><td class="small">102، 103، 151، 152</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>مبادئ الشبكات <span class="small">(DINF 1302)</span> — <span class="small">عقد 3 من 3 مدرسين اختباراً نصفياً</span></h3>
+<h3>مبادئ الشبكات <span class="small">(DINF 1302)</span><span class="badge ok">عقد 3 من 3</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>رواء عادل حسن دلول</td><td class="small">201</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الامتحان النصفي</td><td><div class="date">6 ديسمبر 2026، 12:00 م</div></td></tr>
 <tr><td>عبدالجواد سمير قديح شحادة</td><td class="small">101، 102</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الاختبار النصفي – مبادئ الشبكات DINF 1302</td><td><div class="date">6 ديسمبر 2026، 12:00 م</div></td></tr>
 <tr><td>عيد عدنان عيد الآغا</td><td class="small">151</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الامتحان النصفي - الفصول 1-5</td><td><div class="date"><span class=small>بدون تاريخ محدد</span></div></td></tr>
 </tbody></table></div>
-<h3>مبادئ الشبكات (عملي) <span class="small">(DINF 1202)</span> — <span class="small">عقد 0 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>مبادئ الشبكات (عملي) <span class="small">(DINF 1202)</span><span class="badge no">عقد 0 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>سامر عمر حسان عوده</td><td class="small">101، 102، 103، 104، 105</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>مقدمة في الحوسبة <span class="small">(DINF 1201)</span> — <span class="small">عقد 4 من 4 مدرسين اختباراً نصفياً</span></h3>
+<h3>مقدمة في الحوسبة <span class="small">(DINF 1201)</span><span class="badge ok">عقد 4 من 4</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>بدر الدين محمد إبراهيم الحليمي</td><td class="small">102</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الامتحان النصفي</td><td><div class="date">5 ديسمبر 2026، 12:00 م</div></td></tr>
 <tr><td>ربا أحمد محمود القدرة</td><td class="small">201، 251</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>Mid Exam</td><td><div class="date">9 ديسمبر 2026، 1:00 م</div></td></tr>
 <tr><td>محمد زاهر عبد الرحيم الشوربجي</td><td class="small">104، 151</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الامتحان النصفي</td><td><div class="date">5 ديسمبر 2026، 12:00 م</div></td></tr>
 <tr><td>محمود دياب محمد أبو غزالة</td><td class="small">101، 102، 103</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الامتحان النصفي</td><td><div class="date">5 ديسمبر 2026، 12:00 م</div></td></tr>
 </tbody></table></div>
-<h3>مقدمة في الحوسبة (عملي) <span class="small">(DINF 1002)</span> — <span class="small">عقد 0 من 3 مدرسين اختباراً نصفياً</span></h3>
+<h3>مقدمة في الحوسبة (عملي) <span class="small">(DINF 1002)</span><span class="badge no">عقد 0 من 3</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>سجى أحمد عوض المدهون</td><td class="small">201</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>محمد زهير محمد كحيل</td><td class="small">102، 103</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>محمد ماجد راشد شعت</td><td class="small">151، 152</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>مقدمة في تشفير البيانات وتطبيقاتها <span class="small">(SYBS 2301)</span> — <span class="small">عقد 0 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>مقدمة في تشفير البيانات وتطبيقاتها <span class="small">(SYBS 2301)</span><span class="badge no">عقد 0 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>محمد جهاد عوض الله احمد</td><td class="small">101، 102، 201</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<div class="sp-head" id="sp4"><h2>دبلوم شبكات الحاسوب والإنترنت</h2><span class="counts">7 تجميعة · عقد 1 · لم يعقد 6 · بلا صف إلكتروني 4</span></div>
-<h3>إدارة مزودات الانترنت <span class="small">(DNET 1305)</span> — <span class="small">عقد 0 من 1 مدرسين اختباراً نصفياً</span></h3>
+<div class="sp-head" id="sp4"><h2>دبلوم شبكات الحاسوب والإنترنت</h2><span class="counts">7 تجميعة · عقد 1 · لم يعقد 6 · نسبة العقد 14% · بلا صف 4</span></div>
+<h3>إدارة مزودات الانترنت <span class="small">(DNET 1305)</span><span class="badge no">عقد 0 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>عبدالجواد سمير قديح شحادة</td><td class="small">301</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>ادارة شبكات 2 <span class="small">(DNET 2311)</span> — <span class="small">عقد 0 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>ادارة شبكات 2 <span class="small">(DNET 2311)</span><span class="badge no">عقد 0 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>محمود وليد صبحي الشيخ خليل</td><td class="small">301</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>الشبكات اللاسلكية <span class="small">(DNET 2201)</span> — <span class="small">عقد 0 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>الشبكات اللاسلكية <span class="small">(DNET 2201)</span><span class="badge no">عقد 0 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
-<tr><td>عيد عدنان عيد الآغا</td><td class="small">301</td><td><span class="badge na">لم يعقد — لا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
+<tr><td>عيد عدنان عيد الآغا</td><td class="small">301</td><td><span class="badge na">لم يعقد — بلا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>انترنت الاشياء <span class="small">(DNET 2203)</span> — <span class="small">عقد 1 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>انترنت الاشياء <span class="small">(DNET 2203)</span><span class="badge ok">عقد 1 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>عيد عدنان عيد الآغا</td><td class="small">101، 301</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>Mid-term</td><td><div class="date">1 يوليو 2026، 1:00 م</div></td></tr>
 </tbody></table></div>
-<h3>سيسكو (1) <span class="small">(DNET 1402)</span> — <span class="small">عقد 0 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>سيسكو (1) <span class="small">(DNET 1402)</span><span class="badge no">عقد 0 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
-<tr><td>عيد عدنان عيد الآغا</td><td class="small">301</td><td><span class="badge na">لم يعقد — لا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
+<tr><td>عيد عدنان عيد الآغا</td><td class="small">301</td><td><span class="badge na">لم يعقد — بلا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>سيسكو (3) <span class="small">(DNET 2404)</span> — <span class="small">عقد 0 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>سيسكو (3) <span class="small">(DNET 2404)</span><span class="badge no">عقد 0 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
-<tr><td>عيد عدنان عيد الآغا</td><td class="small">301</td><td><span class="badge na">لم يعقد — لا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
+<tr><td>عيد عدنان عيد الآغا</td><td class="small">301</td><td><span class="badge na">لم يعقد — بلا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>مساق اختياي (تخصص) <span class="small">(DNET 2200)</span> — <span class="small">عقد 0 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>مساق اختياي (تخصص) <span class="small">(DNET 2200)</span><span class="badge no">عقد 0 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
-<tr><td>عيد عدنان عيد الآغا</td><td class="small">101</td><td><span class="badge na">لم يعقد — لا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
+<tr><td>عيد عدنان عيد الآغا</td><td class="small">101</td><td><span class="badge na">لم يعقد — بلا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<div class="sp-head" id="sp5"><h2>مساقات مشتركة وخدمة</h2><span class="counts">46 تجميعة · عقد 14 · لم يعقد 32 · بلا صف إلكتروني 12</span></div>
-<h3>الأعمال والتجارة الإلكترونية (1) <span class="small">(COMP 4308)</span> — <span class="small">عقد 0 من 1 مدرسين اختباراً نصفياً</span></h3>
-<div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
-<tr><td>عبد الله حمدان عبد الله الصوفي</td><td class="small">101، 201</td><td><span class="badge na">لم يعقد — لا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
-</tbody></table></div>
-<h3>التصميم الرقمي <span class="small">(COMP 2315)</span> — <span class="small">عقد 1 من 1 مدرسين اختباراً نصفياً</span></h3>
+<div class="sp-head" id="sp5"><h2>مساقات مشتركة وخدمة</h2><span class="counts">44 تجميعة · عقد 14 · لم يعقد 30 · نسبة العقد 32% · بلا صف 10</span></div>
+<h3>التصميم الرقمي <span class="small">(COMP 2315)</span><span class="badge ok">عقد 1 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>محمد عوني ابراهيم مطر</td><td class="small">201</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>1st Mid-Term Exam</td><td><div class="date">3 ديسمبر 2026، 12:00 م</div></td></tr>
 </tbody></table></div>
-<h3>التصميم الرقمي (عملي) <span class="small">(COMP 2115)</span> — <span class="small">عقد 0 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>التصميم الرقمي (عملي) <span class="small">(COMP 2115)</span><span class="badge no">عقد 0 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>عبدالله ادريس رشيد عودة</td><td class="small">101، 102، 103</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>العمل الحر <span class="small">(UNIB 1215)</span> — <span class="small">عقد 0 من 1 مدرسين اختباراً نصفياً</span></h3>
-<div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
-<tr><td>سناء وفا توفيق الصايغ</td><td class="small">101، 201، 301</td><td><span class="badge na">لم يعقد — لا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
-</tbody></table></div>
-<h3>النظم المغموسة <span class="small">(COMP 4315)</span> — <span class="small">عقد 1 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>النظم المغموسة <span class="small">(COMP 4315)</span><span class="badge ok">عقد 1 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>محمد عوني ابراهيم مطر</td><td class="small">101، 102، 201، 202</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>1st mid-term Exam</td><td><div class="date">7 ديسمبر 2026، 12:00 م</div></td></tr>
 </tbody></table></div>
-<h3>تحليل أنظمة <span class="small">(COMP 2306)</span> — <span class="small">عقد 2 من 2 مدرسين اختباراً نصفياً</span></h3>
+<h3>تحليل أنظمة <span class="small">(COMP 2306)</span><span class="badge ok">عقد 2 من 2</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>رامي رياض محمد لبد</td><td class="small">101</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>Mid Term Exam</td><td><div class="date"><span class=small>بدون تاريخ محدد</span></div></td></tr>
 <tr><td>مي ياسر موسى اللحام</td><td class="small">201</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>Mid Term Exam</td><td><div class="date">3 ديسمبر 2026، 3:00 م</div></td></tr>
 </tbody></table></div>
-<h3>تفاضل وتكامل (1) مناقشة <span class="small">(MATHA1001)</span> — <span class="small">عقد 0 من 3 مدرسين اختباراً نصفياً</span></h3>
+<h3>تفاضل وتكامل (1) مناقشة <span class="small">(MATHA1001)</span><span class="badge no">عقد 0 من 3</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
-<tr><td>ديما محمد عبد الله مغاري</td><td class="small">201، 202، 203</td><td><span class="badge na">لم يعقد — لا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
-<tr><td>ربا أحمد محمود القدرة</td><td class="small">251، 252، 253</td><td><span class="badge na">لم يعقد — لا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
-<tr><td>عيد أحمد عيد أبو بيض</td><td class="small">153، 154</td><td><span class="badge na">لم يعقد — لا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
+<tr><td>ديما محمد عبد الله مغاري</td><td class="small">201، 202، 203</td><td><span class="badge na">لم يعقد — بلا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
+<tr><td>ربا أحمد محمود القدرة</td><td class="small">251، 252، 253</td><td><span class="badge na">لم يعقد — بلا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
+<tr><td>عيد أحمد عيد أبو بيض</td><td class="small">153، 154</td><td><span class="badge na">لم يعقد — بلا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>رياضيات تطبيقية <span class="small">(DTEC 1302)</span> — <span class="small">عقد 0 من 5 مدرسين اختباراً نصفياً</span></h3>
+<h3>رياضيات تطبيقية <span class="small">(DTEC 1302)</span><span class="badge no">عقد 0 من 5</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
-<tr><td>حمزه محمد حمزه عبيد</td><td class="small">151</td><td><span class="badge na">لم يعقد — لا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
-<tr><td>عيد أحمد عيد أبو بيض</td><td class="small">101، 152، 153</td><td><span class="badge na">لم يعقد — لا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
-<tr><td>محمد زهير محمد كحيل</td><td class="small">102، 103</td><td><span class="badge na">لم يعقد — لا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
-<tr><td>محمد ماجد راشد شعت</td><td class="small">106</td><td><span class="badge na">لم يعقد — لا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
-<tr><td>وليد خالد وليد الصفدي</td><td class="small">104، 105</td><td><span class="badge na">لم يعقد — لا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
+<tr><td>حمزه محمد حمزه عبيد</td><td class="small">151</td><td><span class="badge na">لم يعقد — بلا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
+<tr><td>عيد أحمد عيد أبو بيض</td><td class="small">101، 152، 153</td><td><span class="badge na">لم يعقد — بلا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
+<tr><td>محمد زهير محمد كحيل</td><td class="small">102، 103</td><td><span class="badge na">لم يعقد — بلا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
+<tr><td>محمد ماجد راشد شعت</td><td class="small">106</td><td><span class="badge na">لم يعقد — بلا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
+<tr><td>وليد خالد وليد الصفدي</td><td class="small">104، 105</td><td><span class="badge na">لم يعقد — بلا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>قواعد بيانات متقدمة <span class="small">(COMP 3313)</span> — <span class="small">عقد 1 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>قواعد بيانات متقدمة <span class="small">(COMP 3313)</span><span class="badge ok">عقد 1 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>سامح عوني محمود سالم</td><td class="small">101، 102، 201</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>Advanced Databases Midterm Exam</td><td><div class="date">8 ديسمبر 2026، 11:00 ص</div></td></tr>
 </tbody></table></div>
-<h3>قواعد بيانات متقدمة (عملي) <span class="small">(COMP 3113)</span> — <span class="small">عقد 0 من 2 مدرسين اختباراً نصفياً</span></h3>
+<h3>قواعد بيانات متقدمة (عملي) <span class="small">(COMP 3113)</span><span class="badge no">عقد 0 من 2</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>سجى جمال تيم سحويل</td><td class="small">201، 202</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>محمد ماجد راشد شعت</td><td class="small">101، 102</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>لغة برمجة (1) <span class="small">(COMP 2311)</span> — <span class="small">عقد 4 من 4 مدرسين اختباراً نصفياً</span></h3>
+<h3>لغة برمجة (1) <span class="small">(COMP 2311)</span><span class="badge ok">عقد 4 من 4</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>رواء عادل حسن دلول</td><td class="small">201</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الامتحان النصفي</td><td><div class="date">3 ديسمبر 2026، 11:59 ص</div></td></tr>
 <tr><td>عبدالجواد سمير قديح شحادة</td><td class="small">101، 103، 105</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الامتحان النصفي</td><td><div class="date">3 ديسمبر 2026، 11:59 ص</div></td></tr>
 <tr><td>عبدالله ادريس رشيد عودة</td><td class="small">104</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الامتحان النصفي</td><td><div class="date">3 ديسمبر 2026، 11:59 ص</div></td></tr>
 <tr><td>محمد زاهر عبد الرحيم الشوربجي</td><td class="small">102، 202</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الامتحان النصفي<br>الامتحان النصفي</td><td><div class="date">3 ديسمبر 2026، 11:59 ص</div><div class="date">3 ديسمبر 2026، 11:59 ص</div></td></tr>
 </tbody></table></div>
-<h3>لغة برمجة (1) عملي <span class="small">(COMP 2101)</span> — <span class="small">عقد 0 من 6 مدرسين اختباراً نصفياً</span></h3>
+<h3>لغة برمجة (1) عملي <span class="small">(COMP 2101)</span><span class="badge no">عقد 0 من 6</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>بدر الدين محمد إبراهيم الحليمي</td><td class="small">105، 106</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>خضر محمد خضر خضير</td><td class="small">101، 103</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
@@ -435,25 +593,25 @@ tr{page-break-inside:avoid}}
 <tr><td>محمد زهير محمد كحيل</td><td class="small">104</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>محمد ماجد راشد شعت</td><td class="small">151، 152، 153</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>لغة برمجة حديثة <span class="small">(BENG 2307)</span> — <span class="small">عقد 0 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>لغة برمجة حديثة <span class="small">(BENG 2307)</span><span class="badge no">عقد 0 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
-<tr><td>أحمد إيهاب فرج الخطيب</td><td class="small">301</td><td><span class="badge na">لم يعقد — لا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
+<tr><td>أحمد إيهاب فرج الخطيب</td><td class="small">301</td><td><span class="badge na">لم يعقد — بلا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>مبادئ الشبكات <span class="small">(COMP 3315)</span> — <span class="small">عقد 1 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>مبادئ الشبكات <span class="small">(COMP 3315)</span><span class="badge ok">عقد 1 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>محمود وليد صبحي الشيخ خليل</td><td class="small">101</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>Midterm Exam — Chapters 1-4</td><td><div class="date">5 ديسمبر 2026، 1:00 م</div></td></tr>
 </tbody></table></div>
-<h3>مبادئ الشبكات (عملي) <span class="small">(COMP 3115)</span> — <span class="small">عقد 0 من 2 مدرسين اختباراً نصفياً</span></h3>
+<h3>مبادئ الشبكات (عملي) <span class="small">(COMP 3115)</span><span class="badge no">عقد 0 من 2</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>انعام جمال حاتم الضاني</td><td class="small">202</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>حنين وائل خليل الخطيب</td><td class="small">201</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>مقدمة في قواعد البيانات <span class="small">(COMP 2313)</span> — <span class="small">عقد 2 من 2 مدرسين اختباراً نصفياً</span></h3>
+<h3>مقدمة في قواعد البيانات <span class="small">(COMP 2313)</span><span class="badge ok">عقد 2 من 2</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>ثائر منذر محمد الحنفي</td><td class="small">104، 105، 204</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الاختبار النصفي لمساق مقدمة في قواعد البيانات</td><td><div class="date">9 ديسمبر 2026، 12:00 م</div></td></tr>
 <tr><td>نائل عبدالمطلب عبدالكريم أبوراس</td><td class="small">101، 102، 103، 201</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الاختبار النصفي لمساق مقدمة في قواعد البيانات</td><td><div class="date">9 ديسمبر 2026، 12:00 م</div></td></tr>
 </tbody></table></div>
-<h3>مقدمة في قواعد البيانات (عملي) <span class="small">(COMP 2113)</span> — <span class="small">عقد 0 من 8 مدرسين اختباراً نصفياً</span></h3>
+<h3>مقدمة في قواعد البيانات (عملي) <span class="small">(COMP 2113)</span><span class="badge no">عقد 0 من 8</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>بدر الدين محمد إبراهيم الحليمي</td><td class="small">108</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>ثائر منذر محمد الحنفي</td><td class="small">151، 152</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
@@ -464,125 +622,130 @@ tr{page-break-inside:avoid}}
 <tr><td>عبدالله ادريس رشيد عودة</td><td class="small">105، 106، 107</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>محمد ماجد راشد شعت</td><td class="small">153</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>مقدمة في لغة البرمجة <span class="small">(COMP 2319)</span> — <span class="small">عقد 0 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>مقدمة في لغة البرمجة <span class="small">(COMP 2319)</span><span class="badge no">عقد 0 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
-<tr><td>أحمد إيهاب فرج الخطيب</td><td class="small">301</td><td><span class="badge na">لم يعقد — لا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
+<tr><td>أحمد إيهاب فرج الخطيب</td><td class="small">301</td><td><span class="badge na">لم يعقد — بلا صف إلكتروني</span></td><td>—</td><td>—</td></tr>
 </tbody></table></div>
-<h3>نظم التشغيل <span class="small">(COMP 1303)</span> — <span class="small">عقد 1 من 1 مدرسين اختباراً نصفياً</span></h3>
+<h3>نظم التشغيل <span class="small">(COMP 1303)</span><span class="badge ok">عقد 1 من 1</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>محمود وليد صبحي الشيخ خليل</td><td class="small">101، 102، 201</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>الاختبار النصفي — COMP 1303 (الأسابيع 1–4)</td><td><div class="date">2 ديسمبر 2026، 10:00 ص</div></td></tr>
 </tbody></table></div>
-<h3>هندسة برمجيات <span class="small">(COMP 3312)</span> — <span class="small">عقد 1 من 2 مدرسين اختباراً نصفياً</span></h3>
+<h3>هندسة برمجيات <span class="small">(COMP 3312)</span><span class="badge ex">عقد 1 من 2</span></h3>
 <div class="tbl"><table><thead><tr><th>المدرس</th><th>الشعب</th><th>الحالة</th><th>الاختبار النصفي</th><th>تاريخ العقد</th></tr></thead><tbody>
 <tr><td>رامي رياض محمد لبد</td><td class="small">101</td><td><span class="badge no">لم يعقد اختباراً نصفياً</span></td><td>—</td><td>—</td></tr>
 <tr><td>مي ياسر موسى اللحام</td><td class="small">201</td><td><span class="badge ok">عقد اختباراً نصفياً</span></td><td>Mid-term</td><td><div class="date"><span class=small>بدون تاريخ محدد</span></div></td></tr>
 </tbody></table></div>
 </section>
-<section class="panel" id="tab-teacher" role="tabpanel" aria-labelledby="tab-btn-teacher" hidden>
-<p class="small">53 مدرساً في القسم. عمود «المساقات» يبيّن حالة كل مساق: <span class="badge ok">عقد</span> أو <span class="badge no">لم يعقد</span>.</p>
-<div class="tbl"><table><thead><tr><th>المدرس</th><th>عدد المساقات</th><th>عقد</th><th>لم يعقد</th><th>المساقات وحالتها</th></tr></thead><tbody>
-<tr><td><strong>أحمد إيهاب فرج الخطيب</strong></td><td>5</td><td>2</td><td>3</td><td class="small"><span class="badge ok">عقد</span> التعلم العميق (عملي ) <span class="small">— 3 ديسمبر 2026، 8:54 م</span><br><span class="badge ok">عقد</span> لغة برمجة (عملي) <span class="small">— بدون تاريخ</span><br><span class="badge na">لا صف</span> لغة برمجة حديثة<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)<br><span class="badge na">لا صف</span> مقدمة في لغة البرمجة</td></tr>
-<tr><td><strong>أحمد محمد عبدالله الغول</strong></td><td>3</td><td>2</td><td>1</td><td class="small"><span class="badge ok">عقد</span> أمن الشبكات اللاسلكية <span class="small">— 5 ديسمبر 2026، 9:59 ص</span><br><span class="badge ok">عقد</span> أمن وتدقيق نظم المعلومات <span class="small">— بدون تاريخ, بدون تاريخ</span><br><span class="badge no">لم يعقد</span> مشروع تخرج 1</td></tr>
-<tr><td><strong>إسراء أحمد خضر فروانة</strong></td><td>3</td><td>1</td><td>2</td><td class="small"><span class="badge no">لم يعقد</span> الحوسبة السحابية<br><span class="badge ok">عقد</span> علم الادراك والمعرفة <span class="small">— 3 ديسمبر 2026، 1:00 م</span><br><span class="badge no">لم يعقد</span> مشروع تخرج (1)</td></tr>
-<tr><td><strong>انعام جمال حاتم الضاني</strong></td><td>1</td><td>0</td><td>1</td><td class="small"><span class="badge no">لم يعقد</span> مبادئ الشبكات (عملي)</td></tr>
-<tr><td><strong>بدر الدين محمد إبراهيم الحليمي</strong></td><td>6</td><td>1</td><td>5</td><td class="small"><span class="badge no">لم يعقد</span> شبكات متقدمة (عملي)<br><span class="badge no">لم يعقد</span> لغة برمجة (1) عملي<br><span class="badge no">لم يعقد</span> لغة برمجة عملي<br><span class="badge ok">عقد</span> مقدمة في الحوسبة <span class="small">— 5 ديسمبر 2026، 12:00 م</span><br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)<br><span class="badge no">لم يعقد</span> مقدمة في قواعد البيانات (عملي)</td></tr>
-<tr><td><strong>تامر مجدي محمد اليازوري</strong></td><td>1</td><td>1</td><td>0</td><td class="small"><span class="badge ok">عقد</span> برمجة الويب <span class="small">— 5 ديسمبر 2026، 11:30 ص</span></td></tr>
-<tr><td><strong>ثائر منذر محمد الحنفي</strong></td><td>2</td><td>1</td><td>1</td><td class="small"><span class="badge ok">عقد</span> مقدمة في قواعد البيانات <span class="small">— 9 ديسمبر 2026، 12:00 م</span><br><span class="badge no">لم يعقد</span> مقدمة في قواعد البيانات (عملي)</td></tr>
-<tr><td><strong>ثائر نزار عبد سهمود</strong></td><td>2</td><td>1</td><td>1</td><td class="small"><span class="badge ok">عقد</span> تحليل وتمثيل البيانات <span class="small">— بدون تاريخ, بدون تاريخ, بدون تاريخ, بدون تاريخ</span><br><span class="badge no">لم يعقد</span> علم الادراك والمعرفة</td></tr>
-<tr><td><strong>جيهان يحيى شعبان أبو الريش</strong></td><td>3</td><td>1</td><td>2</td><td class="small"><span class="badge no">لم يعقد</span> لغة برمجة<br><span class="badge no">لم يعقد</span> مشروع تخرج 1<br><span class="badge ok">عقد</span> مقدمة في الحوسبة <span class="small">— 20 ديسمبر 2026، 7:25 ص</span></td></tr>
-<tr><td><strong>حمزه محمد حمزه عبيد</strong></td><td>5</td><td>1</td><td>4</td><td class="small"><span class="badge no">لم يعقد</span> برمجة الذكاء الاصطناعي (عملي)<br><span class="badge na">لا صف</span> رياضيات تطبيقية<br><span class="badge no">لم يعقد</span> لغة برمجة (عملي)<br><span class="badge ok">عقد</span> لغة برمجة بايثون <span class="small">— بدون تاريخ</span><br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)</td></tr>
-<tr><td><strong>حنان محمد عامر النخال</strong></td><td>3</td><td>0</td><td>3</td><td class="small"><span class="badge no">لم يعقد</span> برمجة الذكاء الاصطناعي (عملي)<br><span class="badge no">لم يعقد</span> لغة برمجة (عملي)<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)</td></tr>
-<tr><td><strong>حنين وائل خليل الخطيب</strong></td><td>2</td><td>0</td><td>2</td><td class="small"><span class="badge no">لم يعقد</span> مبادئ الشبكات (عملي)<br><span class="badge no">لم يعقد</span> مقدمة في قواعد البيانات (عملي)</td></tr>
-<tr><td><strong>خضر محمد خضر خضير</strong></td><td>3</td><td>1</td><td>2</td><td class="small"><span class="badge ok">عقد</span> لغة برمجة <span class="small">— 8 ديسمبر 2026، 12:00 م</span><br><span class="badge no">لم يعقد</span> لغة برمجة (1) عملي<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)</td></tr>
-<tr><td><strong>ديما محمد عبد الله مغاري</strong></td><td>3</td><td>1</td><td>2</td><td class="small"><span class="badge na">لا صف</span> تفاضل وتكامل (1) مناقشة<br><span class="badge ok">عقد</span> مقدمة في الحوسبة <span class="small">— 6 ديسمبر 2026، 12:00 م</span><br><span class="badge no">لم يعقد</span> مقدمة في قواعد البيانات (عملي)</td></tr>
-<tr><td><strong>رامي رياض محمد لبد</strong></td><td>4</td><td>2</td><td>2</td><td class="small"><span class="badge ok">عقد</span> التخطيط للطوارئ والاستجابة للحوادث <span class="small">— 3 ديسمبر 2026، 2:00 م</span><br><span class="badge ok">عقد</span> تحليل أنظمة <span class="small">— بدون تاريخ</span><br><span class="badge no">لم يعقد</span> مشروع تخرج 1<br><span class="badge no">لم يعقد</span> هندسة برمجيات</td></tr>
-<tr><td><strong>ربا أحمد محمود القدرة</strong></td><td>5</td><td>1</td><td>4</td><td class="small"><span class="badge na">لا صف</span> تفاضل وتكامل (1) مناقشة<br><span class="badge no">لم يعقد</span> لغة برمجة (1) عملي<br><span class="badge ok">عقد</span> مقدمة في الحوسبة <span class="small">— 9 ديسمبر 2026، 1:00 م</span><br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)<br><span class="badge no">لم يعقد</span> مقدمة في قواعد البيانات (عملي)</td></tr>
-<tr><td><strong>رشا علي منصور أبو ركاب</strong></td><td>4</td><td>0</td><td>4</td><td class="small"><span class="badge no">لم يعقد</span> برمجة الذكاء الاصطناعي (عملي)<br><span class="badge no">لم يعقد</span> تحليل وتمثيل البيانات (عملي)<br><span class="badge no">لم يعقد</span> لغة برمجة (عملي)<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)</td></tr>
-<tr><td><strong>رواء عادل حسن دلول</strong></td><td>3</td><td>3</td><td>0</td><td class="small"><span class="badge ok">عقد</span> لغة برمجة <span class="small">— 8 ديسمبر 2026، 12:00 م</span><br><span class="badge ok">عقد</span> لغة برمجة (1) <span class="small">— 3 ديسمبر 2026، 11:59 ص</span><br><span class="badge ok">عقد</span> مبادئ الشبكات <span class="small">— 6 ديسمبر 2026، 12:00 م</span></td></tr>
-<tr><td><strong>زهراء عبد الحكيم محمود الديراوي</strong></td><td>5</td><td>1</td><td>4</td><td class="small"><span class="badge no">لم يعقد</span> التعلم العميق (عملي )<br><span class="badge ok">عقد</span> برمجة الذكاء الاصطناعي (عملي) <span class="small">— بدون تاريخ</span><br><span class="badge no">لم يعقد</span> تحليل وتمثيل البيانات (عملي)<br><span class="badge no">لم يعقد</span> لغة برمجة (عملي)<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)</td></tr>
-<tr><td><strong>سامح عوني محمود سالم</strong></td><td>5</td><td>3</td><td>2</td><td class="small"><span class="badge ok">عقد</span> الطب الشرعي والتحقيق لنظم المعلومات <span class="small">— 6 ديسمبر 2026، 11:00 ص, 6 ديسمبر 2026، 12:15 م</span><br><span class="badge ok">عقد</span> تنقيب بيانات <span class="small">— 14 ديسمبر 2026، 10:00 ص, 14 ديسمبر 2026، 11:30 ص</span><br><span class="badge ok">عقد</span> قواعد بيانات متقدمة <span class="small">— 8 ديسمبر 2026، 11:00 ص</span><br><span class="badge no">لم يعقد</span> كشف التسلل<br><span class="badge no">لم يعقد</span> مشروع تخرج 2</td></tr>
-<tr><td><strong>سامر عمر حسان عوده</strong></td><td>1</td><td>0</td><td>1</td><td class="small"><span class="badge no">لم يعقد</span> مبادئ الشبكات (عملي)</td></tr>
-<tr><td><strong>سجى أحمد عوض المدهون</strong></td><td>2</td><td>0</td><td>2</td><td class="small"><span class="badge no">لم يعقد</span> أخلاقيات عصر المعلومات<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة (عملي)</td></tr>
-<tr><td><strong>سجى جمال تيم سحويل</strong></td><td>5</td><td>0</td><td>5</td><td class="small"><span class="badge no">لم يعقد</span> قواعد بيانات متقدمة (عملي)<br><span class="badge no">لم يعقد</span> لغة برمجة (1) عملي<br><span class="badge no">لم يعقد</span> لغة برمجة بايثون<br><span class="badge no">لم يعقد</span> لغة برمجة عملي<br><span class="badge no">لم يعقد</span> مقدمة في قواعد البيانات (عملي)</td></tr>
-<tr><td><strong>سماح محمد محمود حمودة</strong></td><td>1</td><td>1</td><td>0</td><td class="small"><span class="badge ok">عقد</span> لغة إنجليزية تخصصية <span class="small">— 6 ديسمبر 2026، 11:00 ص</span></td></tr>
-<tr><td><strong>سناء وفا توفيق الصايغ</strong></td><td>3</td><td>0</td><td>3</td><td class="small"><span class="badge na">لا صف</span> العمل الحر<br><span class="badge no">لم يعقد</span> لغة إنجليزية تخصصية<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة</td></tr>
-<tr><td><strong>شاديه يحيى محمد بارود</strong></td><td>3</td><td>2</td><td>1</td><td class="small"><span class="badge ok">عقد</span> برمجة الروبوت <span class="small">— 6 ديسمبر 2026، 10:00 ص</span><br><span class="badge no">لم يعقد</span> مشروع تخرج (1)<br><span class="badge ok">عقد</span> مناهج البحث العلمي والكتابة العلمية <span class="small">— 10 ديسمبر 2026، 10:00 ص</span></td></tr>
-<tr><td><strong>طارق ماهر خليل التلمس</strong></td><td>2</td><td>2</td><td>0</td><td class="small"><span class="badge ok">عقد</span> أساسيات علم البيانات و الذكاء الاصطناعي <span class="small">— بدون تاريخ</span><br><span class="badge ok">عقد</span> برمجة للذكاء الاصطناعي <span class="small">— 5 ديسمبر 2026، 11:00 ص</span></td></tr>
-<tr><td><strong>عبد الرحمن حمدي سلمان معمر</strong></td><td>5</td><td>1</td><td>4</td><td class="small"><span class="badge no">لم يعقد</span> قرصنة أخلاقية متقدمة<br><span class="badge no">لم يعقد</span> لغة برمجة<br><span class="badge no">لم يعقد</span> مشروع تخرج 1<br><span class="badge no">لم يعقد</span> مشروع تخرج 2<br><span class="badge ok">عقد</span> مقدمة في التشفير <span class="small">— 2 ديسمبر 2026، 12:00 م</span></td></tr>
-<tr><td><strong>عبد الكريم أيمن أحمد ابو سمره</strong></td><td>4</td><td>2</td><td>2</td><td class="small"><span class="badge no">لم يعقد</span> تحليل وتمثيل البيانات (عملي)<br><span class="badge ok">عقد</span> لغة برمجة <span class="small">— 12 ديسمبر 2026، 12:00 م</span><br><span class="badge no">لم يعقد</span> مشروع تخرج (1)<br><span class="badge ok">عقد</span> مقدمة في الحوسبة <span class="small">— 9 ديسمبر 2026، 1:00 م</span></td></tr>
-<tr><td><strong>عبد الله حمدان عبد الله الصوفي</strong></td><td>1</td><td>0</td><td>1</td><td class="small"><span class="badge na">لا صف</span> الأعمال والتجارة الإلكترونية (1)</td></tr>
-<tr><td><strong>عبدالجواد سمير قديح شحادة</strong></td><td>4</td><td>2</td><td>2</td><td class="small"><span class="badge no">لم يعقد</span> إدارة مزودات الانترنت<br><span class="badge no">لم يعقد</span> شبكات متقدمة<br><span class="badge ok">عقد</span> لغة برمجة (1) <span class="small">— 3 ديسمبر 2026، 11:59 ص</span><br><span class="badge ok">عقد</span> مبادئ الشبكات <span class="small">— 6 ديسمبر 2026، 12:00 م</span></td></tr>
-<tr><td><strong>عبدالله ادريس رشيد عودة</strong></td><td>3</td><td>1</td><td>2</td><td class="small"><span class="badge no">لم يعقد</span> التصميم الرقمي (عملي)<br><span class="badge ok">عقد</span> لغة برمجة (1) <span class="small">— 3 ديسمبر 2026، 11:59 ص</span><br><span class="badge no">لم يعقد</span> مقدمة في قواعد البيانات (عملي)</td></tr>
-<tr><td><strong>عيد أحمد عيد أبو بيض</strong></td><td>5</td><td>1</td><td>4</td><td class="small"><span class="badge na">لا صف</span> تفاضل وتكامل (1) مناقشة<br><span class="badge na">لا صف</span> رياضيات تطبيقية<br><span class="badge no">لم يعقد</span> لغة برمجة (عملي)<br><span class="badge ok">عقد</span> لغة برمجة بايثون <span class="small">— 10 ديسمبر 2026، 1:00 م</span><br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)</td></tr>
-<tr><td><strong>عيد عدنان عيد الآغا</strong></td><td>6</td><td>2</td><td>4</td><td class="small"><span class="badge na">لا صف</span> الشبكات اللاسلكية<br><span class="badge ok">عقد</span> انترنت الاشياء <span class="small">— 1 يوليو 2026، 1:00 م</span><br><span class="badge na">لا صف</span> سيسكو (1)<br><span class="badge na">لا صف</span> سيسكو (3)<br><span class="badge ok">عقد</span> مبادئ الشبكات <span class="small">— بدون تاريخ</span><br><span class="badge na">لا صف</span> مساق اختياي (تخصص)</td></tr>
-<tr><td><strong>فاطمة الزهراء خالد محمود الهباش</strong></td><td>2</td><td>0</td><td>2</td><td class="small"><span class="badge no">لم يعقد</span> لغة برمجة (عملي)<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)</td></tr>
-<tr><td><strong>مؤمن جمال محمد كسكين</strong></td><td>3</td><td>1</td><td>2</td><td class="small"><span class="badge no">لم يعقد</span> أمن الشبكات والنظم الموزعة<br><span class="badge ok">عقد</span> التحليل الجنائي الرقمي <span class="small">— 5 ديسمبر 2026، 11:30 ص</span><br><span class="badge no">لم يعقد</span> مشروع تخرج 1</td></tr>
-<tr><td><strong>محمد جهاد عوض الله احمد</strong></td><td>1</td><td>0</td><td>1</td><td class="small"><span class="badge no">لم يعقد</span> مقدمة في تشفير البيانات وتطبيقاتها</td></tr>
-<tr><td><strong>محمد زاهر عبد الرحيم الشوربجي</strong></td><td>5</td><td>3</td><td>2</td><td class="small"><span class="badge ok">عقد</span> لغة برمجة <span class="small">— 8 ديسمبر 2026، 12:00 م</span><br><span class="badge ok">عقد</span> لغة برمجة (1) <span class="small">— 3 ديسمبر 2026، 11:59 ص, 3 ديسمبر 2026، 11:59 ص</span><br><span class="badge no">لم يعقد</span> مشروع تخرج 1<br><span class="badge no">لم يعقد</span> مشروع تخرج 2<br><span class="badge ok">عقد</span> مقدمة في الحوسبة <span class="small">— 5 ديسمبر 2026، 12:00 م</span></td></tr>
-<tr><td><strong>محمد زهير محمد كحيل</strong></td><td>5</td><td>0</td><td>5</td><td class="small"><span class="badge na">لا صف</span> رياضيات تطبيقية<br><span class="badge no">لم يعقد</span> لغة برمجة (1) عملي<br><span class="badge no">لم يعقد</span> لغة برمجة عملي<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة (عملي)<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)</td></tr>
-<tr><td><strong>محمد سليم محمد الشيخ علي</strong></td><td>1</td><td>1</td><td>0</td><td class="small"><span class="badge ok">عقد</span> معالجة الصور الرقمية <span class="small">— 9 ديسمبر 2026، 1:00 م</span></td></tr>
-<tr><td><strong>محمد عبد ربه محمود الطهراوي</strong></td><td>1</td><td>1</td><td>0</td><td class="small"><span class="badge ok">عقد</span> أساسيات علم البيانات و الذكاء الاصطناعي <span class="small">— بدون تاريخ</span></td></tr>
-<tr><td><strong>محمد عوني ابراهيم مطر</strong></td><td>2</td><td>2</td><td>0</td><td class="small"><span class="badge ok">عقد</span> التصميم الرقمي <span class="small">— 3 ديسمبر 2026، 12:00 م</span><br><span class="badge ok">عقد</span> النظم المغموسة <span class="small">— 7 ديسمبر 2026، 12:00 م</span></td></tr>
-<tr><td><strong>محمد ماجد أحمد البايض</strong></td><td>1</td><td>0</td><td>1</td><td class="small"><span class="badge na">لا صف</span> مشروع تخرج 1</td></tr>
-<tr><td><strong>محمد ماجد راشد شعت</strong></td><td>6</td><td>0</td><td>6</td><td class="small"><span class="badge na">لا صف</span> رياضيات تطبيقية<br><span class="badge no">لم يعقد</span> قواعد بيانات متقدمة (عملي)<br><span class="badge no">لم يعقد</span> لغة برمجة (1) عملي<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة (عملي)<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)<br><span class="badge no">لم يعقد</span> مقدمة في قواعد البيانات (عملي)</td></tr>
-<tr><td><strong>محمود دياب محمد أبو غزالة</strong></td><td>1</td><td>1</td><td>0</td><td class="small"><span class="badge ok">عقد</span> مقدمة في الحوسبة <span class="small">— 5 ديسمبر 2026، 12:00 م</span></td></tr>
-<tr><td><strong>محمود غازي صالح الجمل</strong></td><td>2</td><td>2</td><td>0</td><td class="small"><span class="badge ok">عقد</span> أخلاقيات عصر المعلومات <span class="small">— 9 ديسمبر 2026، 11:59 ص</span><br><span class="badge ok">عقد</span> سياسات أمن المعلومات السيبراني <span class="small">— 3 ديسمبر 2026، 12:59 م</span></td></tr>
-<tr><td><strong>محمود وليد صبحي الشيخ خليل</strong></td><td>5</td><td>2</td><td>3</td><td class="small"><span class="badge no">لم يعقد</span> ادارة شبكات 2<br><span class="badge no">لم يعقد</span> تصميم وبرمجة الويب<br><span class="badge ok">عقد</span> مبادئ الشبكات <span class="small">— 5 ديسمبر 2026، 1:00 م</span><br><span class="badge no">لم يعقد</span> مشروع تخرج 1<br><span class="badge ok">عقد</span> نظم التشغيل <span class="small">— 2 ديسمبر 2026، 10:00 ص</span></td></tr>
-<tr><td><strong>مرام سفيان خليل أبو هربيد</strong></td><td>2</td><td>1</td><td>1</td><td class="small"><span class="badge ok">عقد</span> تحليل وتمثيل البيانات <span class="small">— 10 ديسمبر 2026، 12:00 م</span><br><span class="badge no">لم يعقد</span> تحليل وتمثيل البيانات (عملي)</td></tr>
-<tr><td><strong>مهند السيد محمد ابو كميل</strong></td><td>1</td><td>0</td><td>1</td><td class="small"><span class="badge na">لا صف</span> مشروع تخرج (1)</td></tr>
-<tr><td><strong>مي ياسر موسى اللحام</strong></td><td>3</td><td>2</td><td>1</td><td class="small"><span class="badge ok">عقد</span> تحليل أنظمة <span class="small">— 3 ديسمبر 2026، 3:00 م</span><br><span class="badge no">لم يعقد</span> مشروع تخرج 1<br><span class="badge ok">عقد</span> هندسة برمجيات <span class="small">— بدون تاريخ</span></td></tr>
-<tr><td><strong>نائل عبدالمطلب عبدالكريم أبوراس</strong></td><td>2</td><td>1</td><td>1</td><td class="small"><span class="badge no">لم يعقد</span> مشروع تخرج 2<br><span class="badge ok">عقد</span> مقدمة في قواعد البيانات <span class="small">— 9 ديسمبر 2026، 12:00 م</span></td></tr>
-<tr><td><strong>ولاء زكري عبد الله وهبه</strong></td><td>2</td><td>0</td><td>2</td><td class="small"><span class="badge no">لم يعقد</span> لغة برمجة<br><span class="badge no">لم يعقد</span> مشروع تخرج 1</td></tr>
-<tr><td><strong>وليد خالد وليد الصفدي</strong></td><td>5</td><td>0</td><td>5</td><td class="small"><span class="badge no">لم يعقد</span> برمجة الذكاء الاصطناعي (عملي)<br><span class="badge no">لم يعقد</span> تحليل وتمثيل البيانات (عملي)<br><span class="badge na">لا صف</span> رياضيات تطبيقية<br><span class="badge no">لم يعقد</span> لغة برمجة (عملي)<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)</td></tr>
+<section class="panel" id="p-t" role="tabpanel" aria-labelledby="tb-t" hidden>
+<div class="box"><h3>الملخص</h3><div class="kv"><div><b>52</b>إجمالي المدرسين</div><div><b>9</b>عقدوا في كل مساقاتهم</div><div><b>16</b>لم يعقدوا أي اختبار</div><div><b>27</b>عقدوا جزئياً</div></div></div>
+<h2>حالة كل مدرس</h2><div class="tbl"><table><thead><tr><th>المدرس</th><th>مساقات</th><th>عقد</th><th>لم يعقد</th><th>النسبة</th><th>المساقات وتواريخ العقد</th></tr></thead><tbody>
+<tr><td><strong>أحمد إيهاب فرج الخطيب</strong></td><td>5</td><td>2</td><td>3</td><td>40%</td><td class="small"><span class="badge ok">عقد</span> التعلم العميق (عملي ) <span class="small">— 3 ديسمبر 2026، 8:54 م</span><br><span class="badge ok">عقد</span> لغة برمجة (عملي) <span class="small">— بدون تاريخ</span><br><span class="badge na">بلا صف</span> لغة برمجة حديثة<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)<br><span class="badge na">بلا صف</span> مقدمة في لغة البرمجة</td></tr>
+<tr><td><strong>أحمد محمد عبدالله الغول</strong></td><td>3</td><td>2</td><td>1</td><td>67%</td><td class="small"><span class="badge ok">عقد</span> أمن الشبكات اللاسلكية <span class="small">— 5 ديسمبر 2026، 9:59 ص</span><br><span class="badge ok">عقد</span> أمن وتدقيق نظم المعلومات <span class="small">— بدون تاريخ، بدون تاريخ</span><br><span class="badge no">لم يعقد</span> مشروع تخرج 1</td></tr>
+<tr><td><strong>إسراء أحمد خضر فروانة</strong></td><td>3</td><td>1</td><td>2</td><td>33%</td><td class="small"><span class="badge no">لم يعقد</span> الحوسبة السحابية<br><span class="badge ok">عقد</span> علم الادراك والمعرفة <span class="small">— 3 ديسمبر 2026، 1:00 م</span><br><span class="badge no">لم يعقد</span> مشروع تخرج (1)</td></tr>
+<tr><td><strong>انعام جمال حاتم الضاني</strong></td><td>1</td><td>0</td><td>1</td><td>0%</td><td class="small"><span class="badge no">لم يعقد</span> مبادئ الشبكات (عملي)</td></tr>
+<tr><td><strong>بدر الدين محمد إبراهيم الحليمي</strong></td><td>6</td><td>1</td><td>5</td><td>17%</td><td class="small"><span class="badge no">لم يعقد</span> شبكات متقدمة (عملي)<br><span class="badge no">لم يعقد</span> لغة برمجة (1) عملي<br><span class="badge no">لم يعقد</span> لغة برمجة عملي<br><span class="badge ok">عقد</span> مقدمة في الحوسبة <span class="small">— 5 ديسمبر 2026، 12:00 م</span><br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)<br><span class="badge no">لم يعقد</span> مقدمة في قواعد البيانات (عملي)</td></tr>
+<tr><td><strong>تامر مجدي محمد اليازوري</strong></td><td>1</td><td>1</td><td>0</td><td>100%</td><td class="small"><span class="badge ok">عقد</span> برمجة الويب <span class="small">— 5 ديسمبر 2026، 11:30 ص</span></td></tr>
+<tr><td><strong>ثائر منذر محمد الحنفي</strong></td><td>2</td><td>1</td><td>1</td><td>50%</td><td class="small"><span class="badge ok">عقد</span> مقدمة في قواعد البيانات <span class="small">— 9 ديسمبر 2026، 12:00 م</span><br><span class="badge no">لم يعقد</span> مقدمة في قواعد البيانات (عملي)</td></tr>
+<tr><td><strong>ثائر نزار عبد سهمود</strong></td><td>2</td><td>1</td><td>1</td><td>50%</td><td class="small"><span class="badge ok">عقد</span> تحليل وتمثيل البيانات <span class="small">— بدون تاريخ، بدون تاريخ، بدون تاريخ، بدون تاريخ</span><br><span class="badge no">لم يعقد</span> علم الادراك والمعرفة</td></tr>
+<tr><td><strong>جيهان يحيى شعبان أبو الريش</strong></td><td>3</td><td>1</td><td>2</td><td>33%</td><td class="small"><span class="badge no">لم يعقد</span> لغة برمجة<br><span class="badge no">لم يعقد</span> مشروع تخرج 1<br><span class="badge ok">عقد</span> مقدمة في الحوسبة <span class="small">— 20 ديسمبر 2026، 7:25 ص</span></td></tr>
+<tr><td><strong>حمزه محمد حمزه عبيد</strong></td><td>5</td><td>1</td><td>4</td><td>20%</td><td class="small"><span class="badge no">لم يعقد</span> برمجة الذكاء الاصطناعي (عملي)<br><span class="badge na">بلا صف</span> رياضيات تطبيقية<br><span class="badge no">لم يعقد</span> لغة برمجة (عملي)<br><span class="badge ok">عقد</span> لغة برمجة بايثون <span class="small">— بدون تاريخ</span><br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)</td></tr>
+<tr><td><strong>حنان محمد عامر النخال</strong></td><td>3</td><td>0</td><td>3</td><td>0%</td><td class="small"><span class="badge no">لم يعقد</span> برمجة الذكاء الاصطناعي (عملي)<br><span class="badge no">لم يعقد</span> لغة برمجة (عملي)<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)</td></tr>
+<tr><td><strong>حنين وائل خليل الخطيب</strong></td><td>2</td><td>0</td><td>2</td><td>0%</td><td class="small"><span class="badge no">لم يعقد</span> مبادئ الشبكات (عملي)<br><span class="badge no">لم يعقد</span> مقدمة في قواعد البيانات (عملي)</td></tr>
+<tr><td><strong>خضر محمد خضر خضير</strong></td><td>3</td><td>1</td><td>2</td><td>33%</td><td class="small"><span class="badge ok">عقد</span> لغة برمجة <span class="small">— 8 ديسمبر 2026، 12:00 م</span><br><span class="badge no">لم يعقد</span> لغة برمجة (1) عملي<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)</td></tr>
+<tr><td><strong>ديما محمد عبد الله مغاري</strong></td><td>3</td><td>1</td><td>2</td><td>33%</td><td class="small"><span class="badge na">بلا صف</span> تفاضل وتكامل (1) مناقشة<br><span class="badge ok">عقد</span> مقدمة في الحوسبة <span class="small">— 6 ديسمبر 2026، 12:00 م</span><br><span class="badge no">لم يعقد</span> مقدمة في قواعد البيانات (عملي)</td></tr>
+<tr><td><strong>رامي رياض محمد لبد</strong></td><td>4</td><td>2</td><td>2</td><td>50%</td><td class="small"><span class="badge ok">عقد</span> التخطيط للطوارئ والاستجابة للحوادث <span class="small">— 3 ديسمبر 2026، 2:00 م</span><br><span class="badge ok">عقد</span> تحليل أنظمة <span class="small">— بدون تاريخ</span><br><span class="badge no">لم يعقد</span> مشروع تخرج 1<br><span class="badge no">لم يعقد</span> هندسة برمجيات</td></tr>
+<tr><td><strong>ربا أحمد محمود القدرة</strong></td><td>5</td><td>1</td><td>4</td><td>20%</td><td class="small"><span class="badge na">بلا صف</span> تفاضل وتكامل (1) مناقشة<br><span class="badge no">لم يعقد</span> لغة برمجة (1) عملي<br><span class="badge ok">عقد</span> مقدمة في الحوسبة <span class="small">— 9 ديسمبر 2026، 1:00 م</span><br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)<br><span class="badge no">لم يعقد</span> مقدمة في قواعد البيانات (عملي)</td></tr>
+<tr><td><strong>رشا علي منصور أبو ركاب</strong></td><td>4</td><td>0</td><td>4</td><td>0%</td><td class="small"><span class="badge no">لم يعقد</span> برمجة الذكاء الاصطناعي (عملي)<br><span class="badge no">لم يعقد</span> تحليل وتمثيل البيانات (عملي)<br><span class="badge no">لم يعقد</span> لغة برمجة (عملي)<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)</td></tr>
+<tr><td><strong>رواء عادل حسن دلول</strong></td><td>3</td><td>3</td><td>0</td><td>100%</td><td class="small"><span class="badge ok">عقد</span> لغة برمجة <span class="small">— 8 ديسمبر 2026، 12:00 م</span><br><span class="badge ok">عقد</span> لغة برمجة (1) <span class="small">— 3 ديسمبر 2026، 11:59 ص</span><br><span class="badge ok">عقد</span> مبادئ الشبكات <span class="small">— 6 ديسمبر 2026، 12:00 م</span></td></tr>
+<tr><td><strong>زهراء عبد الحكيم محمود الديراوي</strong></td><td>5</td><td>1</td><td>4</td><td>20%</td><td class="small"><span class="badge no">لم يعقد</span> التعلم العميق (عملي )<br><span class="badge ok">عقد</span> برمجة الذكاء الاصطناعي (عملي) <span class="small">— بدون تاريخ</span><br><span class="badge no">لم يعقد</span> تحليل وتمثيل البيانات (عملي)<br><span class="badge no">لم يعقد</span> لغة برمجة (عملي)<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)</td></tr>
+<tr><td><strong>سامح عوني محمود سالم</strong></td><td>5</td><td>3</td><td>2</td><td>60%</td><td class="small"><span class="badge ok">عقد</span> الطب الشرعي والتحقيق لنظم المعلومات <span class="small">— 6 ديسمبر 2026، 11:00 ص، 6 ديسمبر 2026، 12:15 م</span><br><span class="badge ok">عقد</span> تنقيب بيانات <span class="small">— 14 ديسمبر 2026، 10:00 ص، 14 ديسمبر 2026، 11:30 ص</span><br><span class="badge ok">عقد</span> قواعد بيانات متقدمة <span class="small">— 8 ديسمبر 2026، 11:00 ص</span><br><span class="badge no">لم يعقد</span> كشف التسلل<br><span class="badge no">لم يعقد</span> مشروع تخرج 2</td></tr>
+<tr><td><strong>سامر عمر حسان عوده</strong></td><td>1</td><td>0</td><td>1</td><td>0%</td><td class="small"><span class="badge no">لم يعقد</span> مبادئ الشبكات (عملي)</td></tr>
+<tr><td><strong>سجى أحمد عوض المدهون</strong></td><td>2</td><td>0</td><td>2</td><td>0%</td><td class="small"><span class="badge no">لم يعقد</span> أخلاقيات عصر المعلومات<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة (عملي)</td></tr>
+<tr><td><strong>سجى جمال تيم سحويل</strong></td><td>5</td><td>0</td><td>5</td><td>0%</td><td class="small"><span class="badge no">لم يعقد</span> قواعد بيانات متقدمة (عملي)<br><span class="badge no">لم يعقد</span> لغة برمجة (1) عملي<br><span class="badge no">لم يعقد</span> لغة برمجة بايثون<br><span class="badge no">لم يعقد</span> لغة برمجة عملي<br><span class="badge no">لم يعقد</span> مقدمة في قواعد البيانات (عملي)</td></tr>
+<tr><td><strong>سماح محمد محمود حمودة</strong></td><td>1</td><td>1</td><td>0</td><td>100%</td><td class="small"><span class="badge ok">عقد</span> لغة إنجليزية تخصصية <span class="small">— 6 ديسمبر 2026، 11:00 ص</span></td></tr>
+<tr><td><strong>سناء وفا توفيق الصايغ</strong></td><td>2</td><td>0</td><td>2</td><td>0%</td><td class="small"><span class="badge no">لم يعقد</span> لغة إنجليزية تخصصية<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة</td></tr>
+<tr><td><strong>شاديه يحيى محمد بارود</strong></td><td>3</td><td>2</td><td>1</td><td>67%</td><td class="small"><span class="badge ok">عقد</span> برمجة الروبوت <span class="small">— 6 ديسمبر 2026، 10:00 ص</span><br><span class="badge no">لم يعقد</span> مشروع تخرج (1)<br><span class="badge ok">عقد</span> مناهج البحث العلمي والكتابة العلمية <span class="small">— 10 ديسمبر 2026، 10:00 ص</span></td></tr>
+<tr><td><strong>طارق ماهر خليل التلمس</strong></td><td>2</td><td>2</td><td>0</td><td>100%</td><td class="small"><span class="badge ok">عقد</span> أساسيات علم البيانات و الذكاء الاصطناعي <span class="small">— بدون تاريخ</span><br><span class="badge ok">عقد</span> برمجة للذكاء الاصطناعي <span class="small">— 5 ديسمبر 2026، 11:00 ص</span></td></tr>
+<tr><td><strong>عبد الرحمن حمدي سلمان معمر</strong></td><td>5</td><td>1</td><td>4</td><td>20%</td><td class="small"><span class="badge no">لم يعقد</span> قرصنة أخلاقية متقدمة<br><span class="badge no">لم يعقد</span> لغة برمجة<br><span class="badge no">لم يعقد</span> مشروع تخرج 1<br><span class="badge no">لم يعقد</span> مشروع تخرج 2<br><span class="badge ok">عقد</span> مقدمة في التشفير <span class="small">— 2 ديسمبر 2026، 12:00 م</span></td></tr>
+<tr><td><strong>عبد الكريم أيمن أحمد ابو سمره</strong></td><td>4</td><td>2</td><td>2</td><td>50%</td><td class="small"><span class="badge no">لم يعقد</span> تحليل وتمثيل البيانات (عملي)<br><span class="badge ok">عقد</span> لغة برمجة <span class="small">— 12 ديسمبر 2026، 12:00 م</span><br><span class="badge no">لم يعقد</span> مشروع تخرج (1)<br><span class="badge ok">عقد</span> مقدمة في الحوسبة <span class="small">— 9 ديسمبر 2026، 1:00 م</span></td></tr>
+<tr><td><strong>عبدالجواد سمير قديح شحادة</strong></td><td>4</td><td>2</td><td>2</td><td>50%</td><td class="small"><span class="badge no">لم يعقد</span> إدارة مزودات الانترنت<br><span class="badge no">لم يعقد</span> شبكات متقدمة<br><span class="badge ok">عقد</span> لغة برمجة (1) <span class="small">— 3 ديسمبر 2026، 11:59 ص</span><br><span class="badge ok">عقد</span> مبادئ الشبكات <span class="small">— 6 ديسمبر 2026، 12:00 م</span></td></tr>
+<tr><td><strong>عبدالله ادريس رشيد عودة</strong></td><td>3</td><td>1</td><td>2</td><td>33%</td><td class="small"><span class="badge no">لم يعقد</span> التصميم الرقمي (عملي)<br><span class="badge ok">عقد</span> لغة برمجة (1) <span class="small">— 3 ديسمبر 2026، 11:59 ص</span><br><span class="badge no">لم يعقد</span> مقدمة في قواعد البيانات (عملي)</td></tr>
+<tr><td><strong>عيد أحمد عيد أبو بيض</strong></td><td>5</td><td>1</td><td>4</td><td>20%</td><td class="small"><span class="badge na">بلا صف</span> تفاضل وتكامل (1) مناقشة<br><span class="badge na">بلا صف</span> رياضيات تطبيقية<br><span class="badge no">لم يعقد</span> لغة برمجة (عملي)<br><span class="badge ok">عقد</span> لغة برمجة بايثون <span class="small">— 10 ديسمبر 2026، 1:00 م</span><br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)</td></tr>
+<tr><td><strong>عيد عدنان عيد الآغا</strong></td><td>6</td><td>2</td><td>4</td><td>33%</td><td class="small"><span class="badge na">بلا صف</span> الشبكات اللاسلكية<br><span class="badge ok">عقد</span> انترنت الاشياء <span class="small">— 1 يوليو 2026، 1:00 م</span><br><span class="badge na">بلا صف</span> سيسكو (1)<br><span class="badge na">بلا صف</span> سيسكو (3)<br><span class="badge ok">عقد</span> مبادئ الشبكات <span class="small">— بدون تاريخ</span><br><span class="badge na">بلا صف</span> مساق اختياي (تخصص)</td></tr>
+<tr><td><strong>فاطمة الزهراء خالد محمود الهباش</strong></td><td>2</td><td>0</td><td>2</td><td>0%</td><td class="small"><span class="badge no">لم يعقد</span> لغة برمجة (عملي)<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)</td></tr>
+<tr><td><strong>مؤمن جمال محمد كسكين</strong></td><td>3</td><td>1</td><td>2</td><td>33%</td><td class="small"><span class="badge no">لم يعقد</span> أمن الشبكات والنظم الموزعة<br><span class="badge ok">عقد</span> التحليل الجنائي الرقمي <span class="small">— 5 ديسمبر 2026، 11:30 ص</span><br><span class="badge no">لم يعقد</span> مشروع تخرج 1</td></tr>
+<tr><td><strong>محمد جهاد عوض الله احمد</strong></td><td>1</td><td>0</td><td>1</td><td>0%</td><td class="small"><span class="badge no">لم يعقد</span> مقدمة في تشفير البيانات وتطبيقاتها</td></tr>
+<tr><td><strong>محمد زاهر عبد الرحيم الشوربجي</strong></td><td>5</td><td>3</td><td>2</td><td>60%</td><td class="small"><span class="badge ok">عقد</span> لغة برمجة <span class="small">— 8 ديسمبر 2026، 12:00 م</span><br><span class="badge ok">عقد</span> لغة برمجة (1) <span class="small">— 3 ديسمبر 2026، 11:59 ص، 3 ديسمبر 2026، 11:59 ص</span><br><span class="badge no">لم يعقد</span> مشروع تخرج 1<br><span class="badge no">لم يعقد</span> مشروع تخرج 2<br><span class="badge ok">عقد</span> مقدمة في الحوسبة <span class="small">— 5 ديسمبر 2026، 12:00 م</span></td></tr>
+<tr><td><strong>محمد زهير محمد كحيل</strong></td><td>5</td><td>0</td><td>5</td><td>0%</td><td class="small"><span class="badge na">بلا صف</span> رياضيات تطبيقية<br><span class="badge no">لم يعقد</span> لغة برمجة (1) عملي<br><span class="badge no">لم يعقد</span> لغة برمجة عملي<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة (عملي)<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)</td></tr>
+<tr><td><strong>محمد سليم محمد الشيخ علي</strong></td><td>1</td><td>1</td><td>0</td><td>100%</td><td class="small"><span class="badge ok">عقد</span> معالجة الصور الرقمية <span class="small">— 9 ديسمبر 2026، 1:00 م</span></td></tr>
+<tr><td><strong>محمد عبد ربه محمود الطهراوي</strong></td><td>1</td><td>1</td><td>0</td><td>100%</td><td class="small"><span class="badge ok">عقد</span> أساسيات علم البيانات و الذكاء الاصطناعي <span class="small">— بدون تاريخ</span></td></tr>
+<tr><td><strong>محمد عوني ابراهيم مطر</strong></td><td>2</td><td>2</td><td>0</td><td>100%</td><td class="small"><span class="badge ok">عقد</span> التصميم الرقمي <span class="small">— 3 ديسمبر 2026، 12:00 م</span><br><span class="badge ok">عقد</span> النظم المغموسة <span class="small">— 7 ديسمبر 2026، 12:00 م</span></td></tr>
+<tr><td><strong>محمد ماجد أحمد البايض</strong></td><td>1</td><td>0</td><td>1</td><td>0%</td><td class="small"><span class="badge na">بلا صف</span> مشروع تخرج 1</td></tr>
+<tr><td><strong>محمد ماجد راشد شعت</strong></td><td>6</td><td>0</td><td>6</td><td>0%</td><td class="small"><span class="badge na">بلا صف</span> رياضيات تطبيقية<br><span class="badge no">لم يعقد</span> قواعد بيانات متقدمة (عملي)<br><span class="badge no">لم يعقد</span> لغة برمجة (1) عملي<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة (عملي)<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)<br><span class="badge no">لم يعقد</span> مقدمة في قواعد البيانات (عملي)</td></tr>
+<tr><td><strong>محمود دياب محمد أبو غزالة</strong></td><td>1</td><td>1</td><td>0</td><td>100%</td><td class="small"><span class="badge ok">عقد</span> مقدمة في الحوسبة <span class="small">— 5 ديسمبر 2026، 12:00 م</span></td></tr>
+<tr><td><strong>محمود غازي صالح الجمل</strong></td><td>2</td><td>2</td><td>0</td><td>100%</td><td class="small"><span class="badge ok">عقد</span> أخلاقيات عصر المعلومات <span class="small">— 9 ديسمبر 2026، 11:59 ص</span><br><span class="badge ok">عقد</span> سياسات أمن المعلومات السيبراني <span class="small">— 3 ديسمبر 2026، 12:59 م</span></td></tr>
+<tr><td><strong>محمود وليد صبحي الشيخ خليل</strong></td><td>5</td><td>2</td><td>3</td><td>40%</td><td class="small"><span class="badge no">لم يعقد</span> ادارة شبكات 2<br><span class="badge no">لم يعقد</span> تصميم وبرمجة الويب<br><span class="badge ok">عقد</span> مبادئ الشبكات <span class="small">— 5 ديسمبر 2026، 1:00 م</span><br><span class="badge no">لم يعقد</span> مشروع تخرج 1<br><span class="badge ok">عقد</span> نظم التشغيل <span class="small">— 2 ديسمبر 2026، 10:00 ص</span></td></tr>
+<tr><td><strong>مرام سفيان خليل أبو هربيد</strong></td><td>2</td><td>1</td><td>1</td><td>50%</td><td class="small"><span class="badge ok">عقد</span> تحليل وتمثيل البيانات <span class="small">— 10 ديسمبر 2026، 12:00 م</span><br><span class="badge no">لم يعقد</span> تحليل وتمثيل البيانات (عملي)</td></tr>
+<tr><td><strong>مهند السيد محمد ابو كميل</strong></td><td>1</td><td>0</td><td>1</td><td>0%</td><td class="small"><span class="badge na">بلا صف</span> مشروع تخرج (1)</td></tr>
+<tr><td><strong>مي ياسر موسى اللحام</strong></td><td>3</td><td>2</td><td>1</td><td>67%</td><td class="small"><span class="badge ok">عقد</span> تحليل أنظمة <span class="small">— 3 ديسمبر 2026، 3:00 م</span><br><span class="badge no">لم يعقد</span> مشروع تخرج 1<br><span class="badge ok">عقد</span> هندسة برمجيات <span class="small">— بدون تاريخ</span></td></tr>
+<tr><td><strong>نائل عبدالمطلب عبدالكريم أبوراس</strong></td><td>2</td><td>1</td><td>1</td><td>50%</td><td class="small"><span class="badge no">لم يعقد</span> مشروع تخرج 2<br><span class="badge ok">عقد</span> مقدمة في قواعد البيانات <span class="small">— 9 ديسمبر 2026، 12:00 م</span></td></tr>
+<tr><td><strong>ولاء زكري عبد الله وهبه</strong></td><td>2</td><td>0</td><td>2</td><td>0%</td><td class="small"><span class="badge no">لم يعقد</span> لغة برمجة<br><span class="badge no">لم يعقد</span> مشروع تخرج 1</td></tr>
+<tr><td><strong>وليد خالد وليد الصفدي</strong></td><td>5</td><td>0</td><td>5</td><td>0%</td><td class="small"><span class="badge no">لم يعقد</span> برمجة الذكاء الاصطناعي (عملي)<br><span class="badge no">لم يعقد</span> تحليل وتمثيل البيانات (عملي)<br><span class="badge na">بلا صف</span> رياضيات تطبيقية<br><span class="badge no">لم يعقد</span> لغة برمجة (عملي)<br><span class="badge no">لم يعقد</span> مقدمة في الحوسبة(عملي)</td></tr>
 </tbody></table></div></section>
-<section class="panel" id="tab-noc" role="tabpanel" aria-labelledby="tab-btn-noc" hidden>
-<div class="note" style="margin-bottom:14px">
-<strong>ما معنى «بلا صف إلكتروني»؟</strong>
-<p style="margin:6px 0 0">هي 18 تجميعة (مساق + مدرس) لها صفوف وشعب في جدول القسم، لكن لم يوجد لها صف مطابق على منصة المودل:
-لم يُنشأ للمساق صف إلكتروني، أو أُنشئ باسم أو باسم مدرس مختلف، أو أُنشئ على منصة أخرى. لذلك لا يمكن التحقق من وجود اختبار نصفي لها على المنصة، وتُعامل على أنها «لم يعقد».</p>
-<p style="margin:6px 0 0" class="small">الجدول التالي يعرضها جميعاً بالاسم والرمز والمدرس والشعبة لمراجعتها وإضافتها على المودل.</p>
-</div>
+<section class="panel" id="p-noc" role="tabpanel" aria-labelledby="tb-noc" hidden>
+<div class="note" style="margin-bottom:14px"><strong>ما معنى «بلا صف إلكتروني»؟</strong>
+<p style="margin:6px 0 0">هي 16 تجميعة (مساق + مدرس) لها شعب في جدول القسم، لكن لم يوجد لها صف مطابق على منصة المودل:
+لم يُنشأ للمساق صف إلكتروني، أو أُنشئ باسم مدرس مختلف. لذلك لا يمكن التحقق من وجود اختبار نصفي لها، وتُعامل على أنها «لم يعقد».</p>
+<p class="small" style="margin:6px 0 0">الجدول يعرضها كاملة لمراجعتها مع المدرس المكلّف.</p></div>
 <div class="tbl"><table><thead><tr><th>#</th><th>المساق</th><th>الرمز</th><th>المدرس</th><th>الشعب</th><th>التخصص</th></tr></thead><tbody>
-<tr><td>1</td><td>مشروع تخرج (1)</td><td class="small">DSAI 4203</td><td>مهند السيد محمد ابو كميل</td><td class="small">104</td><td class="small">بكالوريوس علم البيانات والذكاء الاصطناعي</td></tr>
-<tr><td>2</td><td>مشروع تخرج 1</td><td class="small">ISSE 5317</td><td>محمد ماجد أحمد البايض</td><td class="small">111</td><td class="small">بكالوريوس هندسة أمن المعلومات السيبراني</td></tr>
+<tr><td>1</td><td>مشروع تخرج 1</td><td class="small">ISSE 5317</td><td>محمد ماجد أحمد البايض</td><td class="small">111</td><td class="small">بكالوريوس هندسة أمن المعلومات السيبراني</td></tr>
+<tr><td>2</td><td>مشروع تخرج (1)</td><td class="small">DSAI 4203</td><td>مهند السيد محمد ابو كميل</td><td class="small">104</td><td class="small">بكالوريوس علم البيانات والذكاء الاصطناعي</td></tr>
 <tr><td>3</td><td>الشبكات اللاسلكية</td><td class="small">DNET 2201</td><td>عيد عدنان عيد الآغا</td><td class="small">301</td><td class="small">دبلوم شبكات الحاسوب والإنترنت</td></tr>
 <tr><td>4</td><td>سيسكو (1)</td><td class="small">DNET 1402</td><td>عيد عدنان عيد الآغا</td><td class="small">301</td><td class="small">دبلوم شبكات الحاسوب والإنترنت</td></tr>
 <tr><td>5</td><td>سيسكو (3)</td><td class="small">DNET 2404</td><td>عيد عدنان عيد الآغا</td><td class="small">301</td><td class="small">دبلوم شبكات الحاسوب والإنترنت</td></tr>
 <tr><td>6</td><td>مساق اختياي (تخصص)</td><td class="small">DNET 2200</td><td>عيد عدنان عيد الآغا</td><td class="small">101</td><td class="small">دبلوم شبكات الحاسوب والإنترنت</td></tr>
-<tr><td>7</td><td>الأعمال والتجارة الإلكترونية (1)</td><td class="small">COMP 4308</td><td>عبد الله حمدان عبد الله الصوفي</td><td class="small">101، 201</td><td class="small">مساقات مشتركة وخدمة</td></tr>
-<tr><td>8</td><td>العمل الحر</td><td class="small">UNIB 1215</td><td>سناء وفا توفيق الصايغ</td><td class="small">101، 201، 301</td><td class="small">مساقات مشتركة وخدمة</td></tr>
-<tr><td>9</td><td>تفاضل وتكامل (1) مناقشة</td><td class="small">MATHA1001</td><td>ديما محمد عبد الله مغاري</td><td class="small">201، 202، 203</td><td class="small">مساقات مشتركة وخدمة</td></tr>
-<tr><td>10</td><td>تفاضل وتكامل (1) مناقشة</td><td class="small">MATHA1001</td><td>ربا أحمد محمود القدرة</td><td class="small">251، 252، 253</td><td class="small">مساقات مشتركة وخدمة</td></tr>
-<tr><td>11</td><td>تفاضل وتكامل (1) مناقشة</td><td class="small">MATHA1001</td><td>عيد أحمد عيد أبو بيض</td><td class="small">153، 154</td><td class="small">مساقات مشتركة وخدمة</td></tr>
-<tr><td>12</td><td>رياضيات تطبيقية</td><td class="small">DTEC 1302</td><td>حمزه محمد حمزه عبيد</td><td class="small">151</td><td class="small">مساقات مشتركة وخدمة</td></tr>
-<tr><td>13</td><td>رياضيات تطبيقية</td><td class="small">DTEC 1302</td><td>عيد أحمد عيد أبو بيض</td><td class="small">101، 152، 153</td><td class="small">مساقات مشتركة وخدمة</td></tr>
-<tr><td>14</td><td>رياضيات تطبيقية</td><td class="small">DTEC 1302</td><td>محمد زهير محمد كحيل</td><td class="small">102، 103</td><td class="small">مساقات مشتركة وخدمة</td></tr>
-<tr><td>15</td><td>رياضيات تطبيقية</td><td class="small">DTEC 1302</td><td>محمد ماجد راشد شعت</td><td class="small">106</td><td class="small">مساقات مشتركة وخدمة</td></tr>
-<tr><td>16</td><td>رياضيات تطبيقية</td><td class="small">DTEC 1302</td><td>وليد خالد وليد الصفدي</td><td class="small">104، 105</td><td class="small">مساقات مشتركة وخدمة</td></tr>
-<tr><td>17</td><td>لغة برمجة حديثة</td><td class="small">BENG 2307</td><td>أحمد إيهاب فرج الخطيب</td><td class="small">301</td><td class="small">مساقات مشتركة وخدمة</td></tr>
-<tr><td>18</td><td>مقدمة في لغة البرمجة</td><td class="small">COMP 2319</td><td>أحمد إيهاب فرج الخطيب</td><td class="small">301</td><td class="small">مساقات مشتركة وخدمة</td></tr>
+<tr><td>7</td><td>تفاضل وتكامل (1) مناقشة</td><td class="small">MATHA1001</td><td>ديما محمد عبد الله مغاري</td><td class="small">201، 202، 203</td><td class="small">مساقات مشتركة وخدمة</td></tr>
+<tr><td>8</td><td>تفاضل وتكامل (1) مناقشة</td><td class="small">MATHA1001</td><td>ربا أحمد محمود القدرة</td><td class="small">251، 252، 253</td><td class="small">مساقات مشتركة وخدمة</td></tr>
+<tr><td>9</td><td>تفاضل وتكامل (1) مناقشة</td><td class="small">MATHA1001</td><td>عيد أحمد عيد أبو بيض</td><td class="small">153، 154</td><td class="small">مساقات مشتركة وخدمة</td></tr>
+<tr><td>10</td><td>رياضيات تطبيقية</td><td class="small">DTEC 1302</td><td>حمزه محمد حمزه عبيد</td><td class="small">151</td><td class="small">مساقات مشتركة وخدمة</td></tr>
+<tr><td>11</td><td>رياضيات تطبيقية</td><td class="small">DTEC 1302</td><td>عيد أحمد عيد أبو بيض</td><td class="small">101، 152، 153</td><td class="small">مساقات مشتركة وخدمة</td></tr>
+<tr><td>12</td><td>رياضيات تطبيقية</td><td class="small">DTEC 1302</td><td>محمد زهير محمد كحيل</td><td class="small">102، 103</td><td class="small">مساقات مشتركة وخدمة</td></tr>
+<tr><td>13</td><td>رياضيات تطبيقية</td><td class="small">DTEC 1302</td><td>محمد ماجد راشد شعت</td><td class="small">106</td><td class="small">مساقات مشتركة وخدمة</td></tr>
+<tr><td>14</td><td>رياضيات تطبيقية</td><td class="small">DTEC 1302</td><td>وليد خالد وليد الصفدي</td><td class="small">104، 105</td><td class="small">مساقات مشتركة وخدمة</td></tr>
+<tr><td>15</td><td>لغة برمجة حديثة</td><td class="small">BENG 2307</td><td>أحمد إيهاب فرج الخطيب</td><td class="small">301</td><td class="small">مساقات مشتركة وخدمة</td></tr>
+<tr><td>16</td><td>مقدمة في لغة البرمجة</td><td class="small">COMP 2319</td><td>أحمد إيهاب فرج الخطيب</td><td class="small">301</td><td class="small">مساقات مشتركة وخدمة</td></tr>
 </tbody></table></div></section>
+<h2>الصفوف المستثناة</h2>
+<div class="tbl"><table><thead><tr><th>الرمز</th><th>المساق</th><th>المدرس</th><th>الشعبة</th><th>سبب الاستثناء</th></tr></thead>
+<tbody><tr><td>COMP 4308</td><td class="small">الأعمال والتجارة الإلكترونية (1)</td><td>عبد الله حمدان عبد الله الصوفي</td><td class="small">201</td><td><span class="badge ex">مساق خارج العمادة</span></td></tr><tr><td>COMP 4308</td><td class="small">الأعمال والتجارة الإلكترونية (1)</td><td>عبد الله حمدان عبد الله الصوفي</td><td class="small">101</td><td><span class="badge ex">مساق خارج العمادة</span></td></tr><tr><td>UNIB 1215</td><td class="small">العمل الحر</td><td>سناء وفا توفيق الصايغ</td><td class="small">301</td><td><span class="badge ex">متطلب جامعي خارج العمادة</span></td></tr><tr><td>UNIB 1215</td><td class="small">العمل الحر</td><td>سناء وفا توفيق الصايغ</td><td class="small">201</td><td><span class="badge ex">متطلب جامعي خارج العمادة</span></td></tr><tr><td>UNIB 1215</td><td class="small">العمل الحر</td><td>سناء وفا توفيق الصايغ</td><td class="small">101</td><td><span class="badge ex">متطلب جامعي خارج العمادة</span></td></tr></tbody></table></div>
+<p class="small">كل مساق يبدأ بـ <span dir="ltr">UNIB</span> هو متطلب جامعي خارج عمادة الهندسة والنظم الذكية، وكذلك المساقات المعلَّمة أعلاه، فلا تدخل في إحصائية القسم.</p>
+
 <h2>منهجية الإحصائية</h2>
 <div class="note"><ul>
-<li>النطاق: صفوف <strong>قسم هندسة الحاسوب</strong> كما وردت في ورقة «الهندسة والنظم الذكية» بجدول التقييم الرسمي: 315 صفاً، جُمعت إلى 163 تجميعة (مساق + مدرس) بعد توحيد الشعب.</li>
-<li>التصنيف بالتخصص مبني على رمز المساق: DSAI لعلم البيانات والذكاء الاصطناعي، ISSE لهندسة أمن المعلومات السيبراني، DINF وSYBS لدبلوم أمن المعلومات، DNET لدبلوم شبكات الحاسوب، وما عدا ذلك (COMP وDTEC وUNIB وBENG ومتطلبات الرياضيات) مساقات مشتركة تُدرَّس لأكثر من تخصص.</li>
-<li>رُبطت كل تجميعة بصفها على منصة المودل باسم المساق واسم المدرس؛ 18 تجميعة لم يوجد لها صف مطابق (التبويب الثالث).</li>
-<li>يُعدّ المدرس معقداً للاختبار النصفي إذا نشر على المودل اختباراً (Quiz) باسم يشير إلى النصفي: «الاختبار النصفي»، «الامتحان النصفي»، «نصف الفصل»، Midterm وما يشبهها.</li>
-<li>تاريخ العقد هو تاريخ <strong>فتح</strong> الاختبار على المنصة، و«بدون تاريخ محدد» تعني أن الاختبار منشور دون تحديد موعد فتح.</li>
-<li>لا تُظهر الإحصائية نتائج الطلبة ولا نسبة من تقدّم للاختبار.</li>
+<li>النطاق: صفوف <strong>قسم هندسة الحاسوب</strong> في ورقة «الهندسة والنظم الذكية» بجدول التقييم الرسمي: 310 صفاً، منها 5 صفاً خارج العمادة (مستثناة)، والباقي جُمع إلى 161 تجميعة (مساق + مدرس) بعد توحيد الشعب.</li>
+<li>التصنيف بالتخصص بحسب رمز المساق: DSAI لعلم البيانات والذكاء الاصطناعي، ISSE لهندسة أمن المعلومات السيبراني، DINF وSYBS لدبلوم أمن المعلومات، DNET لدبلوم شبكات الحاسوب، وما بقي (COMP وDTEC وغيرها) مساقات مشتركة تُدرَّس لأكثر من تخصص.</li>
+<li>يُعدّ المدرس معقداً للاختبار النصفي إذا نشر على المودل اختباراً (Quiz) باسم يشير إلى النصفي: «الاختبار النصفي»، «الامتحان النصفي»، «نصف الفصل»، Midterm وما يشبهها. ولم تُعقد اختبارات ورقية أو خارج المنصة.</li>
+<li>تاريخ العقد هو تاريخ <strong>فتح</strong> الاختبار على المنصة؛ و«بدون تاريخ محدد» تعني أن الاختبار منشور دون تحديد موعد فتح.</li>
+<li>«بلا صف إلكتروني» تعني عدم وجود صف مطابق على المودل، وتُحتسب ضمن «لم يعقد» لعدم إمكان التحقق.</li>
+<li>ملف Excel المرفق يحتوي الأوراق: الملخص، بحسب التخصص، بحسب المساق، بحسب المدرس، بلا صف إلكتروني، وكل اختبار نصفي بتاريخه.</li>
 </ul></div>
 <footer>أُعدّت هذه الصفحة آلياً من بيانات منصة المودل وجدول التقييم الرسمي — 8 ديسمبر 2026</footer>
 </main>
 <script>
 (function(){
  var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
+ var panels=[].slice.call(document.querySelectorAll('.panel'));
  function show(id){
    tabs.forEach(function(b){ b.setAttribute('aria-selected', String(b.getAttribute('aria-controls')===id)); });
-   [].slice.call(document.querySelectorAll('.panel')).forEach(function(p){ p.hidden = (p.id!==id); });
+   panels.forEach(function(p){ p.hidden = (p.id!==id); });
  }
  tabs.forEach(function(b){ b.addEventListener('click',function(){ show(b.getAttribute('aria-controls')); }); });
- function sync(){ if(location.hash==='#tab-noc'){ show('tab-noc'); } else if(location.hash==='#tab-teacher'){ show('tab-teacher'); } }
- sync(); window.addEventListener('hashchange', sync);
+ function sync(){
+   var h=location.hash.replace('#','');
+   if(h==='p-noc'||h==='p-t'||h==='p-sp'||h==='p-ov') show(h);
+   else if(/^sp\d+$/.test(h)) show('p-sp');
+ }
+ sync(); window.addEventListener('hashchange',sync);
 })();
 </script>
 </body></html>
