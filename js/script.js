@@ -1370,12 +1370,17 @@ const courseAssignments = [
 ];
 
 // ========== Mobile Menu ==========
-document.getElementById("menuToggle").addEventListener("click", () => {
+document.getElementById("menuToggle").addEventListener("click", (e) => {
   const nav = document.getElementById("navLinks");
+  const toggle = document.getElementById("menuToggle");
   nav.classList.toggle("active");
-  document
-    .getElementById("menuToggle")
-    .setAttribute("aria-expanded", String(nav.classList.contains("active")));
+  const isOpen = nav.classList.contains("active");
+  toggle.setAttribute("aria-expanded", String(isOpen));
+  // عند الفتح بلوحة المفاتيح، انقل التركيز إلى أول رابط في القائمة
+  if (isOpen && e.detail === 0) {
+    const firstLink = nav.querySelector("a");
+    if (firstLink) firstLink.focus();
+  }
 });
 
 // إغلاق القائمة عند الضغط خارجها
@@ -1401,6 +1406,18 @@ document
       document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
     }),
   );
+
+// إغلاق القائمة بمفتاح Escape وإعادة التركيز إلى زر القائمة
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  const nav = document.getElementById("navLinks");
+  const toggle = document.getElementById("menuToggle");
+  if (nav && toggle && nav.classList.contains("active")) {
+    nav.classList.remove("active");
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.focus();
+  }
+});
 
 // ========== Scroll Top ==========
 const scrollBtn = document.getElementById("scrollTopBtn");
@@ -1584,7 +1601,7 @@ function buildKeyStaff() {
         <div class="staff-icon" aria-hidden="true"><i class="fas fa-user-tie"></i></div>
         <h3>${coordinator.name}</h3>
         <p class="staff-role">${coordinator.role}</p>
-        ${coordinator.email ? `<a class="staff-link email" href="mailto:${coordinator.email}"><i class="fas fa-envelope" aria-hidden="true"></i> البريد الإلكتروني</a>` : ""}
+        ${coordinator.email ? `<a class="staff-link email" href="mailto:${coordinator.email}" aria-label="البريد الإلكتروني: ${coordinator.name}"><i class="fas fa-envelope" aria-hidden="true"></i> البريد الإلكتروني</a>` : ""}
       </article>
     `,
   );
